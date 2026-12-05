@@ -208,6 +208,8 @@ animation:goldb 3s linear infinite,goldg 2.4s ease-in-out infinite;box-shadow:0 
 <p class="sub" data-i="sub">Trouvez votre trajet sur les lignes de métro 50 à 54 et les trams d'Amsterdam (GVB).</p>
 <div class="clkw"><p class="clk" id="clk"></p><span id="wx"></span></div>
 <section id="p1">
+<h2 class="h2" id="monT" style="margin-top:6px"></h2>
+<div class="card" style="padding:10px;margin-bottom:14px"><div id="monl" class="monl"></div></div>
 <div class="card" style="margin-top:6px">
 <div class="row"><div><label for="a" data-i="dep">Départ</label><input id="a" list="dl" placeholder="Ex. Centraal Station" autocomplete="off"></div></div>
 <div class="row"><div><label for="b" data-i="arr">Arrivée</label><input id="b" list="dl" placeholder="Ex. Station Zuid" autocomplete="off"></div>
@@ -716,6 +718,70 @@ window.__gpsUpd();
 
 function hv(a,b){var R=6371000,r=Math.PI/180,x=(b[0]-a[0])*r,y=(b[1]-a[1])*r,q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
 function segsFor(from,to){var p=route(from,to);if(!p)return null;var segs=[];p.forEach(function(x){var last=segs[segs.length-1];if(last&&last.r===x[1]){if(last.s[last.s.length-1]!==x[0])last.s.push(x[0])}else segs.push({r:x[1],s:[x[0]]})});return segs.filter(function(g){return g.s.length>1})}
+/* ===== Monuments d'Amsterdam ===== */
+var MON=[["🏰", "Palais royal d'Amsterdam", "Royal Palace of Amsterdam", "القصر الملكي في أمستردام", "Royal Palace of Amsterdam", 52.3732, 4.8913, "Dam"],
+["🎨", "Rijksmuseum", "Rijksmuseum", "متحف الريكس", "Rijksmuseum", 52.36, 4.8852, "Rijksmuseum"],
+["🌻", "Musée Van Gogh", "Van Gogh Museum", "متحف فان غوخ", "Van Gogh Museum", 52.3584, 4.8811, "Museumplein"],
+["🖼", "Stedelijk Museum", "Stedelijk Museum Amsterdam", "متحف ستيديلك", "Stedelijk Museum Amsterdam", 52.358, 4.8797, "Museumplein"],
+["🎼", "Concertgebouw", "Concertgebouw", "كونسرتخيبو", "Concertgebouw", 52.3563, 4.879, "Concertgebouw"],
+["📖", "Maison d'Anne Frank", "Anne Frank House", "بيت آن فرانك", "Anne Frank House", 52.3752, 4.884, "Rozengracht"],
+["⛪", "Westerkerk", "Westerkerk", "وستركيرك", "Westerkerk", 52.3745, 4.8842, "Rozengracht"],
+["⛪", "Nieuwe Kerk", "Nieuwe Kerk, Amsterdam", "الكنيسة الجديدة", "Nieuwe Kerk, Amsterdam", 52.3731, 4.8909, "Dam"],
+["⛪", "Oude Kerk", "Oude Kerk, Amsterdam", "الكنيسة القديمة", "Oude Kerk, Amsterdam", 52.3745, 4.8987, "Centraal Station"],
+["🕊", "Monument national", "National Monument", "النصب التذكاري الوطني", "National Monument (Amsterdam)", 52.3732, 4.8935, "Dam"],
+["🚉", "Gare centrale", "Amsterdam Centraal", "محطة أمستردام المركزية", "Amsterdam Centraal railway station", 52.3791, 4.9003, "Centraal Station"],
+["🏢", "Beurs van Berlage", "Beurs van Berlage", "بورصة برلاغ", "Beurs van Berlage", 52.3764, 4.8968, "Dam"],
+["🌉", "Magere Brug", "Magere Brug", "الجسر النحيف (ماخيري بروخ)", "Magere Brug", 52.3631, 4.9022, "Weesperplein"],
+["🏘", "Maison de Rembrandt", "Rembrandt House Museum", "بيت رامبرانت", "Rembrandt House Museum", 52.3695, 4.9006, "Waterlooplein"],
+["🎭", "Stopera", "Stopera", "ستوبيرا (دار البلدية والأوبرا)", "Stopera", 52.3677, 4.902, "Waterlooplein"],
+["🕍", "Synagogue portugaise", "Portuguese Synagogue", "الكنيس البرتغالي", "Portuguese Synagogue, Amsterdam", 52.3665, 4.9035, "Waterlooplein"],
+["🏺", "Hermitage Amsterdam", "Hermitage Amsterdam", "الإرميتاج أمستردام", "Hermitage Amsterdam", 52.3648, 4.9025, "Weesperplein"],
+["🌷", "Marché aux fleurs", "Bloemenmarkt", "سوق الزهور (بلومنماركت)", "Bloemenmarkt", 52.367, 4.8914, "Rokin"],
+["🗼", "Munttoren", "Munttoren", "برج مونتورن", "Munttoren", 52.3666, 4.8915, "Rokin"],
+["🤫", "Begijnhof", "Begijnhof, Amsterdam", "بيخاينهوف", "Begijnhof, Amsterdam", 52.3692, 4.89, "Rokin"],
+["🍺", "Heineken Experience", "Heineken Experience", "تجربة هاينكن", "Heineken Experience", 52.3579, 4.8918, "Vijzelgracht"],
+["🌳", "Vondelpark", "Vondelpark", "حديقة فوندل", "Vondelpark", 52.3579, 4.8686, "Leidseplein"],
+["🎶", "Leidseplein", "Leidseplein", "ليدسبلاين", "Leidseplein", 52.3642, 4.8828, "Leidseplein"],
+["🐘", "Artis", "Artis Royal Zoo", "حديقة حيوان أرتيس", "Artis Royal Zoo", 52.366, 4.9161, "Artis/Nationaal Holocaustmuseum"],
+["🌿", "Hortus Botanicus", "Hortus Botanicus Amsterdam", "حديقة هورتوس النباتية", "Hortus Botanicus Amsterdam", 52.3669, 4.907, "Plantage Lepellaan"],
+["🔬", "Musée NEMO", "NEMO Science Museum", "متحف نيمو للعلوم", "NEMO Science Museum", 52.3742, 4.9124, "Centraal Station"],
+["⚓", "Musée maritime", "Het Scheepvaartmuseum", "المتحف البحري", "Het Scheepvaartmuseum", 52.3714, 4.9148, "Kattenburgerstraat"],
+["🎡", "A'DAM Lookout", "A'DAM Toren", "برج آدم (A'DAM Lookout)", "A'DAM Toren", 52.3841, 4.9021, "Centraal Station"],
+["🌬", "Moulin De Gooyer", "De Gooyer", "طاحونة دي خوير", "De Gooyer", 52.3709, 4.9265, "Muiderpoortstation"],
+["🏰", "Montelbaanstoren", "Montelbaanstoren", "برج مونتلبان", "Montelbaanstoren", 52.3714, 4.9065, "Nieuwmarkt"],
+["⚖", "La Waag", "De Waag", "ميزان المدينة (دي فاخ)", "De Waag", 52.3727, 4.9004, "Nieuwmarkt"],
+["⚽", "Johan Cruyff Arena", "Johan Cruyff Arena", "ملعب يوهان كرويف", "Johan Cruyff Arena", 52.3143, 4.9419, "Station Bijlmer ArenA"],
+["🏟", "Stade olympique", "Olympic Stadium, Amsterdam", "الملعب الأولمبي", "Olympic Stadium (Amsterdam)", 52.3434, 4.8545, "Olympisch Stadion"]];
+var MT={fr:{t:"Monuments d'Amsterdam",ws:"Station la plus proche",fu:"Depuis votre position",need:"Activez le GPS pour voir le trajet depuis votre position, ou touchez « Y aller » puis choisissez le départ.",go:"Y aller",here:"Vous êtes déjà à cette station.",no:"Aucune information trouvée.",ld:"Chargement…",walk:"à pied",nr:"Aucun trajet trouvé."},
+en:{t:"Amsterdam landmarks",ws:"Nearest station",fu:"From your position",need:"Turn on GPS to see the trip from your position, or tap “Go there” then choose the departure.",go:"Go there",here:"You are already at this station.",no:"No information found.",ld:"Loading…",walk:"on foot",nr:"No route found."},
+ar:{t:"معالم أمستردام",ws:"أقرب محطة",fu:"من موقعك",need:"فعّل GPS لرؤية الرحلة من موقعك، أو اضغط «اذهب إلى هناك» ثم اختر محطة الانطلاق.",go:"اذهب إلى هناك",here:"أنت بالفعل في هذه المحطة.",no:"لا توجد معلومات.",ld:"جارٍ التحميل…",walk:"مشيًا",nr:"لا توجد رحلة."}};
+function mname(m){return m[{fr:1,en:2,ar:3}[LANG]||1]}
+function monNear(m){var b=null;Object.keys(ST).forEach(function(k){var d=hv([m[5],m[6]],ST[k]);if(!b||d<b.d)b={s:k,d:d}});return b||{s:m[7],d:null}}
+function walkTx(d){var q=MT[LANG]||MT.fr;return d==null?"":fd(d)+" \u00b7 ~"+Math.max(1,Math.round(d/80))+" min "+q.walk}
+var MPH={},MPHP={};
+function monPh(i){if(MPH[i]!==undefined)return Promise.resolve(MPH[i]);if(MPHP[i])return MPHP[i];var m=MON[i];
+ MPHP[i]=stGet(stGen(m[4]),function(x){return x.thumbnail}).then(function(pg){return pg&&pg.thumbnail&&pg.thumbnail.source}).catch(function(){return null}).then(function(u){if(u)return u;return stGet("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch="+encodeURIComponent(m[4])+"&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=600",function(x){return x.thumbnail}).then(function(pg){return pg&&pg.thumbnail&&pg.thumbnail.source}).catch(function(){return null})}).then(function(u){if(u)return u;
+  return fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch="+encodeURIComponent(m[2]+" Amsterdam")+"&prop=imageinfo&iiprop=url|mime&iiurlwidth=600").then(function(r){return r.json()}).then(function(d){var ps=d&&d.query?Object.keys(d.query.pages).map(function(k){return d.query.pages[k]}).sort(function(a,b){return a.index-b.index}):[];var f=ps.filter(function(x){return x.imageinfo&&/jpeg/.test(x.imageinfo[0].mime)})[0];return f?f.imageinfo[0].thumburl:null}).catch(function(){return null})}).then(function(u){MPH[i]=u||"";return MPH[i]});return MPHP[i]}
+var monSig="";
+function monR(){var e=$("monl");if(!e)return;$("monT").textContent=(MT[LANG]||MT.fr).t;var sig=LANG+"|"+Object.keys(ST).length;if(sig===monSig)return;monSig=sig;
+ e.innerHTML=MON.map(function(m,i){var n=monNear(m);return '<button type="button" class="mon" data-m="'+i+'"><img class="mp" alt="'+mname(m).replace(/"/g,"")+'" data-p="'+i+'" loading="lazy" hidden><span class="me2">'+m[0]+'</span><b>'+mname(m)+'</b><small>'+nm(n.s)+(n.d!=null?' \u00b7 '+fd(n.d):'')+'</small></button>'}).join("");
+ MON.forEach(function(m,i){monPh(i).then(function(u){var im=e.querySelector('[data-p="'+i+'"]');if(u&&im){im.onerror=function(){im.hidden=true};im.src=u;im.hidden=false}})})}
+function openMon(i){var m=MON[i],q=MT[LANG]||MT.fr,tok=++smTok,n=monNear(m),ls=Object.keys(byStation[n.s]||{}),from=(MAP&&ME&&Object.keys(ST).length)?nearest(ME):null,tr="";
+ if(from){if(from.s===n.s)tr='<p>'+q.here+'</p>';else{var sg2=segsFor(from.s,n.s);tr=sg2&&sg2.length?'<p><b>'+q.fu+'</b> : '+nm(from.s)+' ('+walkTx(from.d)+')</p>'+itinHtml(sg2,from.s,n.s):'<p>'+q.nr+'</p>'}}
+ else tr='<p class="smn">'+q.need+'</p>';
+ $("smt").innerHTML=mname(m)+'<small>'+m[2]+'</small>';
+ $("smb").innerHTML='<div class="smbar" style="margin:0 -18px">'+ls.map(function(l){return '<i style="background:'+C[l]+'"></i>'}).join("")+'</div><div id="smw"><p>'+q.ld+'</p></div>'+
+  '<div class="smst"><b>'+q.ws+'</b>'+ls.map(chip).join(" ")+' <span data-st="'+n.s+'" style="font-weight:800">'+nm(n.s)+'</span>'+(n.d!=null?'<br>'+walkTx(n.d):'')+'</div><div id="smtr">'+tr+'</div><button class="go" id="mgo" type="button">'+q.go+'</button>';
+ $("smx").setAttribute("aria-label",(SM[LANG]||SM.fr).cl);$("sm").hidden=false;
+ $("mgo").onclick=function(){$("b").value=nm(n.s);if(from)$("a").value=nm(from.s);closeSt();if(from&&from.s!==n.s){search();$("res").scrollIntoView({behavior:"smooth",block:"start"})}else{$("a").scrollIntoView({behavior:"smooth",block:"center"});if(!from)$("a").focus()}};
+ function out(img,txt,en){if(tok!==smTok||!$("smw"))return;img=img||MPH[i];$("smw").innerHTML=(img?'<img class="smi" alt="" src="'+img+'">':'')+(txt?'<p'+(en&&LANG!=="en"?' dir="ltr" lang="en"':'')+'>'+txt.replace(/</g,"&lt;")+'</p>':(img?'':'<p>'+q.no+'</p>'))}
+ monPh(i).then(function(u){var w=$("smw");if(u&&tok===smTok&&w&&!w.querySelector(".smi"))w.insertAdjacentHTML("afterbegin",'<img class="smi" alt="" src="'+u+'">')});
+ try{stGet(stGen(m[4]),stOk).then(function(pg){if(pg)return pg;return stGet("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch="+encodeURIComponent(m[4])+"&gsrlimit=3&prop=extracts|pageimages&exintro=1&explaintext=1&exchars=900&piprop=thumbnail&pithumbsize=600",stOk)}).then(function(pg){if(!pg)return out(null,"");var en=stCut(pg.extract),img=pg.thumbnail&&pg.thumbnail.source;
+  if(LANG==="en")return out(img,en,false);stLoc(pg,en).then(function(t2){out(img,t2,false)}).catch(function(){out(img,en,true)})}).catch(function(){out(null,"")})}catch(e){out(null,"")}}
+document.addEventListener("click",function(e){var b=e.target.closest(".mon");if(b)openMon(+b.dataset.m)});
+(function(){var g=window.__gpsUpd;window.__gpsUpd=function(){g();monR()};monR()})();
+
+
 /* ===== application de la langue ===== */
 function applyLang(){var d=document.documentElement;d.lang=LANG;d.dir=LANG==="ar"?"rtl":"ltr";document.title=t("title");
  document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t(el.getAttribute("data-i"))});
