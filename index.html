@@ -211,7 +211,7 @@ function cand(){if(cands)return Promise.resolve(cands);
  return J("/json/stations/byuuid/fe13a886-3269-4b61-9c9b-4a7d346e02cb").catch(function(){return[]}).then(function(a1){return J("/json/stations/search?name=rtci&hidebroken=true&limit=20&order=clickcount&reverse=true").catch(function(){return[]}).then(function(b1){
   var L=(a1||[]).concat((b1||[]).filter(function(x){return /rtci|radio tunis/i.test(x.name)})),u=[];
   L.forEach(function(x){[x.url_resolved,x.url].forEach(function(v){if(!v)return;u.push(v);if(/^http:/i.test(v))u.push(v.replace(/^http:/i,"https:"))})});
-  var seen={};cands=u.filter(function(v){if(seen[v])return false;seen[v]=1;return true}).sort(function(x,y){return(/^https:/i.test(y)?1:0)-(/^https:/i.test(x)?1:0)}).slice(0,6);return cands})})}
+  if(location.protocol==="https:")u.unshift("https://rtci.lordsidhom78.workers.dev/");var seen={};cands=u.filter(function(v){if(seen[v])return false;seen[v]=1;return true}).sort(function(x,y){return(/^https:/i.test(y)?1:0)-(/^https:/i.test(x)?1:0)}).slice(0,6);return cands})})}
 function tryPlay(i,L){if(i>=L.length)return Promise.reject();
  return new Promise(function(res,rej){var done=0,t=setTimeout(function(){fin(0)},9000);
   function fin(ok){if(done)return;done=1;clearTimeout(t);a.removeEventListener("playing",ok1);a.removeEventListener("error",er);ok?res():rej()}
