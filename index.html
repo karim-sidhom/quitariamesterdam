@@ -203,154 +203,125 @@ animation:goldb 3s linear infinite,goldg 2.4s ease-in-out infinite;box-shadow:0 
 <div class="qcity" aria-hidden="true"><span>AMESTERDAM</span></div>
 <div class="spec" role="note">★ SPECIAL EDITION TO SIR MEDHI HOUAS ★</div>
 <div class="lgs" id="lgs" role="group" aria-label="Langue / Language / اللغة"><button type="button" data-l="ar" lang="ar">عربي</button><button type="button" data-l="fr" lang="fr">FR</button><button type="button" data-l="en" lang="en">EN</button></div>
-<style>#rtciB{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:2px 10px 2px 2px;border:0;border-radius:14px;background:transparent;color:var(--fg);font:inherit;font-size:.78rem;cursor:pointer;-webkit-tap-highlight-color:transparent}#rtciB svg{width:62px;height:54px;display:block;filter:drop-shadow(0 3px 7px rgba(0,0,0,.55));transition:transform .15s}#rtciB:active svg{transform:scale(.94)}#rtciB.on svg{animation:rtciP 1.2s ease-in-out infinite;filter:drop-shadow(0 0 9px rgba(245,194,66,.95))}@keyframes rtciP{50%{transform:scale(1.06)}}#rtciS{text-shadow:0 1px 4px rgba(0,0,0,.7)}</style><div class="rtrow"><button type="button" id="rtciB" aria-label="RTCI — Radio Tunis Chaîne Internationale"><svg viewBox="0 0 132 116" xmlns="http://www.w3.org/2000/svg"><path d="M96 22 L120 4" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="4" r="3.5" fill="#c9a24a"/><rect x="6" y="22" width="120" height="86" rx="14" fill="#8a4f24" stroke="#4a2810" stroke-width="3"/><rect x="11" y="27" width="110" height="76" rx="10" fill="none" stroke="#b8793f" stroke-width="2"/><rect x="18" y="34" width="52" height="60" rx="7" fill="#e8d6a8" stroke="#4a2810" stroke-width="2.5"/><g stroke="#8a6a35" stroke-width="2" stroke-linecap="round"><path d="M26 44H62M26 52H62M26 60H62M26 68H62M26 76H62M26 84H62"/></g><rect x="78" y="34" width="38" height="20" rx="4" fill="#f4e6b8" stroke="#4a2810" stroke-width="2.5"/><path d="M82 46H112" stroke="#8a4f24" stroke-width="1.5"/><path d="M86 38V50M92 38V50M98 38V50M104 38V50" stroke="#b8793f" stroke-width="1"/><path d="M96 36V52" stroke="#b3121c" stroke-width="2"/><circle cx="87" cy="76" r="11" fill="#2a1608" stroke="#c9a24a" stroke-width="2.5"/><path d="M87 68V76" stroke="#c9a24a" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="76" r="11" fill="#2a1608" stroke="#c9a24a" stroke-width="2.5"/><path d="M110 68L115 73" stroke="#c9a24a" stroke-width="2.5" stroke-linecap="round"/><text x="97" y="101" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#f4e6b8" text-anchor="middle">RTCI</text><rect x="16" y="108" width="10" height="6" rx="2" fill="#4a2810"/><rect x="106" y="108" width="10" height="6" rx="2" fill="#4a2810"/></svg><span id="rtciS">RTCI · ▶</span></button><button type="button" id="trB" aria-haspopup="dialog" aria-label="Traducteur français néerlandais"><svg viewBox="0 0 132 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="12" width="78" height="54" rx="14" fill="#1d5fa8" stroke="#0b1d33" stroke-width="3"/><path d="M20 64L14 86L42 64Z" fill="#1d5fa8" stroke="#0b1d33" stroke-width="3" stroke-linejoin="round"/><text x="30" y="49" font-family="'Bricolage Grotesque',system-ui,sans-serif" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">FR</text><rect x="48" y="44" width="78" height="54" rx="14" fill="#ff6600" stroke="#0b1d33" stroke-width="3"/><path d="M112 96L118 112L90 96Z" fill="#ff6600" stroke="#0b1d33" stroke-width="3" stroke-linejoin="round"/><text x="88" y="81" font-family="'Bricolage Grotesque',system-ui,sans-serif" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">NL</text></svg><span id="trBs">Traducteur</span></button><audio id="rtciA" preload="none"></audio></div><script>(function(){var b=document.getElementById("rtciB"),a=document.getElementById("rtciA"),s=document.getElementById("rtciS"),src=null,busy=0;var API=["https://de1.api.radio-browser.info","https://nl1.api.radio-browser.info","https://at1.api.radio-browser.info"];function T(k){var l=(typeof LANG!=="undefined"&&LANG)||"fr",d={fr:{p:"RTCI · ▶",s:"RTCI · ⏸ en direct",l:"RTCI · chargement…",e:"RTCI · flux indisponible"},en:{p:"RTCI · ▶",s:"RTCI · ⏸ live",l:"RTCI · loading…",e:"RTCI · stream unavailable"},ar:{p:"RTCI · ▶",s:"RTCI · ⏸ مباشر",l:"RTCI · جارٍ التحميل…",e:"RTCI · البث غير متاح"}};return (d[l]||d.fr)[k]}function J(u,i){i=i||0;return fetch(API[i]+u).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(i+1<API.length)return J(u,i+1);throw e})}function find(){if(src)return Promise.resolve(src);return J("/json/stations/byuuid/fe13a886-3269-4b61-9c9b-4a7d346e02cb").then(function(a){var L=(a||[]).filter(function(x){return x.url_resolved||x.url});return J("/json/stations/search?name=rtci&hidebroken=true&limit=20&order=clickcount&reverse=true").then(function(b){return L.concat((b||[]).filter(function(x){return /rtci|tunis/i.test(x.name)&&(x.url_resolved||x.url)}))}).catch(function(){return L})}).then(function(L){var u=L.map(function(x){return x.url_resolved||x.url});var https=u.filter(function(x){return /^https:/i.test(x)});src=(https.concat(u))[0]||null;if(!src)throw 0;return src})}function fail(){busy=0;b.classList.remove("on");s.textContent=T("e");setTimeout(function(){s.textContent=T("p")},4000)}b.addEventListener("click",function(){if(busy)return;if(!a.paused){a.pause();a.removeAttribute("src");a.load();b.classList.remove("on");s.textContent=T("p");return}busy=1;s.textContent=T("l");find().then(function(u){a.src=u;return a.play()}).then(function(){busy=0;b.classList.add("on");s.textContent=T("s")}).catch(function(){src=null;fail()})});a.addEventListener("error",function(){if(a.getAttribute("src"))fail()});})();</script>
+<style>#rtciB{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:2px 10px 2px 2px;border:0;border-radius:14px;background:transparent;color:var(--fg);font:inherit;font-size:.78rem;cursor:pointer;-webkit-tap-highlight-color:transparent}#rtciB svg{width:62px;height:54px;display:block;filter:drop-shadow(0 3px 7px rgba(0,0,0,.55));transition:transform .15s}#rtciB:active svg{transform:scale(.94)}#rtciB.on svg{animation:rtciP 1.2s ease-in-out infinite;filter:drop-shadow(0 0 9px rgba(245,194,66,.95))}@keyframes rtciP{50%{transform:scale(1.06)}}#rtciS{text-shadow:0 1px 4px rgba(0,0,0,.7)}</style><div class="rtrow"><button type="button" id="rtciB" aria-label="RTCI — Radio Tunis Chaîne Internationale"><svg viewBox="0 0 132 116" xmlns="http://www.w3.org/2000/svg"><path d="M96 22 L120 4" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="4" r="3.5" fill="#c9a24a"/><rect x="6" y="22" width="120" height="86" rx="14" fill="#8a4f24" stroke="#4a2810" stroke-width="3"/><rect x="11" y="27" width="110" height="76" rx="10" fill="none" stroke="#b8793f" stroke-width="2"/><rect x="18" y="34" width="52" height="60" rx="7" fill="#e8d6a8" stroke="#4a2810" stroke-width="2.5"/><g stroke="#8a6a35" stroke-width="2" stroke-linecap="round"><path d="M26 44H62M26 52H62M26 60H62M26 68H62M26 76H62M26 84H62"/></g><rect x="78" y="34" width="38" height="20" rx="4" fill="#f4e6b8" stroke="#4a2810" stroke-width="2.5"/><path d="M82 46H112" stroke="#8a4f24" stroke-width="1.5"/><path d="M86 38V50M92 38V50M98 38V50M104 38V50" stroke="#b8793f" stroke-width="1"/><path d="M96 36V52" stroke="#b3121c" stroke-width="2"/><circle cx="87" cy="76" r="11" fill="#2a1608" stroke="#c9a24a" stroke-width="2.5"/><path d="M87 68V76" stroke="#c9a24a" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="76" r="11" fill="#2a1608" stroke="#c9a24a" stroke-width="2.5"/><path d="M110 68L115 73" stroke="#c9a24a" stroke-width="2.5" stroke-linecap="round"/><text x="97" y="101" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#f4e6b8" text-anchor="middle">RTCI</text><rect x="16" y="108" width="10" height="6" rx="2" fill="#4a2810"/><rect x="106" y="108" width="10" height="6" rx="2" fill="#4a2810"/></svg><span id="rtciS">RTCI · ▶</span></button><button type="button" id="trB" aria-haspopup="dialog" aria-label="Traducteur français néerlandais"><svg viewBox="0 0 132 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="12" width="78" height="54" rx="14" fill="#1d5fa8" stroke="#0b1d33" stroke-width="3"/><path d="M20 64L14 86L42 64Z" fill="#1d5fa8" stroke="#0b1d33" stroke-width="3" stroke-linejoin="round"/><text x="30" y="49" font-family="'Bricolage Grotesque',system-ui,sans-serif" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">FR</text><rect x="48" y="44" width="78" height="54" rx="14" fill="#ff6600" stroke="#0b1d33" stroke-width="3"/><path d="M112 96L118 112L90 96Z" fill="#ff6600" stroke="#0b1d33" stroke-width="3" stroke-linejoin="round"/><text x="88" y="81" font-family="'Bricolage Grotesque',system-ui,sans-serif" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">NL</text></svg><span id="trBs">Traducteur</span></button><audio id="rtciA" preload="none"></audio></div><script>(function(){var b=document.getElementById("rtciB"),a=document.getElementById("rtciA"),s=document.getElementById("rtciS"),busy=0,cands=null,fb=0,SITE="http://www.rtci.tn/streamplayer/";
+var API=["https://de1.api.radio-browser.info","https://nl1.api.radio-browser.info","https://at1.api.radio-browser.info"];
+function T(k){var l=(typeof LANG!=="undefined"&&LANG)||"fr",d={fr:{p:"RTCI · ▶",s:"RTCI · ⏸ en direct",l:"RTCI · chargement…",e:"RTCI · flux bloqué : touchez pour ouvrir le site"},en:{p:"RTCI · ▶",s:"RTCI · ⏸ live",l:"RTCI · loading…",e:"RTCI · stream blocked: tap to open the site"},ar:{p:"RTCI · ▶",s:"RTCI · ⏸ مباشر",l:"RTCI · جارٍ التحميل…",e:"RTCI · البث محجوب: اضغط لفتح الموقع"}};return (d[l]||d.fr)[k]}
+function J(u,i){i=i||0;return fetch(API[i]+u).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(i+1<API.length)return J(u,i+1);throw e})}
+function cand(){if(cands)return Promise.resolve(cands);
+ return J("/json/stations/byuuid/fe13a886-3269-4b61-9c9b-4a7d346e02cb").catch(function(){return[]}).then(function(a1){return J("/json/stations/search?name=rtci&hidebroken=true&limit=20&order=clickcount&reverse=true").catch(function(){return[]}).then(function(b1){
+  var L=(a1||[]).concat((b1||[]).filter(function(x){return /rtci|radio tunis/i.test(x.name)})),u=[];
+  L.forEach(function(x){[x.url_resolved,x.url].forEach(function(v){if(!v)return;u.push(v);if(/^http:/i.test(v))u.push(v.replace(/^http:/i,"https:"))})});
+  var seen={};cands=u.filter(function(v){if(seen[v])return false;seen[v]=1;return true}).sort(function(x,y){return(/^https:/i.test(y)?1:0)-(/^https:/i.test(x)?1:0)}).slice(0,6);return cands})})}
+function tryPlay(i,L){if(i>=L.length)return Promise.reject();
+ return new Promise(function(res,rej){var done=0,t=setTimeout(function(){fin(0)},9000);
+  function fin(ok){if(done)return;done=1;clearTimeout(t);a.removeEventListener("playing",ok1);a.removeEventListener("error",er);ok?res():rej()}
+  function ok1(){fin(1)}function er(){fin(0)}
+  a.addEventListener("playing",ok1);a.addEventListener("error",er);a.src=L[i];var p=a.play();if(p&&p.catch)p.catch(function(){})
+ }).catch(function(){a.pause();a.removeAttribute("src");a.load();return tryPlay(i+1,L)})}
+function stop(){a.pause();a.removeAttribute("src");a.load();b.classList.remove("on");s.textContent=T("p")}
+b.addEventListener("click",function(){
+ if(fb){fb=0;s.textContent=T("p");window.open(SITE,"_blank","noopener");return}
+ if(busy)return;if(!a.paused){stop();return}
+ busy=1;s.textContent=T("l");
+ cand().then(function(L){return tryPlay(0,L)}).then(function(){busy=0;b.classList.add("on");s.textContent=T("s")}).catch(function(){busy=0;cands=null;b.classList.remove("on");fb=1;s.textContent=T("e")})});
+})();</script>
 <style>.rtrow{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 8px}.rtrow #rtciB{margin:0}
 #trB{display:inline-flex;align-items:center;gap:8px;padding:2px 10px 2px 2px;border:0;border-radius:14px;background:transparent;color:var(--fg);font:inherit;font-size:.78rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #trB svg{width:62px;height:54px;display:block;filter:drop-shadow(0 3px 7px rgba(0,0,0,.55));transition:transform .15s}
 #trB:active svg{transform:scale(.94)}#trBs{text-shadow:0 1px 4px rgba(0,0,0,.7)}
 #trO{position:fixed;inset:0;z-index:10020;display:none;align-items:flex-end;justify-content:center;background:rgba(3,10,20,.72)}
 #trO.open{display:flex}
-#trP{width:100%;max-width:560px;max-height:94vh;overflow:auto;box-sizing:border-box;background:#0e2238;color:#fff;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+#trP{width:100%;max-width:560px;max-height:94vh;overflow:auto;box-sizing:border-box;background:#0A1428;color:#F2EFE6;border:1px solid #D4AF37;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
 @media(min-width:600px){#trO{align-items:center}#trP{border-radius:20px}}
-#trP .trh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-#trP h2{font-size:1.15rem;margin:0}
-#trP button{font:inherit;color:inherit;cursor:pointer}
-#trX,#trClr,#trSay,#trCp{background:none;border:0;font-size:1.25rem;line-height:1;padding:8px;border-radius:10px;color:var(--mut)}
-#trP .trd{margin:0 0 6px;color:var(--mut);font-size:.9rem;min-height:1.3em}
-#trP .trd b{color:#fff;font-weight:700}
-#trP .trm{text-align:center;margin:8px 0 14px}
-#trMic{width:84px;height:84px;border-radius:50%;border:0;font-size:36px;background:var(--acc);color:var(--accfg);box-shadow:0 6px 20px rgba(0,0,0,.4);transition:transform .15s}
+#trP .trh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+#trP h2{font-family:Georgia,serif;font-size:1.2rem;margin:0;color:#D4AF37}
+#trX{background:none;border:0;font-size:1.25rem;padding:8px;color:#9DB0C9;cursor:pointer}
+#trP .trl{display:flex;align-items:flex-end;gap:10px;margin-bottom:14px}
+#trP .trl>div{flex:1}
+#trP label.trf{display:block;font-size:11.5px;color:#9DB0C9;margin:0 0 5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+#trP select{width:100%;padding:11px 10px;border:1px solid #274062;border-radius:9px;background:#1B304F;color:#F2EFE6;font-size:15px;font-family:inherit}
+#trSwap{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #D4AF37;background:#13243F;color:#D4AF37;font-size:18px;cursor:pointer}
+#trP .trm{text-align:center;margin:6px 0 14px}
+#trMic{width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;font-size:36px;background:#D4AF37;color:#0A1428;box-shadow:0 6px 20px #d4af3744;transition:.15s}
 #trMic:active{transform:scale(.95)}
-#trMic.on{background:#d8453c;color:#fff;animation:trPu 1.1s infinite}
-@keyframes trPu{0%{box-shadow:0 0 0 0 rgba(216,69,60,.55)}70%{box-shadow:0 0 0 18px rgba(216,69,60,0)}100%{box-shadow:0 0 0 0 rgba(216,69,60,0)}}
-@media(prefers-reduced-motion:reduce){#trMic.on{animation:none}}
-#trSt{margin:10px 0 0;font-size:.9rem;color:var(--mut);min-height:1.3em}
-#trP .trc{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
-#trP .trk{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--mut)}
-#trIn{width:100%;box-sizing:border-box;border:0;background:transparent;color:#fff;font:inherit;font-size:1.1rem;resize:none;outline:none;min-height:64px;padding:4px 0}
-#trOut{font-size:1.25rem;min-height:64px;padding:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-#trOut.e{color:var(--mut);font-size:.95rem}
-#trAuto{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:.78rem}
-#trAuto[aria-pressed=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-#trP button:focus-visible,#trB:focus-visible,#trIn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}</style>
+#trMic.on{background:#C4564E;color:#fff;animation:trPu 1.1s infinite}
+@keyframes trPu{0%{box-shadow:0 0 0 0 #c4564e88}70%{box-shadow:0 0 0 18px #c4564e00}100%{box-shadow:0 0 0 0 #c4564e00}}
+#trSt{color:#9DB0C9;font-size:13px;margin:10px 0 0;min-height:1.3em}
+#trP .trc{background:#13243F;border:1px solid #274062;border-radius:14px;padding:14px;margin-bottom:14px}
+#trP .trk{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;color:#D4AF37;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#trP .trk button{background:none;border:0;color:#9DB0C9;font-size:20px;cursor:pointer;padding:4px}
+#trIn{width:100%;border:0;background:transparent;color:#F2EFE6;font-size:18px;font-family:inherit;resize:none;min-height:64px;outline:none;box-sizing:border-box}
+#trOut{font-size:20px;min-height:64px;white-space:pre-wrap;overflow-wrap:anywhere}
+#trOut.e{color:#9DB0C9;font-size:15px}
+#trGo{font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;background:#3E7BC4;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;margin-bottom:14px}
+</style>
 <div id="trO" role="dialog" aria-modal="true" aria-labelledby="trT"><div id="trP">
-<div class="trh"><h2 id="trT" data-k="title">Traducteur</h2><button type="button" id="trX" data-a="close">✕</button></div>
-<p id="trDir" class="trd"></p>
-<div class="trm"><button type="button" id="trMic" data-a="mic" aria-pressed="false">🎤</button><p id="trSt" aria-live="polite"></p></div>
-<div class="trc"><div class="trk"><span data-k="yours"></span><button type="button" id="trClr" data-a="clear">✕</button></div><textarea id="trIn" rows="3" data-p="ph" autocomplete="off" spellcheck="false"></textarea></div>
-<div class="trc"><div class="trk"><span data-k="res"></span><span><button type="button" id="trAuto" aria-pressed="true" data-k="autoRead"></button><button type="button" id="trSay" data-a="listen">🔊</button><button type="button" id="trCp" data-a="copy">⧉</button></span></div><div id="trOut" class="e" aria-live="polite"></div></div>
+<div class="trh"><h2 id="trT">Traducteur vocal</h2><button type="button" id="trX" aria-label="Fermer">✕</button></div>
+<div class="trl"><div><label class="trf" for="trSrc">Je parle</label><select id="trSrc"><option value="fr">Français</option><option value="nl">Néerlandais</option></select></div>
+<button type="button" id="trSwap" aria-label="Inverser">⇄</button>
+<div><label class="trf" for="trTgt">Traduire en</label><select id="trTgt"><option value="nl">Néerlandais</option><option value="fr">Français</option></select></div></div>
+<div class="trm"><button type="button" id="trMic" aria-pressed="false" aria-label="Micro">🎤</button><p id="trSt" aria-live="polite"></p></div>
+<div class="trc"><div class="trk"><span>Ce que vous dites</span><button type="button" id="trClr" aria-label="Effacer">✕</button></div><textarea id="trIn" rows="3" placeholder="…ou écrivez ici directement" autocomplete="off" spellcheck="false"></textarea></div>
+<button type="button" id="trGo">Traduire</button>
+<div class="trc"><div class="trk"><span>Traduction</span><span><button type="button" id="trSay" aria-label="Écouter">🔊</button><button type="button" id="trCp" aria-label="Copier">⧉</button></span></div><div id="trOut" class="e" aria-live="polite">La traduction s'affichera ici.</div></div>
 </div></div>
 <script>(function(){
-var $=function(i){return document.getElementById(i)},o=$("trO"),p=$("trP"),inp=$("trIn"),out=$("trOut"),mic=$("trMic"),st=$("trSt"),dirEl=$("trDir"),autoB=$("trAuto"),openB=$("trB");
+var $=function(i){return document.getElementById(i)},o=$("trO"),p=$("trP"),openB=$("trB"),mic=$("trMic"),st=$("trSt"),inp=$("trIn"),out=$("trOut"),selS=$("trSrc"),selT=$("trTgt");
 document.body.appendChild(o);
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,LC={fr:"fr-FR",nl:"nl-NL"},last=null,tgt=null,tmr=null,rec=null,live=0,rid=0;
-var D={
-fr:{lab:"Traducteur",title:"Traducteur français ⇄ néerlandais",auto:"Détection automatique : français ⇄ néerlandais",tap:"Touchez le micro et parlez. La langue est reconnue toute seule.",hear_fr:"Je vous écoute… parlez (français)",hear_nl:"Je vous écoute… parlez (néerlandais)",again_fr:"Pas compris. Réessayez en français…",again_nl:"Pas compris. Réessayez en néerlandais…",miss:"Rien de reconnu. Touchez le micro et réessayez.",perm:"Micro bloqué. Autorisez le micro dans le navigateur.",nosr:"Dictée indisponible ici. Écrivez dans la case.",ph:"…ou écrivez ou collez ici : la langue est détectée toute seule",busy:"Traduction en cours…",empty:"La traduction s’affichera ici.",net:"Erreur réseau. Vérifiez la connexion internet.",quota:"Limite du service de traduction atteinte. Réessayez plus tard.",yours:"Ce que vous dites",res:"Traduction",autoRead:"Lecture auto",close:"Fermer",mic:"Parler",clear:"Effacer",listen:"Écouter",copy:"Copier",copied:"Copié",fr:"Français",nl:"Néerlandais"},
-en:{lab:"Translator",title:"French ⇄ Dutch translator",auto:"Automatic detection: French ⇄ Dutch",tap:"Tap the mic and speak. The language is detected automatically.",hear_fr:"Listening… speak (French)",hear_nl:"Listening… speak (Dutch)",again_fr:"Didn’t catch that. Try again in French…",again_nl:"Didn’t catch that. Try again in Dutch…",miss:"Nothing recognised. Tap the mic and try again.",perm:"Microphone blocked. Allow the microphone in your browser.",nosr:"Voice input isn’t available here. Type in the box.",ph:"…or type or paste here: the language is detected automatically",busy:"Translating…",empty:"The translation will appear here.",net:"Network error. Check your internet connection.",quota:"Translation service limit reached. Try again later.",yours:"What you say",res:"Translation",autoRead:"Auto read",close:"Close",mic:"Speak",clear:"Clear",listen:"Listen",copy:"Copy",copied:"Copied",fr:"French",nl:"Dutch"},
-ar:{lab:"مترجم",title:"مترجم فرنسي ⇄ هولندي",auto:"اكتشاف تلقائي: الفرنسية ⇄ الهولندية",tap:"اضغط على الميكروفون وتكلّم. تُكتشف اللغة تلقائيًا.",hear_fr:"أستمع إليك… تكلّم (بالفرنسية)",hear_nl:"أستمع إليك… تكلّم (بالهولندية)",again_fr:"لم أفهم. أعد المحاولة بالفرنسية…",again_nl:"لم أفهم. أعد المحاولة بالهولندية…",miss:"لم يتم التعرّف على شيء. اضغط على الميكروفون وأعد المحاولة.",perm:"الميكروفون محظور. اسمح بالوصول إليه في المتصفح.",nosr:"الإملاء الصوتي غير متاح هنا. اكتب في الخانة.",ph:"…أو اكتب أو الصق هنا: تُكتشف اللغة تلقائيًا",busy:"جارٍ الترجمة…",empty:"ستظهر الترجمة هنا.",net:"خطأ في الشبكة. تحقّق من الاتصال بالإنترنت.",quota:"تم بلوغ حدّ خدمة الترجمة. حاول لاحقًا.",yours:"ما تقوله",res:"الترجمة",autoRead:"قراءة تلقائية",close:"إغلاق",mic:"تحدّث",clear:"مسح",listen:"استمع",copy:"نسخ",copied:"تم النسخ",fr:"الفرنسية",nl:"الهولندية"}};
-function L(){return(typeof LANG!=="undefined"&&LANG)||"fr"}
-function T(k){var d=D[L()]||D.fr;return d[k]!==undefined?d[k]:D.fr[k]}
-/*DET*/
-var FR={},NL={};
-("le la les un une des du au aux et est sont suis es ai as avons avez ont tu il elle nous vous ils elles on ne pas que qui quoi où ou comment pourquoi quand combien avec pour dans sur sous par ce cet cette ces mon ma mes ton ta tes son sa ses notre votre leur bonjour bonsoir salut merci svp oui non peux peut veux voudrais voudrait aller allez vais va fait faire être avoir très bien mal plus moins aussi mais donc car si ici là arrêt gare billet prochain dernier train direction ligne s’il plaît excusez pardon désolé").split(" ").forEach(function(w){FR[w]=1});
-("het een ik jij u hij zij ze wij we jullie is zijn ben bent was waren heb hebt heeft hebben niet geen dat dit deze die wat wie waar wanneer waarom hoe hoeveel met voor van naar op aan bij uit over door tussen ook maar nog wel al nu hier daar graag alstublieft alsjeblieft dank bedankt dankjewel hallo goedemorgen goedemiddag goedenavond ziens ja nee kan kunt kunnen mag wil wilt zou zal moet moeten gaan gaat ga komt komen halte perron kaartje volgende laatste trein richting lijn spoor kost betalen sorry pardon").split(" ").forEach(function(w){NL[w]=1});
-function det(t){
-  var w=t.toLowerCase().replace(/[’']/g," ").replace(/[^a-zà-ÿ\s]/g," ").split(/\s+/).filter(Boolean),f=0,n=0;
-  w.forEach(function(x){
-    if(FR[x])f+=2;if(NL[x])n+=2;
-    if(/[éèêàùçâîôû]/.test(x))f+=1;
-    if(/ij|aa|ee|oo|uu/.test(x))n+=1;
-  });
-  if(/\b(j|l|d|qu|c|n|s|m|t)['’]\w/i.test(t))f+=2;
-  return f>n?"fr":n>f?"nl":null;
-}
-/*END*/
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,LC={fr:"fr-FR",nl:"nl-NL"},NAME={fr:"français",nl:"néerlandais"},cur="fr",conv=0,busy=0,speaking=0,rec=null,rid=0;
+var FRW={},NLW={};
+("le la les un une des du de et est je tu il elle nous vous ils pas ne que qui pour dans sur avec bonjour merci oui non comment allez ça cette ce mon ma mes votre être avoir suis sommes très bien où quand pourquoi").split(" ").forEach(function(w){FRW[w]=1});
+("de het een en is ik jij je hij zij wij we jullie niet geen dat die dit voor in op met goedemorgen goedendag dank dankjewel ja nee hoe gaat het u uw mijn zijn heb hebben ben heel goed waar wanneer waarom").split(" ").forEach(function(w){NLW[w]=1});
+function guess(t){var w=t.toLowerCase().replace(/[^a-zà-ÿ' ]/g," ").split(/\s+/).filter(Boolean),f=0,n=0;w.forEach(function(x){if(FRW[x])f++;if(NLW[x])n++});if(n-f>=2)return"nl";if(f-n>=2)return"fr";return null}
 function other(l){return l==="fr"?"nl":"fr"}
-function split(t){var a=t.match(/[^.!?…\n]+[.!?…]*\s*/g)||[t],c=[],cur="";a.forEach(function(x){if((cur+x).length>450){if(cur.trim())c.push(cur);cur=x;while(cur.length>450){c.push(cur.slice(0,450));cur=cur.slice(450)}}else cur+=x});if(cur.trim())c.push(cur);return c}
-function dec(s){var e=document.createElement("textarea");e.innerHTML=s;return e.value}
-function tr(text,s,t){
-  var res=[];
-  return split(text).reduce(function(pr,ch){return pr.then(function(){
-    return fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(ch)+"&langpair="+s+"|"+t).then(function(r){return r.json()}).then(function(j){
-      var x=j&&j.responseData&&j.responseData.translatedText;
-      if(!x||j.responseStatus==429||/^MYMEMORY WARNING/i.test(x))throw"quota";
-      res.push(dec(x));
-    });
-  })},Promise.resolve()).then(function(){return res.join(" ")});
+function setOut(t,e){out.textContent=t;out.className=e?"e":""}
+function setLangs(s){selS.value=s;selT.value=other(s)}
+function translateText(text,s,t){
+  setOut("Traduction en cours…",1);
+  return fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+s+"|"+t).then(function(r){return r.json()}).then(function(j){
+    var x=j&&j.responseData&&j.responseData.translatedText;
+    if(x){setOut(x,0);return x}setOut("Pas de traduction reçue. Réessayez.",1);return null;
+  }).catch(function(){setOut("Erreur réseau — vérifiez votre connexion internet.",1);return null});
 }
-function setOut(txt,empty){out.textContent=txt;out.className=empty?"e":""}
-function setDir(s,t){
-  dirEl.textContent="";
-  if(!s){dirEl.textContent=T("auto");return}
-  var a=document.createElement("b"),b=document.createElement("b");a.textContent=T(s);b.textContent=T(t);
-  dirEl.appendChild(a);dirEl.appendChild(document.createTextNode(" → "));dirEl.appendChild(b);
+function say(t,l,cb){
+  if(!window.speechSynthesis||!t){if(cb)cb();return}
+  var u=new SpeechSynthesisUtterance(t),dn=0,fin=function(){if(dn)return;dn=1;speaking=0;if(cb)cb()};u.lang=LC[l];u.onend=fin;u.onerror=fin;
+  speaking=1;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(function(){if(!dn&&!speechSynthesis.speaking)fin()},9000);
 }
-function say(t,l){
-  if(!window.speechSynthesis||!t)return;
-  var u=new SpeechSynthesisUtterance(t),v;u.lang=LC[l];
-  try{v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(l)===0})[0]}catch(e){}
-  if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);
+function stopRec(){if(rec){try{rec.onend=null;rec.abort()}catch(e){}rec=null}mic.classList.remove("on");mic.setAttribute("aria-pressed","false")}
+function listen(){
+  if(!conv||speaking||busy)return;
+  stopRec();var r=new SR(),got=0;rec=r;
+  r.lang=LC[cur];r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
+  r.onstart=function(){mic.classList.add("on");mic.setAttribute("aria-pressed","true");st.textContent="J'écoute… parlez en français ou néerlandais"};
+  r.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed"){stopConv();st.textContent="Micro refusé : autorisez le micro."}};
+  r.onresult=function(e){got=1;handle(e.results[0][0].transcript,e.results[0][0].confidence)};
+  r.onend=function(){if(r!==rec)return;mic.classList.remove("on");if(!conv||speaking||busy)return;if(!got)cur=other(cur);setTimeout(listen,150)};
+  try{r.start()}catch(e){setTimeout(listen,400)}
 }
-function run(text,forced,voice){
-  text=(text||"").trim();var id=++rid;
-  if(!text){tgt=null;setDir(null);setOut(T("empty"),1);return}
-  var s=forced||det(text)||last||"fr",t=other(s);last=s;tgt=t;setDir(s,t);setOut(T("busy"),1);
-  tr(text,s,t).then(function(r){
-    if(id!==rid)return;setOut(r,0);
-    if(voice&&autoB.getAttribute("aria-pressed")==="true")say(r,t);
-  }).catch(function(e){if(id!==rid)return;tgt=null;setOut(T(e==="quota"?"quota":"net"),1)});
+function handle(text,conf){
+  var g=guess(text),lang=cur;
+  if(g&&g!==cur)lang=g;
+  else if(conf>0&&conf<0.6){cur=other(cur);inp.value=text;setOut("Langue incertaine : j'écoute maintenant en "+NAME[cur]+". Répétez.",1);return}
+  cur=lang;setLangs(lang);inp.value=text;busy=1;
+  translateText(text,lang,other(lang)).then(function(r){busy=0;if(r&&conv)say(r,other(lang),function(){if(conv)setTimeout(listen,300)});else if(conv)setTimeout(listen,150)});
 }
-function stopRec(){live=0;if(rec){try{rec.onend=null;rec.abort()}catch(e){}rec=null}mic.classList.remove("on");mic.setAttribute("aria-pressed","false")}
-function listen(l,n){
-  if(!SR){st.textContent=T("nosr");return}
-  stopRec();live=1;
-  var r=new SR(),got=0,err="";rec=r;
-  r.lang=LC[l];r.interimResults=false;r.maxAlternatives=1;r.continuous=false;
-  r.onstart=function(){mic.classList.add("on");mic.setAttribute("aria-pressed","true");st.textContent=T((n?"again_":"hear_")+l)};
-  r.onresult=function(e){
-    var a=e.results[0]&&e.results[0][0];if(!a)return;
-    var tx=(a.transcript||"").trim(),c=a.confidence,d=det(tx);
-    if(tx&&(!c||c>=.6)&&(!d||d===l)){got=1;inp.value=tx;st.textContent="";run(tx,l,1)}
-  };
-  r.onerror=function(e){err=e.error};
-  r.onend=function(){
-    if(r!==rec)return;mic.classList.remove("on");mic.setAttribute("aria-pressed","false");
-    if(got||!live){live=0;return}
-    if(err==="not-allowed"||err==="service-not-allowed"){live=0;st.textContent=T("perm");return}
-    if(!n){listen(other(l),1)}else{live=0;st.textContent=T("miss")}
-  };
-  try{r.start()}catch(x){live=0;st.textContent=T("nosr")}
-}
-mic.addEventListener("click",function(){if(live){stopRec();st.textContent=T("tap");return}try{speechSynthesis.cancel()}catch(e){}listen(last?other(last):"fr",0)});
-inp.addEventListener("input",function(){stopRec();clearTimeout(tmr);tmr=setTimeout(function(){run(inp.value,null,0)},700)});
-$("trClr").addEventListener("click",function(){stopRec();inp.value="";run("");inp.focus()});
-$("trSay").addEventListener("click",function(){if(tgt&&!out.classList.contains("e"))say(out.textContent,tgt)});
-$("trCp").addEventListener("click",function(){
-  if(out.classList.contains("e"))return;var b=this;
-  try{navigator.clipboard.writeText(out.textContent).then(function(){var o0=b.textContent;b.textContent="✓";setTimeout(function(){b.textContent=o0},1400)})}catch(e){}
-});
-autoB.addEventListener("click",function(){var v=autoB.getAttribute("aria-pressed")!=="true";autoB.setAttribute("aria-pressed",v);try{localStorage.setItem("trAuto",v?"1":"0")}catch(e){}});
-function paint(){
-  p.dir=L()==="ar"?"rtl":"ltr";
-  [].forEach.call(p.querySelectorAll("[data-k]"),function(e){e.textContent=T(e.getAttribute("data-k"))});
-  [].forEach.call(p.querySelectorAll("[data-a]"),function(e){e.setAttribute("aria-label",T(e.getAttribute("data-a")))});
-  inp.placeholder=T("ph");
-  if(!tgt){setDir(null);if(out.classList.contains("e"))setOut(T("empty"),1)}else setDir(last,tgt);
-  if(!live)st.textContent=T("tap");
-}
-function lab(){var l=T("lab");$("trBs").textContent=l;openB.setAttribute("aria-label",l+" FR NL")}
-function open(){
-  try{autoB.setAttribute("aria-pressed",localStorage.getItem("trAuto")==="0"?"false":"true")}catch(e){}
-  paint();o.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){mic.focus()},60);
-}
-function close(){stopRec();try{speechSynthesis.cancel()}catch(e){}o.classList.remove("open");document.body.style.overflow="";openB.focus()}
+function stopConv(){conv=0;speaking=0;busy=0;stopRec();try{speechSynthesis.cancel()}catch(e){}st.textContent="Touchez le micro et parlez"}
+mic.addEventListener("click",function(){if(conv){stopConv();return}if(!SR){st.textContent="Reconnaissance vocale non dispo ici — écrivez dans la case.";return}conv=1;cur="fr";st.textContent="Conversation automatique : touchez de nouveau pour arrêter";listen()});
+$("trSwap").addEventListener("click",function(){var s=selS.value;selS.value=selT.value;selT.value=s});
+$("trClr").addEventListener("click",function(){stopConv();inp.value="";setOut("La traduction s'affichera ici.",1)});
+$("trGo").addEventListener("click",function(){var t=inp.value.trim();if(!t){setOut("Écrivez ou dictez quelque chose d'abord.",1);return}translateText(t,selS.value,selT.value)});
+inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("trGo").click()}});
+$("trSay").addEventListener("click",function(){if(!out.classList.contains("e")&&out.textContent){try{speechSynthesis.cancel()}catch(e){}var u=new SpeechSynthesisUtterance(out.textContent);u.lang=LC[selT.value];speechSynthesis.speak(u)}});
+$("trCp").addEventListener("click",function(){if(out.classList.contains("e"))return;try{navigator.clipboard.writeText(out.textContent)}catch(e){}});
+function open(){o.classList.add("open");document.body.style.overflow="hidden";st.textContent="Touchez le micro et parlez";setTimeout(function(){mic.focus()},60)}
+function close(){stopConv();o.classList.remove("open");document.body.style.overflow="";openB.focus()}
 openB.addEventListener("click",open);
 $("trX").addEventListener("click",close);
 o.addEventListener("click",function(e){if(e.target===o)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&o.classList.contains("open"))close()});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#lgs"))setTimeout(function(){lab();if(o.classList.contains("open"))paint()},0)});
-window.addEventListener("load",lab);lab();
 })();</script>
+
 <h1 data-i="title">Métro d'Amsterdam</h1>
 <div class="bars" aria-hidden="true"><i style="background:#187a36"></i><i style="background:#ff6600"></i><i style="background:#00adef"></i><i style="background:#d81118"></i><i style="background:#fff200"></i><i style="background:#1d5fa8"></i></div>
 <p class="sub" data-i="sub">Trouvez votre trajet sur les lignes de métro 50 à 54 et les trams d'Amsterdam (GVB).</p>
