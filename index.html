@@ -94,7 +94,7 @@ select{width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-
 .jrb[data-a=board],.jrb[data-a=start]{border-color:var(--acc)}.jrb[data-a=board]{background:var(--acc);color:var(--accfg)}
 .jrs{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:.92rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .jrs.on{border:1px solid var(--acc);font-weight:800}.jrs.ok{color:var(--acc);font-weight:800}.jrs.warn{border:1px dashed #ffb020}
-.mapc{margin-top:14px;padding:6px}#map{height:360px;border-radius:10px;background:var(--bg);z-index:0}
+.mapc{margin-top:14px;padding:6px}#map{height:min(76vh,640px);min-height:360px;border-radius:10px;background:#0b1d33;z-index:0}
 #mst{margin:6px 6px 2px;font-size:.8rem;color:var(--mut)}
 #bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
 #bgt{position:fixed;inset:0;z-index:-1;background:var(--tint);pointer-events:none}
@@ -784,7 +784,10 @@ function clearMap(){Object.keys(LG).forEach(function(l){MAP.removeLayer(LG[l])})
 function initMap(){
  if(!LF){setMst(function(){return t("mapNA")});return}
  MAP=LF.map("map").setView([52.36,4.90],12);
- LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP);
+ LF.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,maxNativeZoom:19,attribution:"Esri, Maxar, Earthstar Geographics"}).addTo(MAP);
+ (function(){var bad=0,good=0,sw=false,lb=LF.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,maxNativeZoom:19,zIndex:500,attribution:"Esri"}).addTo(MAP);
+  lb.on("tileload",function(){good++});
+  lb.on("tileerror",function(){bad++;if(!sw&&good===0&&bad>=4){sw=true;try{MAP.removeLayer(lb);LF.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png",{subdomains:"abcd",maxZoom:20,zIndex:500,attribution:"© OpenStreetMap © CARTO"}).addTo(MAP)}catch(e){}}})})();
  names.forEach(function(s){if(STC[s])ST[s]=STC[s]});
  var c=null;try{c=JSON.parse(localStorage.getItem("amsOSM")||"null")}catch(e){}
  if(c&&c.d&&Date.now()-c.t<7*864e5){drawOSM(c.d);return}
@@ -799,14 +802,14 @@ function drawOSM(d,fb){var ways={};
  var all=[],ml=[];
  ["50","51","52","53","54","T"].forEach(function(l){LG[l]=LF.layerGroup().addTo(MAP);var ws=ways[l];
   if(!ws){if(!fb)ml.push(l);ws=[];Object.keys(RT).forEach(function(r){if(RT[r].l===l)ws.push(RT[r].s.filter(function(s){return STC[s]}).map(function(s){return STC[s]}))})}
-  ws.forEach(function(w){LF.polyline(w,{color:C[l],weight:l==="T"?3:5,opacity:.9}).addTo(LG[l]);all=all.concat(w)})});
- names.forEach(function(s){if(ST[s])STMK.push({s:s,m:LF.circleMarker(ST[s],{radius:4,color:"#10222b",weight:2,fillColor:"#fff",fillOpacity:1}).bindTooltip(nm(s)).addTo(MAP)})});
+  ws.forEach(function(w){LF.polyline(w,{color:"#fff",weight:l==="T"?5:8,opacity:.85,cas:1,interactive:false}).addTo(LG[l]);LF.polyline(w,{color:C[l],weight:l==="T"?3:5,opacity:1}).addTo(LG[l]);all=all.concat(w)})});
+ names.forEach(function(s){if(ST[s])STMK.push({s:s,m:LF.circleMarker(ST[s],{radius:5,color:"#10222b",weight:2,fillColor:"#fff",fillOpacity:1}).bindTooltip(nm(s)).addTo(MAP)})});
  if(all.length)MAP.fitBounds(all);
  if(!fb)setMst(function(){return t("tracksOK")+(ml.length?t("missingData",ml.map(ln).join(t("comma"))):"")});
  if(window.__gpsUpd)window.__gpsUpd();hiMap()}
 function hiMap(){if(!MAP||!Object.keys(LG).length||!lastSegs)return;
  var used={};lastSegs.forEach(function(g){used[g.l]=1});
- Object.keys(LG).forEach(function(l){LG[l].eachLayer(function(p){p.setStyle({opacity:used[l]?1:.2,weight:used[l]?7:4})})});
+ Object.keys(LG).forEach(function(l){LG[l].eachLayer(function(p){p.setStyle({opacity:(used[l]?1:.2)*(p.options.cas?.85:1),weight:(used[l]?7:4)+(p.options.cas?3:0)})})});
  if(HI)MAP.removeLayer(HI);HI=LF.layerGroup().addTo(MAP);var b=[];
  lastSegs.forEach(function(g,i){g.s.forEach(function(s){if(ST[s])b.push(ST[s])});
   [g.s[0],g.s[g.s.length-1]].forEach(function(s,j){if(!ST[s])return;
@@ -1126,6 +1129,46 @@ function applyLang(){var d=document.documentElement;d.lang=LANG;d.dir=LANG==="ar
 $("lgs").onclick=function(e){var b=e.target.closest("button");if(!b)return;LANG=b.dataset.l;try{localStorage.setItem("amsLang",LANG)}catch(x){}applyLang()};
 applyLang();
 </script>
+<style>
+.svm{background:#fff;border:2px solid #10222b;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.55);text-align:center;font:14px/22px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif;-webkit-user-select:none;user-select:none}
+.svm:hover{transform:scale(1.15)}
+.svp a{font-weight:700}
+</style>
+<script>
+/* ===== Carte : tous les services (mosquée, restaurant, médecin, hôpital…) affichés sur la vue satellite ===== */
+(function(){
+if(typeof MAP==="undefined"||!MAP||typeof LF==="undefined"||!LF||typeof SVC==="undefined")return;
+var ALL=SVC.map(function(c){return c[0]}),T1=["mosque","hospital"],EMO={};SVC.forEach(function(c){EMO[c[0]]=c[1]});
+var DB={},ON={},DONE={},LAY=LF.layerGroup().addTo(MAP),CELL=.02,tm=0,busy=false,again=false,CAP=700;
+function kind(tg){for(var i=0;i<SVC.length;i++){if(SVC[i][2].some(function(g){return g.every(function(kv){return tg[kv[0]]===kv[1]})}))return SVC[i][0]}return null}
+function qry(ks,b){return "[out:json][timeout:40];("+ks.map(function(k){return SVC.filter(function(c){return c[0]===k})[0][2].map(function(g){return "nwr"+g.map(function(kv){return '["'+kv[0]+'"="'+kv[1]+'"]'}).join("")+"("+b+");"}).join("")}).join("")+");out tags center;"}
+function lg(){return (typeof LANG!=="undefined"&&LANG)||"fr"}
+function nm(o){var g=lg(),tg=o.tg;return (g==="ar"?tg["name:ar"]:g==="en"?tg["name:en"]:"")||tg.name||tg["name:en"]||""}
+function cat(k){var d=(typeof SVL!=="undefined"&&(SVL[lg()]||SVL.fr))||{};return d[k]||k}
+function pop(o){var d=(typeof SVL!=="undefined"&&(SVL[lg()]||SVL.fr))||{},n=nm(o);
+ return "<div class=\"svp\"><b>"+EMO[o.k]+" "+(n?svEsc(n):svEsc(cat(o.k)))+"</b>"+(n?"<br>"+svEsc(cat(o.k)):"")+"<br><a target=\"_blank\" rel=\"noopener\" href=\"https://www.google.com/maps/dir/?api=1&destination="+o.ll[0]+","+o.ll[1]+"&travelmode=walking\">"+(d.go||"Go")+"</a></div>"}
+function render(){var z=MAP.getZoom(),ks=z>=14?ALL:z>=12?T1:[];var bd=MAP.getBounds().pad(.1),n=0,want={};
+ ALL.forEach(function(k){if(ks.indexOf(k)<0)return;Object.keys(DB).forEach(function(id){var o=DB[id];if(o.k!==k||!bd.contains(o.ll)||n>=CAP)return;n++;want[id]=1})});
+ Object.keys(ON).forEach(function(id){if(!want[id]){LAY.removeLayer(ON[id]);delete ON[id]}});
+ Object.keys(want).forEach(function(id){if(ON[id])return;var o=DB[id];
+  ON[id]=LF.marker(o.ll,{icon:LF.divIcon({className:"svm",html:EMO[o.k],iconSize:[26,26],iconAnchor:[13,13]}),keyboard:false})
+   .bindTooltip(function(){return nm(o)||cat(o.k)},{direction:"top",offset:[0,-10]})
+   .on("click",function(){LF.popup().setLatLng(o.ll).setContent(pop(o)).openOn(MAP)}).addTo(LAY)})}
+function update(){var z=MAP.getZoom();if(z<12){render();return}
+ var tier=z>=14?"a":"b",ks=tier==="a"?ALL:T1,bd=MAP.getBounds().pad(.15);
+ var i0=Math.floor(bd.getSouth()/CELL),i1=Math.floor(bd.getNorth()/CELL),j0=Math.floor(bd.getWest()/CELL),j1=Math.floor(bd.getEast()/CELL);
+ if((i1-i0+1)*(j1-j0+1)>600){render();return}
+ var miss=false,cells=[];for(var i=i0;i<=i1;i++)for(var j=j0;j<=j1;j++){var k=i+":"+j;cells.push(k);if(!DONE["a"+k]&&!(tier==="b"&&DONE["b"+k]))miss=true}
+ render();if(!miss)return;if(busy){again=true;return}busy=true;
+ var b=(i0*CELL)+","+(j0*CELL)+","+((i1+1)*CELL)+","+((j1+1)*CELL);
+ svOv(qry(ks,b)).then(function(d){(d.elements||[]).forEach(function(e){var ll=e.lat!=null?[e.lat,e.lon]:e.center?[e.center.lat,e.center.lon]:null;if(!ll)return;var tg=e.tags||{},k=kind(tg);if(!k)return;DB[e.type+e.id]={ll:ll,k:k,tg:tg}});
+  cells.forEach(function(k){DONE[tier+k]=1});busy=false;render();if(again){again=false;update()}})
+ .catch(function(){busy=false;if(again){again=false;setTimeout(update,4000)}})}
+function sched(){clearTimeout(tm);tm=setTimeout(update,600)}
+MAP.on("moveend",sched);MAP.on("popupopen",function(){});setTimeout(update,1200);
+})();
+</script>
+
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW',e))})}
 </script>
