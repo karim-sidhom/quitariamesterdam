@@ -570,20 +570,20 @@ function svQ(ks,p,r){return "[out:json][timeout:25];("+ks.map(function(k){return
 function svOv(q,i){i=i||0;return fetch(SVOP[i],{method:"POST",body:"data="+encodeURIComponent(q)}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(i+1<SVOP.length)return svOv(q,i+1);throw e})}
 function svPick(d,p,res){(d.elements||[]).forEach(function(e){var ll=e.lat!=null?[e.lat,e.lon]:e.center?[e.center.lat,e.center.lon]:null,tg=e.tags||{};if(!ll)return;var dd=hv(p,ll);
   SVC.forEach(function(c){if(!c[2].some(function(g){return g.every(function(kv){return tg[kv[0]]===kv[1]})}))return;var b=res[c[0]];
-   if(!b||dd<b.d)res[c[0]]={d:dd,n:tg.name||"",ne:tg["name:en"]||"",na:tg["name:ar"]||""}})});return res}
+   if(!b||dd<b.d)res[c[0]]={d:dd,n:tg.name||"",ne:tg["name:en"]||"",na:tg["name:ar"]||"",g:[+ll[0].toFixed(5),+ll[1].toFixed(5)]}})});return res}
 function svPos(n){if(ST[n])return Promise.resolve(ST[n]);var ls=Object.keys(byStation[n]||{}),tram=ls.length===1&&ls[0]==="T";
  return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(n+(tram?" tram stop":" metro station")+" Amsterdam")).then(function(r){return r.json()}).then(function(a){if(!a||!a[0])throw 0;return [+a[0].lat,+a[0].lon]})}
-function svGet(n){if(SVD&&SVD[n])return Promise.resolve(SVD[n]);if(SVM[n])return SVM[n];var c=null;try{c=JSON.parse(localStorage.getItem("amsSV")||"{}")}catch(e){c={}}
+function svGet(n){if(SVD&&SVD[n])return Promise.resolve(SVD[n]);if(SVM[n])return SVM[n];var c=null;try{c=JSON.parse(localStorage.getItem("amsSV2")||"{}")}catch(e){c={}}
  if(c[n]&&Date.now()-c[n].t<7*864e5)return SVM[n]=Promise.resolve(c[n].r);
  return SVM[n]=svPos(n).then(function(p){var all=SVC.map(function(x){return x[0]});
-  return svOv(svQ(all,p,1500)).then(function(d){var res=svPick(d,p,{}),ms=all.filter(function(k){return !res[k]});
+  return svOv(svQ(all,p,1500)).then(function(d){var res=svPick(d,p,{});res._p=[+p[0],+p[1]];var ms=all.filter(function(k){return !res[k]});
    if(!ms.length)return res;return svOv(svQ(ms,p,8000)).then(function(d2){return svPick(d2,p,res)}).catch(function(){return res})})})
-  .then(function(res){try{var c2=JSON.parse(localStorage.getItem("amsSV")||"{}");c2[n]={t:Date.now(),r:res};localStorage.setItem("amsSV",JSON.stringify(c2))}catch(e){}return res})
+  .then(function(res){try{var c2=JSON.parse(localStorage.getItem("amsSV2")||"{}");c2[n]={t:Date.now(),r:res};localStorage.setItem("amsSV2",JSON.stringify(c2))}catch(e){}return res})
   .catch(function(e){delete SVM[n];throw e})}
 function svR(res){var L=SVL[LANG]||SVL.fr;return '<b>'+L.t+'</b><ul class="svl">'+SVC.map(function(c){var x=res[c[0]],nm2=x?(LANG==="ar"?x.na||x.n||x.ne:x.ne||x.n||x.na):"";
   return '<li data-svc="'+c[0]+'"'+(x&&x.g?' data-g="'+x.g[0]+','+x.g[1]+'" data-n="'+svEsc(x.n||x.ne||x.na||"")+'"':'')+'><span class="si">'+c[1]+'</span><span class="sx"><b>'+L[c[0]]+'</b><span>'+(x?svEsc(nm2||L[c[0]]):'<i>'+L.no+'</i>')+'</span>'+(x&&x.g?'<a class="sg" href="https://www.google.com/maps/search/?api=1&amp;query='+x.g[0]+','+x.g[1]+'" target="_blank" rel="noopener">📍 '+L.gp+'</a>'+(res._p?'<a class="sgo" href="https://www.google.com/maps/dir/?api=1&amp;origin='+res._p[0]+','+res._p[1]+'&amp;destination='+x.g[0]+','+x.g[1]+'&amp;travelmode=walking" target="_blank" rel="noopener">🚶 '+L.go+'</a>':''):'')+'</span>'+(x?'<span class="sd">'+fd(x.d)+'</span>':'')+'</li>'}).join("")+'</ul>'}
 function svLoad(n,tok){var L=SVL[LANG]||SVL.fr,e=$("smsv");if(!e)return;e.innerHTML='<b>'+L.t+'</b><p class="smn">'+L.ld+'</p>';
- svGet(n).then(function(res){if(tok!==smTok||!$("smsv"))return;$("smsv").innerHTML=svR(res);if(window.__svPh)window.__svPh($("smsv"));if(window.__svWeb)window.__svWeb($("smsv"),n)}).catch(function(){if(tok!==smTok||!$("smsv"))return;$("smsv").innerHTML='<b>'+L.t+'</b><p class="smn">'+L.er+'</p>'})}
+ svGet(n).then(function(res){if(tok!==smTok||!$("smsv"))return;$("smsv").innerHTML=svR(res);if(window.__svMap)window.__svMap(n,res);if(window.__svPh)window.__svPh($("smsv"));if(window.__svWeb)window.__svWeb($("smsv"),n)}).catch(function(){if(tok!==smTok||!$("smsv"))return;$("smsv").innerHTML='<b>'+L.t+'</b><p class="smn">'+L.er+'</p>'})}
 var SOS_T={fr:{h:'🚨 Numéros utiles à Amsterdam',n:'Appuie sur un bouton pour appeler directement.',police:'Police',amb:'Ambulance',fire:'Pompiers',taxi:'GVB service clientèle'},en:{h:'🚨 Useful numbers in Amsterdam',n:'Tap a button to call directly.',police:'Police',amb:'Ambulance',fire:'Fire brigade',taxi:'GVB customer service'},ar:{h:'🚨 أرقام مفيدة في أمستردام',n:'اضغط على الزر للاتصال مباشرة.',police:'الشرطة',amb:'الإسعاف',fire:'الإطفاء',taxi:'خدمة عملاء GVB'}};
 var SOS_L=[['police','112','112','#2ea36b','<svg viewBox="0 0 48 48"><defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a5b"/><stop offset="1" stop-color="#0a4a30"/></linearGradient></defs><path d="M24 2 42 8v14c0 12-8 20-18 24C14 42 6 34 6 22V8Z" fill="url(#gp)" stroke="#f0c040" stroke-width="2"/><path d="M14 15 34 33M34 15 14 33" stroke="#f0c040" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="7" fill="#0a4a30" stroke="#f0c040" stroke-width="2"/><path d="M24 19.5l1.4 3 3.2.3-2.4 2.1.8 3.2-3-1.7-3 1.7.8-3.2-2.4-2.1 3.2-.3Z" fill="#f0c040"/></svg>'],['amb','112','112','#e5323b','<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#d81f2a" stroke="#fff" stroke-width="2"/><g stroke="#fff" stroke-width="4.4" stroke-linecap="round"><path d="M24 9v30"/><path d="M11 16.5 37 31.5"/><path d="M37 16.5 11 31.5"/></g><path d="M24 13v22" stroke="#d81f2a" stroke-width="1.6"/></svg>'],['fire','112','112','#ff7a1a','<svg viewBox="0 0 48 48"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e02a25"/><stop offset="1" stop-color="#8f0f14"/></linearGradient></defs><path d="M24 2 42 8v14c0 12-8 20-18 24C14 42 6 34 6 22V8Z" fill="url(#gf)" stroke="#fff" stroke-width="2"/><path d="M24 10c2 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 4-2-5-1-9 2-13Z" fill="#ffb01f"/><path d="M24 24c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2 2 2-1-3-1-5 1-7Z" fill="#fff3b0"/></svg>'],['taxi','09008011','0900-8011','#f5c518','<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="12" fill="#c8102e" stroke="#fff" stroke-width="2"/><rect x="19" y="8" width="10" height="5" rx="1.5" fill="#ffd700"/><path d="M11 28l3-8c.4-1 1.3-1.6 2.4-1.6h15.2c1.1 0 2 .6 2.4 1.6l3 8v7h-4v-2.5H15V35h-4Z" fill="#fff"/><path d="M16.6 21h14.8l2 6H14.6Z" fill="#c8102e" opacity=".85"/><circle cx="16" cy="30.5" r="2" fill="#c8102e"/><circle cx="32" cy="30.5" r="2" fill="#c8102e"/><text x="24" y="43" font-family="Arial,sans-serif" font-size="7" font-weight="800" fill="#fff" text-anchor="middle">GVB</text></svg>']];
 function frhSos(){var g=$('sosG');if(!g)return;var t=SOS_T[LANG]||SOS_T.fr;$('sosH').textContent=t.h;$('sosN').textContent=t.n;g.innerHTML=SOS_L.map(function(a){return '<a class="sosb" style="--c:'+a[3]+'" href="tel:'+a[1]+'" aria-label="'+t[a[0]]+' '+a[2]+'">'+a[4]+'<span class="t"><b>'+t[a[0]]+'</b><span class="n">'+a[2]+'</span></span><span class="c">📞</span></a>'}).join('');if(!g._b){g._b=1;g.addEventListener('click',function(e){var a=e.target.closest('a.sosb');if(!a)return;e.preventDefault();window.location.href=a.getAttribute('href')})}}
@@ -1132,6 +1132,8 @@ applyLang();
 <style>
 .svm{background:#fff;border:2px solid #10222b;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.55);text-align:center;font:14px/22px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif;-webkit-user-select:none;user-select:none}
 .svm:hover{transform:scale(1.15)}
+.svs{border-color:#d4af37;border-width:3px;font-size:17px;line-height:26px}
+.svmap{width:100%;margin:10px 0 0}
 .svp a{font-weight:700}
 </style>
 <script>
@@ -1166,6 +1168,31 @@ function update(){var z=MAP.getZoom();if(z<12){render();return}
  .catch(function(){busy=false;if(again){again=false;setTimeout(update,4000)}})}
 function sched(){clearTimeout(tm);tm=setTimeout(update,600)}
 MAP.on("moveend",sched);MAP.on("popupopen",function(){});setTimeout(update,1200);
+})();
+</script>
+
+<script>
+/* ===== Services de chaque gare : placés sur la carte (vue satellite) ===== */
+(function(){
+if(typeof MAP==="undefined"||!MAP||typeof LF==="undefined"||!LF||typeof SVC==="undefined")return;
+var SL=LF.layerGroup().addTo(MAP),PTS=[],EM={};SVC.forEach(function(c){EM[c[0]]=c[1]});
+var BT={fr:"🗺️ Voir sur la carte",en:"🗺️ Show on map",ar:"🗺️ عرض على الخريطة"};
+function lg(){return (typeof LANG!=="undefined"&&LANG)||"fr"}
+function dl(){return (SVL[lg()]||SVL.fr)}
+function fit(){if(PTS.length>1)MAP.fitBounds(PTS,{padding:[40,40],maxZoom:17});else if(PTS.length)MAP.setView(PTS[0],16)}
+window.__svMap=function(n,res){SL.clearLayers();PTS=[];
+ var p=res._p||ST[n];if(!p)return;PTS.push(p);var L=dl();
+ SVC.forEach(function(c){var x=res[c[0]];if(!x||!x.g)return;PTS.push(x.g);
+  LF.polyline([p,x.g],{color:"#fff",weight:2,opacity:.7,dashArray:"4 6",interactive:false}).addTo(SL);
+  var nm2=lg()==="ar"?x.na||x.n||x.ne:x.ne||x.n||x.na;
+  LF.marker(x.g,{icon:LF.divIcon({className:"svm svs",html:c[1],iconSize:[32,32],iconAnchor:[16,16]}),zIndexOffset:900,keyboard:false})
+   .bindTooltip(L[c[0]]+(nm2?" · "+nm2:"")+" · "+fd(x.d),{direction:"top",offset:[0,-12]})
+   .on("click",function(){LF.popup().setLatLng(x.g).setContent('<div class="svp"><b>'+c[1]+" "+svEsc(nm2||L[c[0]])+"</b><br>"+svEsc(L[c[0]])+" · "+fd(x.d)+'<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin='+p[0]+","+p[1]+"&destination="+x.g[0]+","+x.g[1]+'&travelmode=walking">🚶 '+L.go+"</a></div>").openOn(MAP)}).addTo(SL)});
+ LF.circleMarker(p,{radius:10,color:"#fff",weight:3,fillColor:"#d4af37",fillOpacity:1}).bindTooltip(nm(n),{permanent:true,direction:"bottom",offset:[0,8]}).addTo(SL);
+ var e=$("smsv");if(e&&!e.querySelector(".svmap")){var b=document.createElement("button");b.type="button";b.className="al svmap";b.textContent=BT[lg()]||BT.fr;
+  b.onclick=function(){var m=$("sm");if(m)m.hidden=true;try{$("map").scrollIntoView({behavior:"smooth",block:"center"})}catch(_){}setTimeout(function(){MAP.invalidateSize();fit()},350)};
+  e.appendChild(b)}
+};
 })();
 </script>
 

@@ -1,5 +1,5 @@
 /* Service worker — Métro d'Amsterdam (hors-ligne) */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = 'metro-shell-' + VERSION;
 const RUNTIME = 'metro-runtime-' + VERSION;
 const PRECACHE = [
