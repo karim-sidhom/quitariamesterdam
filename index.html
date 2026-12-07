@@ -196,6 +196,39 @@ animation:goldb 3s linear infinite,goldg 2.4s ease-in-out infinite;box-shadow:0 
 .spec{margin:0 66px 12px 0;padding:8px 12px;border:1px solid #ffd700;border-radius:12px;background:rgba(0,0,0,.6);color:#ffd700;font-family:"Times New Roman",Times,serif;font-style:italic;font-weight:700;font-size:.85rem;letter-spacing:.02em;text-align:center;text-transform:none;text-shadow:0 1px 3px #000;direction:ltr;unicode-bidi:isolate}@media (max-width:380px){.spec{font-size:.75rem}}
 .qcity{position:absolute;top:70px;right:16px;width:50px;display:flex;justify-content:center;z-index:1;pointer-events:none}.qcity span{white-space:nowrap;font-weight:800;font-size:.52rem;letter-spacing:.03em;color:#ffd700;text-shadow:0 0 6px rgba(255,200,40,.8);animation:qtxt 2.4s ease-in-out infinite}@keyframes qtxt{0%,100%{text-shadow:0 0 4px rgba(255,200,40,.5),0 0 8px rgba(255,200,40,.3);opacity:.85}50%{text-shadow:0 0 8px rgba(255,210,50,1),0 0 16px rgba(255,190,30,.9),0 0 28px rgba(255,190,30,.6);opacity:1}}@media (prefers-reduced-motion:reduce){.qcity span{animation:none;text-shadow:0 0 10px rgba(255,205,45,.9)}}
 </style>
+<style>
+.apj{display:block;width:100%;margin:0 0 14px;padding:12px;border:2px solid var(--acc);border-radius:12px;background:var(--acc);color:var(--accfg);font:inherit;font-weight:800;font-size:1rem;cursor:pointer;text-shadow:none}
+.apw{padding:10px}
+#apm{height:min(70vh,560px);min-height:340px;border-radius:10px;background:#0b1d33;z-index:0;text-shadow:none;margin:10px 0 6px}
+.apk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.apkc{text-align:center;padding:8px 2px;border-radius:10px;background:var(--bg);border-bottom:3px solid var(--c)}
+.apkc b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}.apkc span{font-size:.72rem;color:var(--mut)}
+.apf{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.apf button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:5px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.apf button[aria-pressed=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.aps{font-size:.8rem;color:var(--mut);margin:2px 4px 8px}
+.apl{max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.apr2{display:grid;grid-template-columns:12px 84px 1fr auto auto;gap:8px;align-items:center;text-align:start;width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font:inherit;font-size:.85rem;cursor:pointer}
+.apr2 i{width:10px;height:10px;border-radius:50%;background:var(--c)}.apr2 em{font-style:normal;font-weight:700;color:var(--c)}.apr2 u{text-decoration:none;color:var(--mut);font-variant-numeric:tabular-nums;min-width:64px;text-align:end}
+.apr2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+.apn{color:var(--mut);font-size:.78rem;margin:10px 4px 0}
+.apic{background:none;border:0}.apr{width:30px;height:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8));transform-origin:50% 50%}
+.apb{display:inline-block;padding:2px 8px;border-radius:99px;background:#0d1a6e;color:#fff;font:800 11px system-ui,sans-serif;white-space:nowrap;border:1px solid #fff;text-shadow:none}
+.app{font:13px system-ui,sans-serif;color:#10222b;text-shadow:none;min-width:200px}.app b{font-size:15px}
+.apt{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:99px;color:#08121c;font-weight:800;font-size:11px}
+.app table{border-collapse:collapse;margin-top:6px;width:100%}.app td{padding:2px 0;vertical-align:top}.app td:first-child{color:#5b6b75;padding-inline-end:10px}
+.app img{display:block;width:100%;border-radius:6px;margin-top:6px}.app small{display:block;color:#5b6b75;font-size:10px;margin-top:2px}
+.apw.apfs{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px calc(env(safe-area-inset-bottom,0px) + 6px);display:flex;flex-direction:column;background:#0b1d33;overflow:hidden}
+.apw.apfs #apm{flex:1;height:auto;min-height:0;margin:6px 0;border-radius:8px}
+.mapc.apfs{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;display:flex;flex-direction:column;background:#0b1d33;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
+.mapc.apfs #map{flex:1;height:auto;min-height:260px}
+.apw.apfs .apl{max-height:20vh;flex:none}.apw.apfs .apn{display:none}
+body.apfsb{overflow:hidden}
+.apbadge{padding:4px 10px;border-radius:99px;background:#0d1a6e;color:#fff;font:700 12px system-ui,sans-serif;border:1px solid #fff;text-shadow:none;max-width:70vw}
+.apfb{display:flex;align-items:center;gap:6px;padding:7px 12px;border:2px solid rgba(0,0,0,.35);border-radius:8px;background:#fff;color:#10222b;font:700 13px system-ui,sans-serif;cursor:pointer;text-shadow:none;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.apfb:hover{background:#eef3f6}
+@media (max-width:420px){.apr2{grid-template-columns:12px 74px 1fr auto}.apr2 span{display:none}}
+</style>
 </head>
 <body>
 <main>
@@ -350,6 +383,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&o.classList
 <div class="bars" aria-hidden="true"><i style="background:#187a36"></i><i style="background:#ff6600"></i><i style="background:#00adef"></i><i style="background:#d81118"></i><i style="background:#fff200"></i><i style="background:#1d5fa8"></i></div>
 <p class="sub" data-i="sub">Trouvez votre trajet sur les lignes de métro 50 à 54 et les trams d'Amsterdam (GVB).</p>
 <div class="clkw"><p class="clk" id="clk"></p><span id="wx"></span></div>
+<button type="button" id="apJ" class="apj"></button>
 <section id="p1">
 <h2 class="h2" id="monT" style="margin-top:6px"></h2>
 <div class="card" style="padding:10px;margin-bottom:14px"><div id="monl" class="monl"></div></div>
@@ -376,6 +410,229 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&o.classList
 <div id="dp"></div><div id="nx"></div>
 <button class="al" id="al" aria-pressed="false">🔔 Alarme 1 minute avant le dernier train</button><div class="alst" id="alst"></div><div id="tl"></div>
 </div></section>
+<!-- ===== Aéroport Schiphol : avions en direct (ADS-B) ===== -->
+<h2 class="h2" id="apT">✈️ Aéroport de Schiphol</h2>
+<div class="card apw" id="apw">
+<div class="apk" id="apK"></div>
+<div class="apf" id="apF" role="group"></div>
+<div id="apm" aria-label="Carte de l'aéroport de Schiphol"></div>
+<div class="aps" id="apS"></div>
+<div class="apl" id="apL"></div>
+<p class="apn" id="apN"></p>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+function LL(){return window.LF||window.L||null}
+var AMS=[52.3086,4.7639];
+var T={
+fr:{h:"✈️ Aéroport de Schiphol",land:"Atterrissent",to:"Décollent",gnd:"Au sol",fly:"En vol",all:"Tous",
+ landS:"Atterrit",toS:"Décolle",gndS:"Au sol",flyS:"En vol",alt:"Altitude",spd:"Vitesse",vs:"Taux vertical",reg:"Immatriculation",typ:"Appareil",air:"Compagnie",
+ load:"Connexion aux avions en direct…",ok:"En direct · mis à jour il y a {s} s · source : {src}",err:"Données indisponibles, nouvel essai…",none:"Aucun avion dans cette catégorie pour le moment.",
+ nb:"avions",note:"Vrais avions, positions réelles reçues par ADS-B (adsb.lol / airplanes.live / OpenSky). Les positions sont lissées entre deux mises à jour.",ph:"Photo",ft:"ft",kt:"nœuds",fpm:"ft/min",follow:"Voir sur la carte",jump:"✈️ Aller à l’aéroport de Schiphol (avions en direct)",fs:"Plein écran",fsx:"Quitter"},
+en:{h:"✈️ Schiphol Airport",land:"Landing",to:"Taking off",gnd:"On ground",fly:"In flight",all:"All",
+ landS:"Landing",toS:"Taking off",gndS:"On ground",flyS:"In flight",alt:"Altitude",spd:"Speed",vs:"Vertical rate",reg:"Registration",typ:"Aircraft",air:"Airline",
+ load:"Connecting to live aircraft…",ok:"Live · updated {s}s ago · source: {src}",err:"Data unavailable, retrying…",none:"No aircraft in this category right now.",
+ nb:"aircraft",note:"Real aircraft, real positions received via ADS-B (adsb.lol / airplanes.live / OpenSky). Positions are smoothed between updates.",ph:"Photo",ft:"ft",kt:"kt",fpm:"ft/min",follow:"Show on map",jump:"✈️ Go to Schiphol Airport (live planes)",fs:"Full screen",fsx:"Exit"},
+ar:{h:"✈️ مطار سخيبول",land:"تهبط",to:"تقلع",gnd:"على الأرض",fly:"في الجو",all:"الكل",
+ landS:"تهبط",toS:"تقلع",gndS:"على الأرض",flyS:"في الجو",alt:"الارتفاع",spd:"السرعة",vs:"المعدل العمودي",reg:"رقم التسجيل",typ:"الطائرة",air:"الشركة",
+ load:"جارٍ الاتصال بالطائرات المباشرة…",ok:"مباشر · تم التحديث منذ {s} ث · المصدر: {src}",err:"البيانات غير متاحة، إعادة المحاولة…",none:"لا توجد طائرات في هذه الفئة حالياً.",
+ nb:"طائرات",note:"طائرات حقيقية ومواقع حقيقية عبر ADS-B (adsb.lol / airplanes.live / OpenSky). يتم تنعيم المواقع بين التحديثات.",ph:"صورة",ft:"قدم",kt:"عقدة",fpm:"قدم/د",follow:"عرض على الخريطة",jump:"✈️ الذهاب إلى مطار سخيبول (طائرات مباشرة)",fs:"ملء الشاشة",fsx:"خروج"}
+};
+function lang(){var l="fr";try{l=localStorage.getItem("amsLang")||document.documentElement.lang||"fr"}catch(e){}return T[l]?l:"fr"}
+function tr(){return T[lang()]}
+var TYPES={A318:"Airbus A318",A319:"Airbus A319",A320:"Airbus A320",A20N:"Airbus A320neo",A321:"Airbus A321",A21N:"Airbus A321neo",A332:"Airbus A330-200",A333:"Airbus A330-300",A339:"Airbus A330-900",A359:"Airbus A350-900",A35K:"Airbus A350-1000",A388:"Airbus A380",
+B737:"Boeing 737",B738:"Boeing 737-800",B739:"Boeing 737-900",B38M:"Boeing 737 MAX 8",B744:"Boeing 747-400",B748:"Boeing 747-8",B752:"Boeing 757-200",B763:"Boeing 767-300",B772:"Boeing 777-200",B77W:"Boeing 777-300ER",B788:"Boeing 787-8",B789:"Boeing 787-9",B78X:"Boeing 787-10",
+E190:"Embraer 190",E195:"Embraer 195",E75L:"Embraer 175",E170:"Embraer 170",E290:"Embraer E190-E2",E295:"Embraer E195-E2",BCS3:"Airbus A220-300",BCS1:"Airbus A220-100",CRJ9:"CRJ-900",AT76:"ATR 72",DH8D:"Dash 8 Q400",C25A:"Cessna Citation",GLF5:"Gulfstream G550",GLF6:"Gulfstream G650"};
+var AIRL={KLM:"KLM",TRA:"Transavia",TVF:"Transavia France",MPH:"Martinair",DAL:"Delta",UAL:"United",AAL:"American",EZY:"easyJet",EJU:"easyJet Europe",RYR:"Ryanair",BAW:"British Airways",DLH:"Lufthansa",AFR:"Air France",SAS:"SAS",FIN:"Finnair",IBE:"Iberia",VLG:"Vueling",TAP:"TAP",SWR:"Swiss",AUA:"Austrian",THY:"Turkish",UAE:"Emirates",QTR:"Qatar",ETD:"Etihad",SIA:"Singapore",CPA:"Cathay",KAL:"Korean Air",ANA:"ANA",JAL:"JAL",CSN:"China Southern",CES:"China Eastern",ELY:"El Al",RAM:"Royal Air Maroc",TAR:"Tunisair",AIC:"Air India",WZZ:"Wizz Air",NOZ:"Norwegian",CND:"Corendon",SXS:"SunExpress",PGT:"Pegasus",LOT:"LOT",BEL:"Brussels Airlines",CLX:"Cargolux",MPH2:"Martinair Cargo",FDX:"FedEx",UPS:"UPS",BOX:"AeroLogic",ICE:"Icelandair",TOM:"TUI",TUI:"TUI",BCS:"European Air Transport"};
+var COL={land:"#ff9f1c",to:"#3ecf9f",gnd:"#9aa7b2",fly:"#4cc9f0"};
+var PLANE='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor" stroke="#08121c" stroke-width="1" stroke-linejoin="round"/></svg>';
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+var lastErr="",badge=null,fsBtn=null,map=null,ac={},filt="all",lastOk=0,srcName="",timer=null,visible=false,busy=false,selHex=null,photoCache={};
+function norm(a){ // adsb.lol / airplanes.live
+  if(a.lat==null||a.lon==null)return null;
+  var g=a.alt_baro==="ground",alt=g?0:(typeof a.alt_baro==="number"?a.alt_baro:(a.alt_geom||0));
+  var vr=a.baro_rate!=null?a.baro_rate:(a.geom_rate!=null?a.geom_rate:0);
+  return{hex:a.hex,cs:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",lat:a.lat,lon:a.lon,alt:alt,gs:a.gs||0,trk:a.track!=null?a.track:(a.true_heading||0),vr:vr,gnd:g,age:(a.seen_pos||0)*1000};
+}
+function normOS(s){ // OpenSky state vector
+  if(s[5]==null||s[6]==null)return null;
+  return{hex:s[0],cs:(s[1]||"").trim(),reg:"",type:"",lat:s[6],lon:s[5],alt:s[7]!=null?s[7]*3.28084:0,gs:(s[9]||0)*1.94384,trk:s[10]||0,vr:(s[11]||0)*196.85,gnd:!!s[8],age:0};
+}
+function fetchJson(url,ms){
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||9000);
+  return fetch(url,{signal:c.signal,cache:"no-store"}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json()});
+}
+function getData(){
+  var R=40,errs=[],la=AMS[0],lo=AMS[1];
+  var ac2=function(j){return(j.ac||j.aircraft||[]).map(norm)};
+  var S=[["adsb.lol","https://api.adsb.lol/v2/point/"+la+"/"+lo+"/"+R,ac2],
+   ["adsb.one","https://api.adsb.one/v2/point/"+la+"/"+lo+"/"+R,ac2],
+   ["airplanes.live","https://api.airplanes.live/v2/point/"+la+"/"+lo+"/"+R,ac2],
+   ["adsb.fi","https://opendata.adsb.fi/api/v2/lat/"+la+"/lon/"+lo+"/dist/"+R,ac2],
+   ["OpenSky","https://opensky-network.org/api/states/all?lamin=51.85&lomin=3.95&lamax=52.75&lomax=5.6",function(j){return(j.states||[]).map(normOS)}]];
+  return S.reduce(function(pr,x){
+    return pr.catch(function(){
+      return fetchJson(x[1]).then(function(j){var l=x[2](j).filter(Boolean);if(!l.length)throw new Error("0");return{src:x[0],list:l}})
+        .catch(function(e){errs.push(x[0]+": "+(e&&e.message||e));throw e});
+    });
+  },Promise.reject()).catch(function(){throw new Error(errs.join(" | "))});
+}
+function phase(p){
+  if(p.gnd)return"gnd";
+  if(p.alt<6500&&p.vr<-300)return"land";
+  if(p.alt<9000&&p.vr>400)return"to";
+  return"fly";
+}
+function name(k){var t=tr();return{land:t.landS,to:t.toS,gnd:t.gndS,fly:t.flyS}[k]}
+function airline(cs){var m=/^([A-Z]{3})\d/.exec(cs||"");return m&&AIRL[m[1]]?AIRL[m[1]]:""}
+function icon(p){
+  var k=phase(p);
+  return LL().divIcon({className:"apic",html:'<div class="apr" style="color:'+COL[k]+';transform:rotate('+Math.round(p.trk)+'deg)">'+PLANE+'</div>',iconSize:[30,30],iconAnchor:[15,15]});
+}
+function initMap(){
+  if(map||!LL())return;
+  map=LL().map("apm",{zoomControl:true,attributionControl:true}).setView(AMS,11);
+  var sat=LL().tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri, Maxar, Earthstar Geographics"}).addTo(map);
+  var osm=LL().tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+  var cto=LL().tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",{subdomains:"abcd",maxZoom:19,attribution:"© OpenStreetMap, © CARTO"});
+  var good=0,bad=0,sw=0;
+  function fall(from,to){if(sw)return;sw=1;try{map.removeLayer(from)}catch(e){}to.addTo(map)}
+  sat.on("tileload",function(){good++});
+  sat.on("tileerror",function(){bad++;if(!good&&bad>=3)fall(sat,osm)});
+  setTimeout(function(){if(!good&&map.hasLayer(sat))fall(sat,osm)},7000);
+  osm.on("tileerror",function(){if(sw===1&&map.hasLayer(osm)&&!osm._ok){sw=2;try{map.removeLayer(osm)}catch(e){}cto.addTo(map)}});
+  osm.on("tileload",function(){osm._ok=1});
+  LL().marker(AMS,{icon:LL().divIcon({className:"apic",html:'<div class="apb">AMS · Schiphol</div>',iconSize:[110,22],iconAnchor:[55,-6]}),interactive:false,keyboard:false}).addTo(map);
+  var C=LL().control({position:"topright"});
+  C.onAdd=function(){var b=LL().DomUtil.create("button","apfb");b.type="button";fsBtn=b;LL().DomEvent.disableClickPropagation(b);LL().DomEvent.on(b,"click",function(){toggleFs()});fsLabel();return b};
+  C.addTo(map);
+  setTimeout(function(){map.invalidateSize()},300);
+}
+function metroFs(){
+  var M=window.MAP,card=document.querySelector(".mapc");
+  if(!M||!card||!LL()||card.dataset.fs)return;card.dataset.fs=1;
+  var AP=LL().marker(AMS,{icon:LL().divIcon({className:"apic",html:'<div class="apb">✈ Schiphol</div>',iconSize:[90,22],iconAnchor:[45,11]}),zIndexOffset:500,title:"Schiphol"}).addTo(M);
+  AP.on("click",function(){M.flyTo(AMS,11,{duration:.8})});
+  var BC=LL().control({position:"bottomleft"});
+  BC.onAdd=function(){badge=LL().DomUtil.create("div","apbadge");badge.textContent="✈ "+tr().load;LL().DomEvent.disableClickPropagation(badge);badge.style.cursor="pointer";badge.addEventListener("click",function(){if(lastErr)badge.textContent="✈ "+lastErr});return badge};
+  BC.addTo(M);
+  var J=LL().control({position:"topright"}),jb=null;
+  J.onAdd=function(){jb=LL().DomUtil.create("button","apfb");jb.type="button";jb.textContent="✈️ Schiphol";LL().DomEvent.disableClickPropagation(jb);LL().DomEvent.on(jb,"click",function(){M.flyTo(AMS,11,{duration:.8})});return jb};
+  J.addTo(M);
+  var b=null,C=LL().control({position:"topright"});
+  function lab(){if(!b)return;var t=tr(),on=card.classList.contains("apfs");b.textContent=(on?"✕ ":"⛶ ")+(on?t.fsx:t.fs)}
+  function tg(f){var on=typeof f==="boolean"?f:!card.classList.contains("apfs");card.classList.toggle("apfs",on);document.body.classList.toggle("apfsb",on);lab();
+    [50,350].forEach(function(d){setTimeout(function(){try{M.invalidateSize()}catch(e){}},d)})}
+  C.onAdd=function(){b=LL().DomUtil.create("button","apfb");b.type="button";LL().DomEvent.disableClickPropagation(b);LL().DomEvent.on(b,"click",function(){tg()});lab();return b};
+  C.addTo(M);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&card.classList.contains("apfs"))tg(false)});
+  var lg=$("lgs");if(lg)lg.addEventListener("click",function(){setTimeout(lab,0)});
+}
+function setBadge(t,bad){if(badge){badge.textContent=t;badge.style.background=bad?"#b3121c":"#0d1a6e"}}
+function fsLabel(){if(!fsBtn)return;var t=tr(),on=$("apw").classList.contains("apfs");fsBtn.textContent=(on?"✕ ":"⛶ ")+(on?t.fsx:t.fs);fsBtn.setAttribute("aria-label",on?t.fsx:t.fs)}
+function toggleFs(force){
+  var w=$("apw"),on=typeof force==="boolean"?force:!w.classList.contains("apfs");
+  w.classList.toggle("apfs",on);document.body.classList.toggle("apfsb",on);
+  if(on)window.scrollTo(0,w.getBoundingClientRect().top+window.pageYOffset-0);
+  fsLabel();setTimeout(function(){map&&map.invalidateSize()},50);setTimeout(function(){map&&map.invalidateSize()},350);
+}
+function popupHtml(p){
+  var t=tr(),k=phase(p),al=airline(p.cs),ty=TYPES[p.type]||p.type||"—";
+  var vr=Math.round(p.vr/50)*50;
+  return '<div class="app" dir="auto"><b>'+esc(p.cs||p.hex.toUpperCase())+'</b> <span class="apt" style="background:'+COL[k]+'">'+esc(name(k))+'</span>'
+   +'<div id="apph"></div>'
+   +'<table><tr><td>'+esc(t.air)+'</td><td>'+esc(al||"—")+'</td></tr><tr><td>'+esc(t.typ)+'</td><td>'+esc(ty)+'</td></tr>'
+   +(p.reg?'<tr><td>'+esc(t.reg)+'</td><td>'+esc(p.reg)+'</td></tr>':'')
+   +'<tr><td>'+esc(t.alt)+'</td><td dir="ltr">'+(p.gnd?"0":Math.round(p.alt))+' '+t.ft+'</td></tr>'
+   +'<tr><td>'+esc(t.spd)+'</td><td dir="ltr">'+Math.round(p.gs)+' '+t.kt+'</td></tr>'
+   +'<tr><td>'+esc(t.vs)+'</td><td dir="ltr">'+(vr>0?"+":"")+vr+' '+t.fpm+'</td></tr></table></div>';
+}
+function loadPhoto(p){
+  if(!p.hex)return;
+  var put=function(d){var el=document.getElementById("apph");if(!el||selHex!==p.hex||!d)return;
+    el.innerHTML='<a href="'+esc(d.link)+'" target="_blank" rel="noopener"><img alt="" src="'+esc(d.src)+'"></a><small>'+esc(tr().ph)+' © '+esc(d.by)+' · Planespotters.net</small>'};
+  if(photoCache[p.hex]!==undefined)return put(photoCache[p.hex]);
+  fetchJson("https://api.planespotters.net/pub/photos/hex/"+p.hex,6000).then(function(j){
+    var ph=j.photos&&j.photos[0];photoCache[p.hex]=ph?{src:ph.thumbnail_large?ph.thumbnail_large.src:ph.thumbnail.src,link:ph.link,by:ph.photographer}:null;put(photoCache[p.hex])
+  }).catch(function(){photoCache[p.hex]=null});
+}
+function mkMarker(p,mp){
+  var m=LL().marker([p.lat,p.lon],{icon:icon(p),keyboard:true,title:p.cs||p.hex}).addTo(mp);
+  m.bindPopup(popupHtml(p),{maxWidth:260});
+  m.on("popupopen",function(){selHex=p.hex;var o=ac[p.hex];if(o){m.getPopup().setContent(popupHtml(o.p));loadPhoto(o.p)}});
+  return m;
+}
+function apply(res){
+  var now=Date.now(),seen={},MM=window.MAP||null;
+  res.list.forEach(function(p){
+    if(!p||!p.hex)return;seen[p.hex]=1;p.t0=now-p.age;
+    var o=ac[p.hex];
+    if(o){var k0=phase(o.p),k1=phase(p);o.p=p;
+      var ch=(k0!==k1||Math.abs((o.trk0||0)-p.trk)>3);if(ch)o.trk0=p.trk;
+      [o.m,o.mm].forEach(function(m){if(!m)return;if(ch)m.setIcon(icon(p));if(m.isPopupOpen())m.getPopup().setContent(popupHtml(p))});
+      if(!o.mm&&MM&&LL())o.mm=mkMarker(p,MM);
+    }else if(map){
+      ac[p.hex]={p:p,m:mkMarker(p,map),mm:(MM&&LL())?mkMarker(p,MM):null,trk0:p.trk};
+    }
+  });
+  Object.keys(ac).forEach(function(h){if(!seen[h]){map.removeLayer(ac[h].m);if(ac[h].mm&&MM)MM.removeLayer(ac[h].mm);delete ac[h]}});
+  lastOk=now;srcName=res.src;lastErr="";render();
+}
+function pos(p,now){
+  var dt=Math.min((now-p.t0)/1000,40);
+  if(p.gnd&&p.gs<3)dt=0;
+  var d=p.gs*0.514444*dt,r=p.trk*Math.PI/180;
+  return[p.lat+d*Math.cos(r)/111320,p.lon+d*Math.sin(r)/(111320*Math.cos(p.lat*Math.PI/180))];
+}
+function tick(){
+  var now=Date.now();
+  Object.keys(ac).forEach(function(h){var o=ac[h],q=pos(o.p,now);o.m.setLatLng(q);if(o.mm)o.mm.setLatLng(q)});
+  var s=$("apS");if(s&&lastOk)s.textContent=tr().ok.replace("{s}",Math.round((now-lastOk)/1000)).replace("{src}",srcName);
+}
+function render(){
+  var t=tr(),n={land:0,to:0,gnd:0,fly:0},list=[];
+  Object.keys(ac).forEach(function(h){var p=ac[h].p,k=phase(p);n[k]++;list.push({p:p,k:k})});
+  $("apT").textContent=t.h;
+  $("apK").innerHTML=["land","to","gnd","fly"].map(function(k){return'<div class="apkc" style="--c:'+COL[k]+'"><b>'+n[k]+'</b><span>'+esc(t[k])+'</span></div>'}).join("");
+  $("apF").innerHTML=["all","land","to","gnd","fly"].map(function(k){return'<button type="button" data-k="'+k+'" aria-pressed="'+(filt===k)+'">'+esc(k==="all"?t.all:t[k])+'</button>'}).join("");
+  var order={land:0,to:1,fly:2,gnd:3};
+  list=list.filter(function(x){return filt==="all"||x.k===filt}).sort(function(a,b){return order[a.k]-order[b.k]||a.p.alt-b.p.alt});
+  $("apL").innerHTML=list.length?list.slice(0,60).map(function(x){var p=x.p;
+    return'<button type="button" class="apr2" data-h="'+esc(p.hex)+'" style="--c:'+COL[x.k]+'"><i></i><b dir="ltr">'+esc(p.cs||p.hex.toUpperCase())+'</b><span dir="auto">'+esc(TYPES[p.type]||p.type||"")+'</span><em dir="auto">'+esc(name(x.k))+'</em><u dir="ltr">'+(p.gnd?"":Math.round(p.alt)+" "+t.ft)+'</u></button>'}).join(""):'<p class="apn">'+esc(t.none)+'</p>';
+  $("apN").textContent=t.note;fsLabel();setBadge("✈ "+list.length+" "+t.nb+" · ↓"+n.land+" ↑"+n.to,false);var j=$("apJ");if(j)j.textContent=t.jump;
+}
+function poll(){
+  if(busy||!visible||document.hidden)return;
+  busy=true;
+  getData().then(function(r){apply(r)}).catch(function(e){lastErr=(e&&e.message||"");$("apS").textContent=tr().err+" ("+lastErr+")";setBadge("✈ "+tr().err,true)}).then(function(){busy=false});
+}
+function start(){initMap();if(timer)return;poll();timer=setInterval(poll,8000)}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function init(){
+  var w=$("apw");if(!w)return;
+  $("apS").textContent=tr().load;render();var jb=$("apJ");if(jb)jb.addEventListener("click",function(){$("apT").scrollIntoView({behavior:"smooth",block:"start"})});
+  w.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("button");if(!b)return;
+    if(b.dataset.k){filt=b.dataset.k;render()}
+    else if(b.dataset.h&&ac[b.dataset.h]){var o=ac[b.dataset.h];map.flyTo(o.m.getLatLng(),Math.max(map.getZoom(),12),{duration:.8});o.m.openPopup();
+      $("apm").scrollIntoView({behavior:"smooth",block:"center"})}
+  });
+  var lg=$("lgs");if(lg)lg.addEventListener("click",function(){setTimeout(function(){render();Object.keys(ac).forEach(function(h){[ac[h].m,ac[h].mm].forEach(function(m){if(m)m.getPopup().setContent(popupHtml(ac[h].p))})})},0)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&w.classList.contains("apfs"))toggleFs(false)});
+  metroFs();setTimeout(metroFs,1500);setTimeout(metroFs,4000);
+  setInterval(tick,250);
+  visible=true;start();
+  if(false&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible){start();setTimeout(function(){map&&map.invalidateSize()},100)}else stop()},{rootMargin:"200px"}).observe(w);
+  }else{}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
 <div class="card prw" id="prw"><h2 id="prH"></h2><p id="prN" class="prn"></p><div id="prG" class="prg"></div><p id="prL" class="prl"></p><div id="prC" class="prcd">--:--:--</div><div id="prM" class="prm"></div><a class="prs" href="https://salati.kieda.online" target="_blank" rel="noopener">salati.kieda.online 🔗</a></div>
 <div class="card sosw" id="sosw"><h2 id="sosH"></h2><p class="sosn" id="sosN"></p><div class="sosg" id="sosG"></div></div>
 <p class="hint" data-i="hint"></p>
@@ -383,7 +640,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&o.classList
 <div id="sm" hidden role="dialog" aria-modal="true"><div class="sc"><button id="smx" type="button">×</button><h3 id="smt"></h3><div id="smb"></div></div></div>
 <div id="ov" role="alertdialog" aria-live="assertive" hidden><div><b id="ovt">1:00</b><p id="ovm"></p><button id="ovb" data-i="ovb">J'ai compris</button></div></div>
 <script>
-var LF=(window.L&&window.L.noConflict)?window.L.noConflict():null;
+var LF=(window.L&&window.L.noConflict)?window.L.noConflict():null;window.LF=LF;
 var $=function(i){return document.getElementById(i)};
 /* ===== Trilingue : arabe / français / anglais ===== */
 var LANG=(function(){try{var l=localStorage.getItem("amsLang");if(l==="ar"||l==="fr"||l==="en")return l}catch(e){}return "fr"})();
