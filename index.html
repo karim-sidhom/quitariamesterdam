@@ -1200,7 +1200,7 @@ window.__svMap=function(n,res){SL.clearLayers();PTS=[];
 /* ===== Carte : trams en circulation (position calculée en direct d'après l'horaire GTFS), monuments, services de chaque gare ===== */
 (function(){
 if(typeof MAP==="undefined"||!MAP||typeof LF==="undefined"||!LF)return;
-var css=document.createElement("style");css.textContent=".trm{background:none;border:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}.trm svg{display:block}.mnm{background:#fff;border:3px solid #d4af37;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.6);text-align:center;font:17px/24px system-ui,\"Apple Color Emoji\",\"Segoe UI Emoji\",sans-serif;cursor:pointer}";document.head.appendChild(css);
+var css=document.createElement("style");css.textContent=".train-icon-all{background:none;border:0}.train-label{background:#0d1a6e;color:#fff;border:1px solid #d4af37;font-weight:700;font-size:11px;padding:1px 4px}.mnm{background:#fff;border:3px solid #d4af37;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.6);text-align:center;font:17px/24px system-ui,\"Apple Color Emoji\",\"Segoe UI Emoji\",sans-serif;cursor:pointer}";document.head.appendChild(css);
 function bar(id){var e=document.createElement("div");e.id=id;e.className="gst";var g=$("gst");if(g&&g.parentNode)g.parentNode.insertBefore(e,g.nextSibling);return e}
 
 /* --- trams en circulation --- */
@@ -1208,6 +1208,96 @@ function bar(id){var e=document.createElement("div");e.id=id;e.className="gst";v
 if(typeof GT==="undefined"||typeof dxb!=="function")return;
 var TL=LF.layerGroup().addTo(MAP),TM={},st=bar("trst"),SEG=[],SIG="";
 var TT={fr:"Trams en circulation (position d'après l'horaire officiel) : ",en:"Trams running (position from the official timetable): ",ar:"الترام قيد التشغيل (الموقع حسب الجدول الرسمي): "};
+/* forme du train de Farhoum : copie exacte de darkenHex et trainIconSvg */
+function darkenHex(hex, amt){
+  hex = (hex||'#e60000').replace('#','');
+  if(hex.length===3) hex = hex.split('').map(c=>c+c).join('');
+  const n = parseInt(hex,16);
+  let r = Math.max(0,((n>>16)&255) + amt);
+  let g = Math.max(0,((n>>8)&255) + amt);
+  let b = Math.max(0,(n&255) + amt);
+  return '#'+[r,g,b].map(v=>Math.min(255,Math.round(v)).toString(16).padStart(2,'0')).join('');
+}
+let _iconGradSeq = 0;
+function trainIconSvg(size, withSmoke, color){
+  // color: يستعمل لتمييز قطارات SNCFT Live غير الموجودة إطلاقاً في الجدول النظري (أزرق) عن القطار الأحمر المعتاد — بدون أي تأثير على الاستعمال الافتراضي
+  color = color || '#e60000';
+  const dark = darkenHex(color,-55);
+  const light = darkenHex(color, 45);
+  const uid = 'tr'+(_iconGradSeq++);
+  const smoke = withSmoke ? '<div class="steam-smoke s4"></div><div class="steam-smoke s3"></div><div class="steam-smoke s2"></div><div class="steam-smoke"></div>' : '';
+  const W = Math.round(size*96/24);
+  return `<div style="position:relative;width:${W}px;height:${size}px;">${smoke}
+    <svg width="${W}" height="${size}" viewBox="0 0 96 24" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)) drop-shadow(0 0 5px ${color}99)">
+      <defs>
+        <linearGradient id="${uid}body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${light}"/>
+          <stop offset="0.5" stop-color="${color}"/>
+          <stop offset="1" stop-color="${dark}"/>
+        </linearGradient>
+        <linearGradient id="${uid}glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d7efff"/>
+          <stop offset="1" stop-color="#3f6f9c"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="48" cy="23" rx="47" ry="1" fill="#000" opacity=".25"/>
+      <rect x="0" y="22.3" width="96" height="1.1" fill="#444"/>
+      <rect x="33" y="10.5" width="1" height="6" fill="#111"/>
+      <rect x="62" y="10.5" width="1" height="6" fill="#111"/>
+      <rect x="32" y="16.2" width="31" height="1" fill="#222"/>
+      <path d="M1 18 L1.4 15.4 C2 11.6 5.4 8.7 11.4 8 L33 8 L33 18 Z" fill="url(#${uid}body)" stroke="#fff" stroke-width="0.5"/>
+      <rect x="34" y="8" width="28" height="10" rx="0.8" fill="url(#${uid}body)" stroke="#fff" stroke-width="0.5"/>
+      <path d="M95 18 L94.6 15.4 C94 11.6 90.6 8.7 84.6 8 L63 8 L63 18 Z" fill="url(#${uid}body)" stroke="#fff" stroke-width="0.5"/>
+      <rect x="1" y="14.6" width="94" height="1.1" fill="#fff" opacity=".9"/>
+      <rect x="1" y="17" width="94" height="1" fill="${dark}" opacity=".8"/>
+      <path d="M3.4 13.4 C4.2 11.2 6.2 9.8 9.8 9.3 L11.4 9.3 L11.4 13.4 Z" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.3"/>
+      <path d="M92.6 13.4 C91.8 11.2 89.8 9.8 86.2 9.3 L84.6 9.3 L84.6 13.4 Z" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.3"/>
+      <rect x="13" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="18" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="23" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="28" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="36" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="41" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="46" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="51" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="56" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="65" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="70" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="75" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="80" y="10" width="3.4" height="3.2" rx="0.4" fill="url(#${uid}glass)" stroke="#0d1a6e" stroke-width="0.25"/>
+      <rect x="1.6" y="15.9" width="1.2" height="0.8" fill="#fff6d8" stroke="#c98f00" stroke-width="0.2"/>
+      <rect x="93.2" y="15.9" width="1.2" height="0.8" fill="#fff6d8" stroke="#c98f00" stroke-width="0.2"/>
+      <rect x="40" y="6.2" width="14" height="1.2" fill="#444"/>
+      <path d="M43 6.2 L47 3 L51 6.2" fill="none" stroke="#e8e8e8" stroke-width="0.7"/>
+      <rect x="45" y="2.6" width="4" height="0.8" fill="#e8e8e8"/>
+      <circle cx="9" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="9" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="14" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="14" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="26" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="26" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="31" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="31" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="38" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="38" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="43" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="43" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="53" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="53" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="58" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="58" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="65" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="65" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="70" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="70" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="82" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="82" cy="20.4" r="0.6" fill="#d0d0d0"/>
+      <circle cx="87" cy="20.4" r="2" fill="#1b2340" stroke="#d0d0d0" stroke-width="0.45"/>
+      <circle cx="87" cy="20.4" r="0.6" fill="#d0d0d0"/>
+    </svg>
+  </div>`;
+}
+var TS=16;
 function segs(){var g=(typeof LG!=="undefined")&&LG.T;if(!g)return SEG;var ls=g.getLayers(),sig=g._leaflet_id+":"+ls.length;if(sig===SIG)return SEG;SIG=sig;SEG=[];
  ls.forEach(function(p){if(!p.getLatLngs||(p.options&&p.options.cas))return;(function w(x){if(!x.length)return;if(x[0].lat!==undefined){for(var k=0;k<x.length-1;k++)SEG.push([x[k].lat,x[k].lng,x[k+1].lat,x[k+1].lng])}else x.forEach(w)})(p.getLatLngs())});return SEG}
 function snap(P){var S=segs(),best=null,bd=1e18,k=Math.cos(P[0]*Math.PI/180),px=P[1]*k,py=P[0];
@@ -1215,17 +1305,17 @@ function snap(P){var S=segs(),best=null,bd=1e18,k=Math.cos(P[0]*Math.PI/180),px=
   var ax=s[1]*k,ay=s[0],dx=s[3]*k-ax,dy=s[2]-ay,l=dx*dx+dy*dy,t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=t<0?0:t>1?1:t;
   var qx=ax+t*dx,qy=ay+t*dy,d=(qx-px)*(qx-px)+(qy-py)*(qy-py);if(d<bd){bd=d;best=[qy,qx/k]}}
  return best&&Math.sqrt(bd)<.0016?best:P}
-function ico(ln,west){var b='<g'+(west?' transform="translate(64,0) scale(-1,1)"':'')+'><path d="M26 6 L32 1 L38 6" fill="none" stroke="#fff" stroke-width="2"/><line x1="22" y1="6" x2="42" y2="6" stroke="#fff" stroke-width="2"/><rect x="2" y="8" width="60" height="19" rx="7" fill="#1f6fe0" stroke="#fff" stroke-width="2"/><rect x="6" y="12" width="12" height="7" rx="2" fill="#e4f2ff"/><rect x="20" y="12" width="8" height="7" rx="2" fill="#e4f2ff"/><rect x="36" y="12" width="8" height="7" rx="2" fill="#e4f2ff"/><rect x="46" y="12" width="12" height="7" rx="2" fill="#e4f2ff"/><rect x="3" y="22" width="58" height="3" fill="#fff"/><rect x="59" y="19" width="3" height="3" fill="#ffd23f"/><circle cx="15" cy="29" r="3.5" fill="#222" stroke="#fff" stroke-width="1.5"/><circle cx="49" cy="29" r="3.5" fill="#222" stroke="#fff" stroke-width="1.5"/></g>';
- return LF.divIcon({className:"trm",html:'<svg viewBox="0 0 64 34" width="64" height="34" xmlns="http://www.w3.org/2000/svg">'+b+'<rect x="24" y="10" width="16" height="11" rx="3" fill="#fff"/><text x="32" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#0b3f9c">'+ln+'</text></svg>',iconSize:[64,34],iconAnchor:[32,17]})}
-function mk(pos,ln,dest,west){var m=LF.marker(pos,{icon:ico(ln,west),zIndexOffset:1200,keyboard:false}).bindTooltip(function(){return "\ud83d\ude8b "+ln+" \u2192 "+nm(dest)},{direction:"top",offset:[0,-16]}).addTo(TL);return {m:m,w:west,ln:ln}}
+function mk(pos,ln,dest){var W=Math.round(TS*96/24);return LF.marker(pos,{icon:LF.divIcon({className:"train-icon-all",html:trainIconSvg(TS,false,"#1f6fe0"),iconSize:[W,TS],iconAnchor:[W/2,TS-1]}),zIndexOffset:1200,keyboard:false})
+ .bindTooltip(String(ln),{permanent:true,direction:"top",offset:[0,-TS],className:"train-label"})
+ .bindPopup(function(){return "<b>\ud83d\ude8b "+ln+"</b> \u2192 "+svEsc(nm(dest))}).addTo(TL)}
 function tick(){var n=dxb(),T=GT.T["T|"+grp("T",n.day)];if(!T)return;var now=n.svc*60+n.sec,seen={},c=0;
  for(var i=0;i<T[0].length;i++){var t0=T[0][i];if(now<t0)continue;var p=GT.pat[T[1][i]],e=now-t0;if(e>p[p.length-1][1])continue;
   var j=0;while(j<p.length-2&&e>=p[j+1][1])j++;
   var A=STC[GT.N[p[j][0]]],B=STC[GT.N[p[j+1][0]]];if(!A||!B)continue;
-  var d=p[j+1][1]-p[j][1],f=d>0?Math.min(1,Math.max(0,(e-p[j][1])/d)):0,pos=snap([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]),west=B[1]<A[1];
+  var d=p[j+1][1]-p[j][1],f=d>0?Math.min(1,Math.max(0,(e-p[j][1])/d)):0,pos=snap([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]);
   seen[i]=1;c++;
-  if(TM[i]){TM[i].m.setLatLng(pos);if(TM[i].w!==west){TM[i].w=west;TM[i].m.setIcon(ico(TM[i].ln,west))}}else TM[i]=mk(pos,GT.PL[T[1][i]],GT.N[p[p.length-1][0]],west)}
- Object.keys(TM).forEach(function(k){if(!seen[k]){TL.removeLayer(TM[k].m);delete TM[k]}});
+  if(TM[i])TM[i].setLatLng(pos);else TM[i]=mk(pos,GT.PL[T[1][i]],GT.N[p[p.length-1][0]])}
+ Object.keys(TM).forEach(function(k){if(!seen[k]){TL.removeLayer(TM[k]);delete TM[k]}});
  st.textContent=(TT[LANG]||TT.fr)+c}
 tick();setInterval(tick,5000);
 })();
@@ -1261,6 +1351,27 @@ function next(){if(!todo.length){msg();return}var ch=todo.splice(0,CH);
  svOv(qry(ch)).then(function(d){ch.forEach(function(n){store[n]={t:Date.now(),r:svPick(d,ST[n],{})};draw(n)});save();msg();setTimeout(next,1200)})
  .catch(function(){if(fail++<6)todo.push.apply(todo,ch);setTimeout(next,6000)})}
 next();
+})();
+
+/* --- toutes les mosquées d'Amsterdam, toujours affichées --- */
+(function(){
+if(typeof svOv!=="function")return;
+var KEY="amsMosq",ML=LF.layerGroup().addTo(MAP),box=bar("mqst"),mem=null;
+try{mem=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){mem=null}
+function L(){return SVL[LANG]||SVL.fr}
+function draw(list){ML.clearLayers();var l=L();
+ list.forEach(function(x){var n=LANG==="ar"?x.na||x.n||x.ne:x.ne||x.n||x.na;
+  LF.marker(x.g,{icon:LF.divIcon({className:"svm svs",html:"\ud83d\udd4c",iconSize:[32,32],iconAnchor:[16,16]}),zIndexOffset:900,keyboard:false})
+   .bindTooltip(l.mosque+(n?" \u00b7 "+n:""),{direction:"top",offset:[0,-12]})
+   .on("click",function(){LF.popup().setLatLng(x.g).setContent('<div class="svp"><b>\ud83d\udd4c '+svEsc(n||l.mosque)+"</b><br>"+svEsc(l.mosque)+'<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.g[0]+","+x.g[1]+'&travelmode=walking">'+(l.go||"Go")+"</a></div>").openOn(MAP)}).addTo(ML)});
+ box.textContent=L().mosque+" : "+list.length}
+if(mem&&mem.l&&Date.now()-mem.t<7*864e5){draw(mem.l);return}
+var q='[out:json][timeout:90];(nwr["amenity"="place_of_worship"]["religion"="muslim"](52.20,4.70,52.45,5.06);nwr["building"="mosque"](52.20,4.70,52.45,5.06););out tags center;';
+box.textContent=L().ld;
+svOv(q).then(function(d){var seen={},list=[];(d.elements||[]).forEach(function(e){var ll=e.lat!=null?[e.lat,e.lon]:e.center?[e.center.lat,e.center.lon]:null,k=e.type+e.id,t=e.tags||{};if(!ll||seen[k])return;seen[k]=1;
+  list.push({g:[+ll[0].toFixed(5),+ll[1].toFixed(5)],n:t.name||"",ne:t["name:en"]||"",na:t["name:ar"]||""})});
+ try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),l:list}))}catch(e){}draw(list)})
+ .catch(function(){box.textContent=L().er})
 })();
 })();
 </script>
