@@ -224,6 +224,15 @@ animation:goldb 3s linear infinite,goldg 2.4s ease-in-out infinite;box-shadow:0 
 .mapc.apfs #map{flex:1;height:auto;min-height:260px}
 .apw.apfs .apl{max-height:20vh;flex:none}.apw.apfs .apn{display:none}
 body.apfsb{overflow:hidden}
+.afw{padding:10px}
+.afw .apf{margin-top:0}
+.afl{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.afr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--bg);border-inline-start:4px solid var(--c,#4cc9f0)}
+.afr b{font-variant-numeric:tabular-nums;font-size:1rem}
+.afr .afd{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.afr .afs{font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--c,#4cc9f0);color:#08121c;white-space:nowrap}
+.afr small{grid-column:2/4;color:var(--mut);font-size:.76rem}
+.afs2{font-size:.8rem;color:var(--mut);margin:8px 4px 0}
 .apbadge{padding:4px 10px;border-radius:99px;background:#0d1a6e;color:#fff;font:700 12px system-ui,sans-serif;border:1px solid #fff;text-shadow:none;max-width:70vw}
 .apfb{display:flex;align-items:center;gap:6px;padding:7px 12px;border:2px solid rgba(0,0,0,.35);border-radius:8px;background:#fff;color:#10222b;font:700 13px system-ui,sans-serif;cursor:pointer;text-shadow:none;box-shadow:0 1px 5px rgba(0,0,0,.45)}
 .apfb:hover{background:#eef3f6}
@@ -628,6 +637,87 @@ function init(){
   if(false&&"IntersectionObserver" in window){
     new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible){start();setTimeout(function(){map&&map.invalidateSize()},100)}else stop()},{rootMargin:"200px"}).observe(w);
   }else{}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!-- ===== Schiphol : arrivées / départs (Schiphol Public Flight API v4 via worker) ===== -->
+<h2 class="h2" id="afT">🛬 Vols Schiphol</h2>
+<div class="card afw" id="afw">
+<div class="apf" id="afF" role="group"></div>
+<div class="afl" id="afL"></div>
+<p class="afs2" id="afS"></p>
+</div>
+<script>
+(function(){
+"use strict";
+var W="https://schiphol.lordsidhom78.workers.dev/flights";
+var $=function(i){return document.getElementById(i)};
+var T={
+fr:{h:"🛬 Vols Schiphol",A:"Arrivées",D:"Départs",load:"Chargement des vols…",err:"Vols indisponibles, nouvel essai…",none:"Aucun vol à venir.",ok:"Source : Schiphol Public Flight API · mis à jour {t}",term:"Terminal",gate:"Porte",belt:"Tapis",
+ st:{SCH:"Prévu",DEL:"Retardé",WIL:"Salle d'attente",GTO:"Porte ouverte",BRD:"Embarquement",GCL:"Porte ferme",GTD:"Porte fermée",DEP:"Parti",CNX:"Annulé",GCH:"Changement de porte",TOM:"Demain",EXP:"Attendu",FIR:"Espace néerlandais",AIR:"En vol",LND:"Atterri",FIB:"Premier bagage",LAB:"Dernier bagage",ARR:"Arrivé",DIV:"Dérouté",NIR:"Prochaine info"}},
+en:{h:"🛬 Schiphol flights",A:"Arrivals",D:"Departures",load:"Loading flights…",err:"Flights unavailable, retrying…",none:"No upcoming flights.",ok:"Source: Schiphol Public Flight API · updated {t}",term:"Terminal",gate:"Gate",belt:"Belt",
+ st:{SCH:"Scheduled",DEL:"Delayed",WIL:"Wait in lounge",GTO:"Gate open",BRD:"Boarding",GCL:"Gate closing",GTD:"Gate closed",DEP:"Departed",CNX:"Cancelled",GCH:"Gate change",TOM:"Tomorrow",EXP:"Expected",FIR:"Dutch airspace",AIR:"Airborne",LND:"Landed",FIB:"First bag",LAB:"Last bag",ARR:"Arrived",DIV:"Diverted",NIR:"Next info"}},
+ar:{h:"🛬 رحلات سخيبول",A:"الوصول",D:"المغادرة",load:"جارٍ تحميل الرحلات…",err:"الرحلات غير متاحة، إعادة المحاولة…",none:"لا توجد رحلات قادمة.",ok:"المصدر: Schiphol Public Flight API · تحديث {t}",term:"المبنى",gate:"البوابة",belt:"السير",
+ st:{SCH:"مجدولة",DEL:"متأخرة",WIL:"في الصالة",GTO:"البوابة مفتوحة",BRD:"الصعود",GCL:"البوابة تُغلق",GTD:"البوابة مغلقة",DEP:"غادرت",CNX:"ملغاة",GCH:"تغيير البوابة",TOM:"غداً",EXP:"متوقعة",FIR:"المجال الهولندي",AIR:"في الجو",LND:"هبطت",FIB:"أول حقيبة",LAB:"آخر حقيبة",ARR:"وصلت",DIV:"حُوّلت",NIR:"معلومة لاحقة"}}
+};
+var COL={SCH:"#4cc9f0",EXP:"#4cc9f0",FIR:"#4cc9f0",AIR:"#4cc9f0",DEL:"#ff9f1c",GCH:"#ff9f1c",WIL:"#ff9f1c",GTO:"#3ecf9f",BRD:"#3ecf9f",GCL:"#ff9f1c",GTD:"#9aa7b2",DEP:"#9aa7b2",LND:"#3ecf9f",FIB:"#3ecf9f",LAB:"#9aa7b2",ARR:"#9aa7b2",CNX:"#ff4d4d",DIV:"#ff4d4d",TOM:"#9aa7b2",NIR:"#9aa7b2"};
+function lang(){var l="fr";try{l=localStorage.getItem("amsLang")||document.documentElement.lang||"fr"}catch(e){}return T[l]?l:"fr"}
+function tr(){return T[lang()]}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var dir="A",data={A:null,D:null},lastOk=0,busy=false,errT="";
+function hm(iso){try{return new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Amsterdam",hour12:false}).format(new Date(iso))}catch(e){return""}}
+function ymd(d){return new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Europe/Amsterdam"}).format(d)}
+function fj(url){var c=new AbortController(),t=setTimeout(function(){c.abort()},12000);return fetch(url,{signal:c.signal,cache:"no-store"}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json()})}
+function load(d){
+  var now=Date.now(),lim=now-20*60000,acc=[],p=0,day=ymd(new Date(now));
+  var pad=function(n){return(n<10?"0":"")+n};
+  var hh=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Amsterdam",hour12:false}).format(new Date(lim));
+  function step(){
+    var u=W+"?flightDirection="+d+"&scheduleDate="+day+"&scheduleTime="+encodeURIComponent(hh)+"&sort="+encodeURIComponent("+scheduleTime")+"&page="+p;
+    return fj(u).then(function(j){
+      var f=j.flights||[];acc=acc.concat(f);
+      var up=acc.filter(function(x){return new Date(x.scheduleDateTime).getTime()>=lim});
+      if(up.length>=15||!f.length||p>=14)return up;
+      p++;return step();
+    });
+  }
+  return step().then(function(up){
+    up.sort(function(a,b){return new Date(a.scheduleDateTime)-new Date(b.scheduleDateTime)});
+    return up.slice(0,15);
+  });
+}
+function stCode(f){var s=f.publicFlightState&&f.publicFlightState.flightStates;return s&&s.length?s[s.length-1]:"SCH"}
+function est(f){
+  var iso=dir==="A"?(f.actualLandingTime||f.estimatedLandingTime):(f.actualOffBlockTime||f.publicEstimatedOffBlockTime||f.expectedTimeBoarding);
+  if(!iso)return"";var a=hm(iso),b=hm(f.scheduleDateTime);return a&&a!==b?a:"";
+}
+function render(){
+  var t=tr(),l=data[dir];
+  $("afT").textContent=t.h;
+  $("afF").innerHTML=["A","D"].map(function(k){return'<button type="button" data-k="'+k+'" aria-pressed="'+(dir===k)+'">'+esc(t[k])+'</button>'}).join("");
+  if(!l){$("afL").innerHTML='<p class="apn">'+esc(errT||t.load)+'</p>';return}
+  $("afL").innerHTML=l.length?l.map(function(f){
+    var c=stCode(f),col=COL[c]||"#4cc9f0",e=est(f);
+    var dest=(f.route&&f.route.destinations&&f.route.destinations.join(" · "))||"";
+    var det=[];
+    if(f.terminal!=null)det.push(t.term+" "+f.terminal);
+    if(f.gate)det.push(t.gate+" "+f.gate);
+    if(dir==="A"&&f.baggageClaim&&f.baggageClaim.belts&&f.baggageClaim.belts.length)det.push(t.belt+" "+f.baggageClaim.belts[0]);
+    return'<div class="afr" style="--c:'+col+'"><b dir="ltr">'+esc(hm(f.scheduleDateTime))+(e?' <small dir="ltr" style="display:inline">→ '+esc(e)+'</small>':'')+'</b><span class="afd" dir="auto">'+esc(dest)+' · <span dir="ltr">'+esc(f.flightName||"")+'</span></span><span class="afs">'+esc(t.st[c]||c)+'</span>'+(det.length?'<small dir="auto">'+esc(det.join(" · "))+'</small>':'')+'</div>';
+  }).join(""):'<p class="apn">'+esc(t.none)+'</p>';
+  $("afS").textContent=lastOk?t.ok.replace("{t}",hm(new Date(lastOk).toISOString())):"";
+}
+function poll(){
+  if(busy||document.hidden)return;busy=true;var d=dir;
+  load(d).then(function(l){data[d]=l;lastOk=Date.now();errT=""}).catch(function(){if(!data[d])errT=tr().err}).then(function(){busy=false;render()});
+}
+function init(){
+  var w=$("afw");if(!w)return;render();
+  w.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||!b.dataset.k)return;dir=b.dataset.k;errT="";render();poll()});
+  var lg=$("lgs");if(lg)lg.addEventListener("click",function(){setTimeout(render,0)});
+  poll();setInterval(poll,60000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
