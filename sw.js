@@ -1,12 +1,12 @@
 /* Service worker — Métro d'Amsterdam (hors-ligne) */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = 'metro-shell-' + VERSION;
 const RUNTIME = 'metro-runtime-' + VERSION;
 const PRECACHE = [
   './', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/icon.svg'
+  './icons/apple-touch-icon.png', './icons/favicon-32.png'
 ];
 const CDN = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
