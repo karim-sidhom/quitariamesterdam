@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><clipPath id="c"><rect width="512" height="512" rx="108"/></clipPath>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#2a0014" flood-opacity=".45"/></filter></defs>
+<g clip-path="url(#c)">
+<rect width="512" height="512" fill="#d6156b"/>
+<rect width="256" height="256" fill="#3b3639"/>
+<rect x="256" width="256" height="256" fill="#fff"/>
+<rect y="256" width="256" height="256" fill="#fff"/>
+<rect x="256" y="256" width="256" height="256" fill="#b80f5c"/>
+<rect x="296" y="40" width="176" height="176" fill="none" stroke="#d6156b" stroke-width="22"/>
+<circle cx="54" cy="58" r="13" fill="#d6156b"/><circle cx="118" cy="58" r="13" fill="#fff"/><circle cx="182" cy="58" r="13" fill="#d6156b"/><circle cx="54" cy="122" r="13" fill="#fff"/><circle cx="118" cy="122" r="13" fill="#d6156b"/><circle cx="182" cy="122" r="13" fill="#fff"/><circle cx="54" cy="186" r="13" fill="#d6156b"/><circle cx="118" cy="186" r="13" fill="#fff"/><circle cx="182" cy="186" r="13" fill="#d6156b"/>
+<circle cx="54" cy="314" r="13" fill="#3b3639"/><circle cx="118" cy="314" r="13" fill="#d6156b"/><circle cx="182" cy="314" r="13" fill="#3b3639"/><circle cx="54" cy="378" r="13" fill="#d6156b"/><circle cx="118" cy="378" r="13" fill="#3b3639"/><circle cx="182" cy="378" r="13" fill="#d6156b"/><circle cx="54" cy="442" r="13" fill="#3b3639"/><circle cx="118" cy="442" r="13" fill="#d6156b"/><circle cx="182" cy="442" r="13" fill="#3b3639"/>
+<circle cx="300" cy="300" r="8" fill="#fff"/><circle cx="352" cy="300" r="8" fill="#ffffffaa"/><circle cx="404" cy="300" r="8" fill="#fff"/><circle cx="456" cy="300" r="8" fill="#ffffffaa"/><circle cx="300" cy="352" r="8" fill="#ffffffaa"/><circle cx="352" cy="352" r="8" fill="#fff"/><circle cx="404" cy="352" r="8" fill="#ffffffaa"/><circle cx="456" cy="352" r="8" fill="#fff"/><circle cx="300" cy="404" r="8" fill="#fff"/><circle cx="352" cy="404" r="8" fill="#ffffffaa"/><circle cx="404" cy="404" r="8" fill="#fff"/><circle cx="456" cy="404" r="8" fill="#ffffffaa"/><circle cx="300" cy="456" r="8" fill="#ffffffaa"/><circle cx="352" cy="456" r="8" fill="#fff"/><circle cx="404" cy="456" r="8" fill="#ffffffaa"/><circle cx="456" cy="456" r="8" fill="#fff"/>
+<circle cx="256" cy="256" r="174" fill="#3b3639" filter="url(#sh)"/>
+<circle cx="256" cy="256" r="160" fill="#fff"/>
+<path d="M186 176 L256 266 L326 176" fill="none" stroke="#d6156b" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196 336 H316" stroke="#3b3639" stroke-width="12" stroke-linecap="round"/>
+<g fill="#fff" stroke="#3b3639" stroke-width="9"><circle cx="196" cy="336" r="14"/><circle cx="256" cy="336" r="14" fill="#d6156b"/><circle cx="316" cy="336" r="14"/></g>
+</g></svg>
