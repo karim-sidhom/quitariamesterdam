@@ -477,7 +477,8 @@ function fetchJson(url,ms){
 function getData(){
   var R=40,errs=[],la=AMS[0],lo=AMS[1];
   var ac2=function(j){return(j.ac||j.aircraft||[]).map(norm)};
-  var S=[["adsb.lol","https://api.adsb.lol/v2/point/"+la+"/"+lo+"/"+R,ac2],
+  var S=[["worker","https://schiphol.lordsidhom78.workers.dev/adsb?lat="+la+"&lon="+lo+"&r="+R,ac2],
+   ["adsb.lol","https://api.adsb.lol/v2/point/"+la+"/"+lo+"/"+R,ac2],
    ["adsb.one","https://api.adsb.one/v2/point/"+la+"/"+lo+"/"+R,ac2],
    ["airplanes.live","https://api.airplanes.live/v2/point/"+la+"/"+lo+"/"+R,ac2],
    ["adsb.fi","https://opendata.adsb.fi/api/v2/lat/"+la+"/lon/"+lo+"/dist/"+R,ac2],
