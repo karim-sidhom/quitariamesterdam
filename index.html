@@ -212,11 +212,13 @@ animation:goldb 3s linear infinite,goldg 2.4s ease-in-out infinite;box-shadow:0 
 .apr2 i{width:10px;height:10px;border-radius:50%;background:var(--c)}.apr2 em{font-style:normal;font-weight:700;color:var(--c)}.apr2 u{text-decoration:none;color:var(--mut);font-variant-numeric:tabular-nums;min-width:64px;text-align:end}
 .apr2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
 .apn{color:var(--mut);font-size:.78rem;margin:10px 4px 0}
-.apic{background:none;border:0}.apr{width:30px;height:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8));transform-origin:50% 50%}
+.apic{background:none;border:0}.apr{width:34px;height:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8));transform-origin:50% 50%}
 .apb{display:inline-block;padding:2px 8px;border-radius:99px;background:#0d1a6e;color:#fff;font:800 11px system-ui,sans-serif;white-space:nowrap;border:1px solid #fff;text-shadow:none}
 .app{font:13px system-ui,sans-serif;color:#10222b;text-shadow:none;min-width:200px}.app b{font-size:15px}
 .apt{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:99px;color:#08121c;font-weight:800;font-size:11px}
 .app table{border-collapse:collapse;margin-top:6px;width:100%}.app td{padding:2px 0;vertical-align:top}.app td:first-child{color:#5b6b75;padding-inline-end:10px}
+#apph img,.app #apph img{height:150px;object-fit:cover;background:#dfe4e8}.aprt .rc b{font-size:12px!important;color:#10222b}.aprt{margin:6px 0 2px;padding:6px 8px;border-radius:8px;background:#eef3f6;border-inline-start:4px solid var(--ac,#4cc9f0)}.aprt .rr{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}.aprt .rr i{font-style:normal;color:#5b6b75}.aprt .rc{color:#5b6b75;font-size:11px;line-height:1.3}.apal{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+.aplg{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.aplgc{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #d5dde3;border-radius:8px;padding:4px 8px;min-height:36px}.app .aplgc img{display:block;width:auto;max-width:110px;height:28px;object-fit:contain;margin:0;border-radius:0}.aplgc span{font-weight:700;font-size:12px}.aplgc:not(.nolg):not(.aplgm) span{display:none}.aplgm img{height:20px!important}.aplgc.nolg img{display:none}
 .app img{display:block;width:100%;border-radius:6px;margin-top:6px}.app small{display:block;color:#5b6b75;font-size:10px;margin-top:2px}
 .apw.apfs{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px calc(env(safe-area-inset-bottom,0px) + 6px);display:flex;flex-direction:column;background:#0b1d33;overflow:hidden}
 .apw.apfs #apm{flex:1;height:auto;min-height:0;margin:6px 0;border-radius:8px}
@@ -439,26 +441,41 @@ var T={
 fr:{h:"✈️ Aéroport de Schiphol",land:"Atterrissent",to:"Décollent",gnd:"Au sol",fly:"En vol",all:"Tous",
  landS:"Atterrit",toS:"Décolle",gndS:"Au sol",flyS:"En vol",alt:"Altitude",spd:"Vitesse",vs:"Taux vertical",reg:"Immatriculation",typ:"Appareil",air:"Compagnie",
  load:"Connexion aux avions en direct…",ok:"En direct · mis à jour il y a {s} s · source : {src}",err:"Données indisponibles, nouvel essai…",none:"Aucun avion dans cette catégorie pour le moment.",
- nb:"avions",note:"Vrais avions, positions réelles reçues par ADS-B (adsb.lol / airplanes.live / OpenSky). Les positions sont lissées entre deux mises à jour.",ph:"Photo",ft:"ft",kt:"nœuds",fpm:"ft/min",follow:"Voir sur la carte",jump:"✈️ Aller à l’aéroport de Schiphol (avions en direct)",fs:"Plein écran",fsx:"Quitter"},
+ nb:"avions",note:"Vrais avions, positions réelles reçues par ADS-B (adsb.lol / airplanes.live / OpenSky). Les positions sont lissées entre deux mises à jour.",ph:"Photo",ft:"ft",kt:"nœuds",fpm:"ft/min",follow:"Voir sur la carte",jump:"✈️ Aller à l’aéroport de Schiphol (avions en direct)",fs:"Plein écran",fsx:"Quitter",dep:"Part de",arr:"Va à",rl:"Recherche de l’itinéraire…",rn:"Itinéraire inconnu pour ce vol",dist:"Distance",dur:"Durée du vol (estimée)",left:"Reste environ",eta:"arrivée vers"},
 en:{h:"✈️ Schiphol Airport",land:"Landing",to:"Taking off",gnd:"On ground",fly:"In flight",all:"All",
  landS:"Landing",toS:"Taking off",gndS:"On ground",flyS:"In flight",alt:"Altitude",spd:"Speed",vs:"Vertical rate",reg:"Registration",typ:"Aircraft",air:"Airline",
  load:"Connecting to live aircraft…",ok:"Live · updated {s}s ago · source: {src}",err:"Data unavailable, retrying…",none:"No aircraft in this category right now.",
- nb:"aircraft",note:"Real aircraft, real positions received via ADS-B (adsb.lol / airplanes.live / OpenSky). Positions are smoothed between updates.",ph:"Photo",ft:"ft",kt:"kt",fpm:"ft/min",follow:"Show on map",jump:"✈️ Go to Schiphol Airport (live planes)",fs:"Full screen",fsx:"Exit"},
+ nb:"aircraft",note:"Real aircraft, real positions received via ADS-B (adsb.lol / airplanes.live / OpenSky). Positions are smoothed between updates.",ph:"Photo",ft:"ft",kt:"kt",fpm:"ft/min",follow:"Show on map",jump:"✈️ Go to Schiphol Airport (live planes)",fs:"Full screen",fsx:"Exit",dep:"From",arr:"To",rl:"Looking up the route…",rn:"Route unknown for this flight",dist:"Distance",dur:"Flight time (estimated)",left:"About",eta:"left · arriving around"},
 ar:{h:"✈️ مطار سخيبول",land:"تهبط",to:"تقلع",gnd:"على الأرض",fly:"في الجو",all:"الكل",
  landS:"تهبط",toS:"تقلع",gndS:"على الأرض",flyS:"في الجو",alt:"الارتفاع",spd:"السرعة",vs:"المعدل العمودي",reg:"رقم التسجيل",typ:"الطائرة",air:"الشركة",
  load:"جارٍ الاتصال بالطائرات المباشرة…",ok:"مباشر · تم التحديث منذ {s} ث · المصدر: {src}",err:"البيانات غير متاحة، إعادة المحاولة…",none:"لا توجد طائرات في هذه الفئة حالياً.",
- nb:"طائرات",note:"طائرات حقيقية ومواقع حقيقية عبر ADS-B (adsb.lol / airplanes.live / OpenSky). يتم تنعيم المواقع بين التحديثات.",ph:"صورة",ft:"قدم",kt:"عقدة",fpm:"قدم/د",follow:"عرض على الخريطة",jump:"✈️ الذهاب إلى مطار سخيبول (طائرات مباشرة)",fs:"ملء الشاشة",fsx:"خروج"}
+ nb:"طائرات",note:"طائرات حقيقية ومواقع حقيقية عبر ADS-B (adsb.lol / airplanes.live / OpenSky). يتم تنعيم المواقع بين التحديثات.",ph:"صورة",ft:"قدم",kt:"عقدة",fpm:"قدم/د",follow:"عرض على الخريطة",jump:"✈️ الذهاب إلى مطار سخيبول (طائرات مباشرة)",fs:"ملء الشاشة",fsx:"خروج",dep:"من",arr:"إلى",rl:"جارٍ البحث عن المسار…",rn:"المسار غير معروف لهذه الرحلة",dist:"المسافة",dur:"مدة الرحلة (تقديرية)",left:"المتبقي حوالي",eta:"الوصول حوالي"}
 };
 function lang(){var l="fr";try{l=localStorage.getItem("amsLang")||document.documentElement.lang||"fr"}catch(e){}return T[l]?l:"fr"}
 function tr(){return T[lang()]}
 var TYPES={A318:"Airbus A318",A319:"Airbus A319",A320:"Airbus A320",A20N:"Airbus A320neo",A321:"Airbus A321",A21N:"Airbus A321neo",A332:"Airbus A330-200",A333:"Airbus A330-300",A339:"Airbus A330-900",A359:"Airbus A350-900",A35K:"Airbus A350-1000",A388:"Airbus A380",
 B737:"Boeing 737",B738:"Boeing 737-800",B739:"Boeing 737-900",B38M:"Boeing 737 MAX 8",B744:"Boeing 747-400",B748:"Boeing 747-8",B752:"Boeing 757-200",B763:"Boeing 767-300",B772:"Boeing 777-200",B77W:"Boeing 777-300ER",B788:"Boeing 787-8",B789:"Boeing 787-9",B78X:"Boeing 787-10",
 E190:"Embraer 190",E195:"Embraer 195",E75L:"Embraer 175",E170:"Embraer 170",E290:"Embraer E190-E2",E295:"Embraer E195-E2",BCS3:"Airbus A220-300",BCS1:"Airbus A220-100",CRJ9:"CRJ-900",AT76:"ATR 72",DH8D:"Dash 8 Q400",C25A:"Cessna Citation",GLF5:"Gulfstream G550",GLF6:"Gulfstream G650"};
-var AIRL={KLM:"KLM",TRA:"Transavia",TVF:"Transavia France",MPH:"Martinair",DAL:"Delta",UAL:"United",AAL:"American",EZY:"easyJet",EJU:"easyJet Europe",RYR:"Ryanair",BAW:"British Airways",DLH:"Lufthansa",AFR:"Air France",SAS:"SAS",FIN:"Finnair",IBE:"Iberia",VLG:"Vueling",TAP:"TAP",SWR:"Swiss",AUA:"Austrian",THY:"Turkish",UAE:"Emirates",QTR:"Qatar",ETD:"Etihad",SIA:"Singapore",CPA:"Cathay",KAL:"Korean Air",ANA:"ANA",JAL:"JAL",CSN:"China Southern",CES:"China Eastern",ELY:"El Al",RAM:"Royal Air Maroc",TAR:"Tunisair",AIC:"Air India",WZZ:"Wizz Air",NOZ:"Norwegian",CND:"Corendon",SXS:"SunExpress",PGT:"Pegasus",LOT:"LOT",BEL:"Brussels Airlines",CLX:"Cargolux",MPH2:"Martinair Cargo",FDX:"FedEx",UPS:"UPS",BOX:"AeroLogic",ICE:"Icelandair",TOM:"TUI",TUI:"TUI",BCS:"European Air Transport"};
+var AIRL={KLM:"KLM",TRA:"Transavia",TVF:"Transavia France",MPH:"Martinair",DAL:"Delta",UAL:"United",AAL:"American",EZY:"easyJet",EJU:"easyJet Europe",RYR:"Ryanair",BAW:"British Airways",DLH:"Lufthansa",AFR:"Air France",SAS:"SAS",FIN:"Finnair",IBE:"Iberia",VLG:"Vueling",TAP:"TAP",SWR:"Swiss",AUA:"Austrian",THY:"Turkish",UAE:"Emirates",QTR:"Qatar",ETD:"Etihad",SIA:"Singapore",CPA:"Cathay",KAL:"Korean Air",ANA:"ANA",JAL:"JAL",CSN:"China Southern",CES:"China Eastern",ELY:"El Al",RAM:"Royal Air Maroc",TAR:"Tunisair",AIC:"Air India",WZZ:"Wizz Air",NOZ:"Norwegian",CND:"Corendon",SXS:"SunExpress",PGT:"Pegasus",LOT:"LOT",BEL:"Brussels Airlines",CLX:"Cargolux",MPH2:"Martinair Cargo",FDX:"FedEx",UPS:"UPS",BOX:"AeroLogic",ICE:"Icelandair",TOM:"TUI",TUI:"TUI",BCS:"DHL (European Air Transport)",KLC:"KLM Cityhopper",EIN:"Aer Lingus",AEE:"Aegean",EXS:"Jet2",BTI:"airBaltic",ITY:"ITA Airways",EWG:"Eurowings",CFE:"BA CityFlyer",DHK:"DHL Air",ACA:"Air Canada",EZS:"easyJet Switzerland",NSZ:"Norwegian",VOE:"Volotea",ROT:"Tarom",TAY:"ASL Airlines",GEC:"Lufthansa Cargo",CLH:"Lufthansa CityLine",HOP:"Air France Hop",BEE:"Flybe",KQA:"Kenya Airways",MSR:"EgyptAir",SVA:"Saudia",AUI:"Ukraine Intl",CTN:"Croatia Airlines",ADB:"Antonov",CAL:"China Airlines",CCA:"Air China",EVA:"EVA Air",SAA:"South African",ABR:"ASL Ireland",TFL:"TUI fly NL",JAF:"TUI fly Belgium"};
+// Vraies livrées des compagnies : [fuselage, dérive/empennage, accent (moteurs)]
+var ACOL={KLM:["#00A1DE","#00A1DE","#ffffff"],KLC:["#00A1DE","#00A1DE","#ffffff"],MPH:["#ffffff","#00A1DE","#0B3D91"],TRA:["#ffffff","#00D66C","#0A7F4F"],TVF:["#ffffff","#00D66C","#0A7F4F"],DAL:["#ffffff","#003366","#E01933"],UAL:["#ffffff","#0033A0","#0033A0"],AAL:["#C9CFD4","#C30019","#0078D2"],EZY:["#ffffff","#FF6600","#FF6600"],EJU:["#ffffff","#FF6600","#FF6600"],EZS:["#ffffff","#FF6600","#FF6600"],RYR:["#ffffff","#073590","#F1C933"],BAW:["#ffffff","#075AAA","#EB2226"],CFE:["#ffffff","#075AAA","#EB2226"],DLH:["#ffffff","#05164D","#FFAD00"],CLH:["#ffffff","#05164D","#FFAD00"],GEC:["#ffffff","#05164D","#FFAD00"],AFR:["#ffffff","#002157","#E4002B"],HOP:["#ffffff","#002157","#E4002B"],SAS:["#ffffff","#2C3E9A","#2C3E9A"],FIN:["#ffffff","#0B1560","#0B1560"],IBE:["#ffffff","#D7192D","#FFCC00"],VLG:["#ffffff","#FFCC00","#5A5A5A"],TAP:["#ffffff","#00A651","#E2001A"],SWR:["#ffffff","#E2001A","#E2001A"],AUA:["#ffffff","#E2001A","#E2001A"],THY:["#ffffff","#C70A0C","#C70A0C"],UAE:["#ffffff","#D71921","#C5A572"],QTR:["#C9CFD4","#5C0632","#5C0632"],ETD:["#ffffff","#BD8B13","#8C6A2A"],SIA:["#ffffff","#1D3C78","#F99F1C"],CPA:["#ffffff","#006564","#006564"],KAL:["#5BB5E5","#5BB5E5","#E30613"],ANA:["#ffffff","#13448F","#13448F"],JAL:["#ffffff","#CC0000","#CC0000"],CSN:["#ffffff","#0A64AF","#E60012"],CES:["#ffffff","#1A2A6C","#E60012"],ELY:["#ffffff","#0A2C76","#0A2C76"],RAM:["#ffffff","#C2002F","#00804A"],TAR:["#ffffff","#E30613","#E30613"],AIC:["#ffffff","#DA0E29","#F5A623"],WZZ:["#ffffff","#C6007E","#2E2E8F"],NOZ:["#ffffff","#D81939","#0A2C76"],NSZ:["#ffffff","#D81939","#0A2C76"],CND:["#ffffff","#E2001A","#E2001A"],SXS:["#ffffff","#FDB913","#0057A8"],PGT:["#ffffff","#FDC300","#E30613"],LOT:["#ffffff","#1B3C8A","#1B3C8A"],BEL:["#ffffff","#E2001A","#002A5C"],CLX:["#ffffff","#00A3E0","#E2001A"],FDX:["#ffffff","#4D148C","#FF6600"],UPS:["#351C15","#351C15","#FFB500"],BOX:["#ffffff","#003E7E","#003E7E"],ICE:["#ffffff","#003F7F","#FFC20E"],TOM:["#ffffff","#70CBF4","#D40E14"],TUI:["#ffffff","#70CBF4","#D40E14"],TFL:["#ffffff","#70CBF4","#D40E14"],JAF:["#ffffff","#70CBF4","#D40E14"],BCS:["#FFCC00","#FFCC00","#D40511"],DHK:["#FFCC00","#FFCC00","#D40511"],EIN:["#ffffff","#006272","#00A551"],AEE:["#ffffff","#0B2E6F","#4FA3DB"],EXS:["#ffffff","#E4002B","#E4002B"],BTI:["#ffffff","#B6D23A","#1C1C1C"],ITY:["#ffffff","#0B2A8C","#0B2A8C"],EWG:["#ffffff","#A3195B","#A3195B"],ACA:["#ffffff","#1C1C1C","#D22630"],VOE:["#ffffff","#E5007D","#E5007D"],ROT:["#ffffff","#0A2C76","#E2001A"],KQA:["#ffffff","#C8102E","#000000"],MSR:["#ffffff","#0A2C76","#C5A572"],SVA:["#ffffff","#00664F","#00664F"],CCA:["#ffffff","#E60012","#E60012"],CAL:["#ffffff","#E3A1B6","#0A2C76"],EVA:["#ffffff","#00754A","#F99F1C"],SAA:["#ffffff","#0A2C76","#00A551"],CTN:["#ffffff","#0A2C76","#E2001A"],AUI:["#ffffff","#0057B8","#FFD700"],TAY:["#ffffff","#0A2C76","#0A2C76"],ABR:["#ffffff","#0A2C76","#0A2C76"],ADB:["#ffffff","#0057B8","#FFD700"],BEE:["#ffffff","#5C2D91","#E5007D"],LOG:["#ffffff","#0A2C76","#E2001A"]};
 var COL={land:"#ff9f1c",to:"#3ecf9f",gnd:"#9aa7b2",fly:"#4cc9f0"};
-var PLANE='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor" stroke="#08121c" stroke-width="1" stroke-linejoin="round"/></svg>';
+function PLANE(c){ // avion vu de dessus aux couleurs de la compagnie
+  var o='stroke="#08121c" stroke-width=".7" stroke-linejoin="round"';
+  return '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">'
+  +'<path d="M16 11.5L30.5 19.6V21.4L16 17.8L1.5 21.4V19.6Z" fill="#dfe4e8" '+o+'/>'
+  +'<rect x="7.6" y="14.6" width="2.6" height="4.6" rx="1.2" fill="'+c[2]+'" '+o+'/><rect x="21.8" y="14.6" width="2.6" height="4.6" rx="1.2" fill="'+c[2]+'" '+o+'/>'
+  +'<path d="M16 25.2L22.4 28.9V30.4L16 29.2L9.6 30.4V28.9Z" fill="'+c[1]+'" '+o+'/>'
+  +'<path d="M16 1.2C17.4 1.2 18.1 3 18.1 5V27.5C18.1 29.6 17.2 30.8 16 30.8S13.9 29.6 13.9 27.5V5C13.9 3 14.6 1.2 16 1.2Z" fill="'+c[0]+'" '+o+'/>'
+  +'<path d="M14 19.5H18V27.5C18 29.6 17.2 30.8 16 30.8S14 29.6 14 27.5Z" fill="'+c[1]+'"/>'
+  +'<rect x="14.9" y="20.5" width="2.2" height="10" rx="1" fill="'+c[2]+'" stroke="'+c[1]+'" stroke-width=".5"/>'
+  +'<path d="M27.6 18L30.5 19.6V21.4L27.6 20.7Z" fill="'+c[1]+'"/><path d="M4.4 18L1.5 19.6V21.4L4.4 20.7Z" fill="'+c[1]+'"/>'
+  +'<path d="M14.6 3.6Q16 2.4 17.4 3.6L17.2 4.6Q16 3.9 14.8 4.6Z" fill="#1d2b36"/>'
+  +'</svg>'}
+function PLANE_OLD(f,st){return'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="'+f+'" stroke="'+st+'" stroke-width="'+(st==="#08121c"?1:1.3)+'" stroke-linejoin="round"/></svg>'}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
+var routeCache={},routeBusy={};
 var lastErr="",badge=null,fsBtn=null,map=null,ac={},filt="all",lastOk=0,srcName="",timer=null,visible=false,busy=false,selHex=null,photoCache={};
 function norm(a){ // adsb.lol / airplanes.live
   if(a.lat==null||a.lon==null)return null;
@@ -497,10 +514,63 @@ function phase(p){
   return"fly";
 }
 function name(k){var t=tr();return{land:t.landS,to:t.toS,gnd:t.gndS,fly:t.flyS}[k]}
-function airline(cs){var m=/^([A-Z]{3})\d/.exec(cs||"");return m&&AIRL[m[1]]?AIRL[m[1]]:""}
+var IATA={KLM:"KL",KLC:"WA",TRA:"HV",TVF:"TO",MPH:"MP",DAL:"DL",UAL:"UA",AAL:"AA",EZY:"U2",EJU:"EC",EZS:"DS",RYR:"FR",BAW:"BA",CFE:"BA",DLH:"LH",CLH:"LH",GEC:"LH",AFR:"AF",HOP:"A5",SAS:"SK",FIN:"AY",IBE:"IB",VLG:"VY",TAP:"TP",SWR:"LX",AUA:"OS",THY:"TK",UAE:"EK",QTR:"QR",ETD:"EY",SIA:"SQ",CPA:"CX",KAL:"KE",ANA:"NH",JAL:"JL",CSN:"CZ",CES:"MU",ELY:"LY",RAM:"AT",TAR:"TU",AIC:"AI",WZZ:"W6",NOZ:"DY",NSZ:"D8",CND:"CD",SXS:"XQ",PGT:"PC",LOT:"LO",BEL:"SN",CLX:"CV",FDX:"FX",UPS:"5X",BOX:"3S",ICE:"FI",TOM:"BY",TUI:"X3",TFL:"OR",JAF:"TB",BCS:"QY",DHK:"D0",EIN:"EI",AEE:"A3",EXS:"LS",BTI:"BT",ITY:"AZ",EWG:"EW",ACA:"AC",VOE:"V7",ROT:"RO",KQA:"KQ",MSR:"MS",SVA:"SV",CCA:"CA",CAL:"CI",EVA:"BR",SAA:"SA",CTN:"OU",AUI:"PS",TAY:"3V",ABR:"AG",BEE:"BE",LOG:"LM"};
+// Constructeur de l'avion (d'après le code de type OACI)
+function maker(t){t=t||"";var M=[[/^(A3|A2|BCS)/,"Airbus","airbus.com"],[/^(B7|B3)/,"Boeing","boeing.com"],[/^E\d/,"Embraer","embraer.com"],[/^CRJ|^CL\d|^GL[\dE]/,"Bombardier","bombardier.com"],[/^AT\d/,"ATR","atr-aircraft.com"],[/^DH8/,"De Havilland","dehavilland.com"],[/^GLF|^G[2-7]\d\d/,"Gulfstream","gulfstream.com"],[/^C\d|^C25|^C68|^C56/,"Cessna","cessna.txtav.com"],[/^PC\d/,"Pilatus","pilatus-aircraft.com"],[/^F(A|2|7|9)|^FA/,"Dassault","dassault-aviation.com"],[/^SU9/,"Sukhoi","uacrussia.ru"],[/^AN\d|^A1(2|4)/,"Antonov","antonov.com"],[/^EC\d|^H1\d/,"Airbus Helicopters","airbus.com"]];
+  for(var i=0;i<M.length;i++)if(M[i][0].test(t))return{n:M[i][1],d:M[i][2]};return null}
+function logosHtml(p,al){
+  var c=icao3(p.cs),r=routeCache[p.cs],ic=ACOL[c]||AIRL[c]?c:(r&&r.ai)||c,ia=IATA[ic]||(r&&r.aiata)||"",mk=maker(p.type),h="";
+  var B=window.__lgBad=window.__lgBad||{},err="window.__lgBad[this.getAttribute('src')]=1;var n=this.dataset.n;if(n){this.dataset.n='';this.src=n}else{this.parentNode.classList.add('nolg')}";
+  if(ic){var U=["https://www.flightaware.com/images/airline_logos/180px/"+ic+".png",ia?"https://pics.avs.io/200/80/"+ia+".png":""].filter(function(u){return u&&!B[u]});
+    h+=U.length?'<div class="aplgc" title="'+esc(al||ic)+'"><img alt="" referrerpolicy="no-referrer" src="'+esc(U[0])+'" data-n="'+esc(U[1]||"")+'" onerror="'+err+'"><span>'+esc(al||ic)+'</span></div>':'<div class="aplgc nolg"><span>'+esc(al||ic)+'</span></div>'}
+  if(mk){var mu="https://www.google.com/s2/favicons?domain="+mk.d+"&sz=64";h+='<div class="aplgc aplgm'+(B[mu]?' nolg':'')+'" title="'+esc(mk.n)+'">'+(B[mu]?'':'<img alt="" referrerpolicy="no-referrer" src="'+esc(mu)+'" onerror="window.__lgBad[this.getAttribute(\'src\')]=1;this.parentNode.classList.add(\'nolg\')">')+'<span>'+esc(mk.n)+'</span></div>'}
+  return h?'<div class="aplg">'+h+'</div>':"";
+}
+function icao3(cs){var m=/^([A-Z]{3})\d/.exec(cs||"");return m?m[1]:""}
+function airline(cs){var c=icao3(cs),r=routeCache[cs];return AIRL[c]||(r&&r.al)||""}
+function acol(p){var r=routeCache[p.cs],c=ACOL[icao3(p.cs)]||(r&&r.ai&&ACOL[r.ai]);if(c)return c;var k=COL[phase(p)];return[k,k,"#08121c"]}
+function acMain(p){var c=acol(p);return c[0]==="#ffffff"||c[0]==="#C9CFD4"?c[1]:c[0]}
+// Itinéraire : adsbdb.com, puis adsb.lol en secours
+function apTxt(a){return a?[a.iata||a.icao,a.city||a.name].filter(Boolean).join(" · "):""}
+function loadRoute(p){
+  var cs=p.cs;if(!cs||routeCache[cs]!==undefined||routeBusy[cs])return;routeBusy[cs]=1;
+  var done=function(r){routeCache[cs]=r;delete routeBusy[cs];Object.keys(ac).forEach(function(h){var o=ac[h];if(o.p.cs!==cs)return;[o.m,o.mm].forEach(function(m){if(m)m.setIcon(icon(o.p));if(m&&m.isPopupOpen())m.getPopup().setContent(popupHtml(o.p))})})};
+  fetchJson("https://api.adsbdb.com/v0/callsign/"+encodeURIComponent(cs),7000).then(function(j){
+    var fr=j&&j.response&&j.response.flightroute;if(!fr||!fr.origin||!fr.destination)throw 0;
+    var f=function(a){return{iata:a.iata_code,icao:a.icao_code,name:a.name,city:a.municipality,cty:a.country_name,lat:a.latitude,lon:a.longitude}};
+    done({o:f(fr.origin),d:f(fr.destination),al:fr.airline&&fr.airline.name||"",ai:fr.airline&&fr.airline.icao||"",aiata:fr.airline&&fr.airline.iata||""});
+  }).catch(function(){
+    var c=new AbortController(),t=setTimeout(function(){c.abort()},7000);
+    return fetch("https://api.adsb.lol/api/0/routeset",{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({planes:[{callsign:cs,lat:p.lat,lng:p.lon}]})})
+    .then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()}).then(function(a){
+      var x=a&&a[0],ap=x&&x._airports;if(!ap||ap.length<2)throw 0;
+      var f=function(a){return{iata:a.iata,icao:a.icao,name:a.name,city:a.location,cty:a.countryiso2,lat:a.lat,lon:a.lon}};
+      done({o:f(ap[0]),d:f(ap[ap.length-1]),al:""});
+    });
+  }).catch(function(){done(null)});
+}
+function km(a,b,c,d){var R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 2*R*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
+function hmin(m){m=Math.max(0,Math.round(m));var h=Math.floor(m/60);return(h?h+" h ":"")+(h?("0"+m%60).slice(-2):m%60+" min")}
+function timeHtml(p,r){
+  var t=tr(),o=r.o,d=r.d;if(o.lat==null||d.lat==null)return"";
+  var D=km(+o.lat,+o.lon,+d.lat,+d.lon);if(!(D>0))return"";
+  var dur=D/780*60+25,h='<div class="rc">'+esc(t.dist)+' : <b>'+Math.round(D)+' km</b> · '+esc(t.dur)+' : <b>'+hmin(dur)+'</b></div>';
+  if(!p.gnd&&p.gs>80){var rest=km(p.lat,p.lon,+d.lat,+d.lon)/(p.gs*1.852)*60+(p.alt>15000?12:4);
+    if(rest<dur+60){var e=new Date(Date.now()+rest*60000);h+='<div class="rc">'+esc(t.left)+' <b>'+hmin(rest)+'</b> · '+esc(t.eta)+' <b dir="ltr">'+("0"+e.getHours()).slice(-2)+':'+("0"+e.getMinutes()).slice(-2)+'</b></div>'}}
+  return h;
+}
+function routeHtml(p){
+  var t=tr(),c=acMain(p);
+  if(!p.cs)return"";
+  var r=routeCache[p.cs];
+  if(r===undefined)return'<div class="aprt" style="--ac:'+c+'"><span class="rc">'+esc(t.rl)+'</span></div>';
+  if(!r)return'<div class="aprt" style="--ac:'+c+'"><span class="rc">'+esc(t.rn)+'</span></div>';
+  var row=function(lb,a){return'<div class="rc">'+esc(lb)+' : <b style="font-size:12px;color:#10222b">'+esc(apTxt(a))+'</b>'+(a.name&&a.city&&a.name.indexOf(a.city)<0?'<br>'+esc(a.name):"")+(a.cty?' ('+esc(a.cty)+')':"")+'</div>'};
+  return'<div class="aprt" style="--ac:'+c+'"><div class="rr" dir="ltr">'+esc(r.o.iata||r.o.icao||"?")+' <i>✈ →</i> '+esc(r.d.iata||r.d.icao||"?")+'</div>'+row(t.dep,r.o)+row(t.arr,r.d)+timeHtml(p,r)+'</div>';
+}
 function icon(p){
   var k=phase(p);
-  return LL().divIcon({className:"apic",html:'<div class="apr" style="color:'+COL[k]+';transform:rotate('+Math.round(p.trk)+'deg)">'+PLANE+'</div>',iconSize:[30,30],iconAnchor:[15,15]});
+  return LL().divIcon({className:"apic",html:'<div class="apr" style="filter:drop-shadow(0 0 3px '+COL[k]+') drop-shadow(0 2px 3px rgba(0,0,0,.8));transform:rotate('+Math.round(p.trk)+'deg)">'+PLANE(acol(p))+'</div>',iconSize:[34,34],iconAnchor:[17,17]});
 }
 function initMap(){
   if(map||!LL())return;
@@ -553,8 +623,8 @@ function popupHtml(p){
   var t=tr(),k=phase(p),al=airline(p.cs),ty=TYPES[p.type]||p.type||"—";
   var vr=Math.round(p.vr/50)*50;
   return '<div class="app" dir="auto"><b>'+esc(p.cs||p.hex.toUpperCase())+'</b> <span class="apt" style="background:'+COL[k]+'">'+esc(name(k))+'</span>'
-   +'<div id="apph"></div>'
-   +'<table><tr><td>'+esc(t.air)+'</td><td>'+esc(al||"—")+'</td></tr><tr><td>'+esc(t.typ)+'</td><td>'+esc(ty)+'</td></tr>'
+   +'<div id="apph">'+(photoCache[p.hex]?'<a href="'+esc(photoCache[p.hex].link)+'" target="_blank" rel="noopener"><img alt="" src="'+esc(photoCache[p.hex].src)+'"></a><small>'+esc(t.ph)+' © '+esc(photoCache[p.hex].by)+' · Planespotters.net</small>':'')+'</div>'+logosHtml(p,al)+routeHtml(p)
+   +'<table><tr><td>'+esc(t.air)+'</td><td>'+(al?'<span class="apal" style="background:'+acMain(p)+'"></span>':'')+esc(al||"—")+'</td></tr><tr><td>'+esc(t.typ)+'</td><td>'+esc(ty)+'</td></tr>'
    +(p.reg?'<tr><td>'+esc(t.reg)+'</td><td>'+esc(p.reg)+'</td></tr>':'')
    +'<tr><td>'+esc(t.alt)+'</td><td dir="ltr">'+(p.gnd?"0":Math.round(p.alt))+' '+t.ft+'</td></tr>'
    +'<tr><td>'+esc(t.spd)+'</td><td dir="ltr">'+Math.round(p.gs)+' '+t.kt+'</td></tr>'
@@ -562,7 +632,7 @@ function popupHtml(p){
 }
 function loadPhoto(p){
   if(!p.hex)return;
-  var put=function(d){var el=document.getElementById("apph");if(!el||selHex!==p.hex||!d)return;
+  var put=function(d){if(selHex!==p.hex||!d)return;var o=ac[p.hex];if(o){[o.m,o.mm].forEach(function(m){if(m&&m.isPopupOpen())m.getPopup().setContent(popupHtml(o.p))});return}var el=document.getElementById("apph");if(!el)return;
     el.innerHTML='<a href="'+esc(d.link)+'" target="_blank" rel="noopener"><img alt="" src="'+esc(d.src)+'"></a><small>'+esc(tr().ph)+' © '+esc(d.by)+' · Planespotters.net</small>'};
   if(photoCache[p.hex]!==undefined)return put(photoCache[p.hex]);
   fetchJson("https://api.planespotters.net/pub/photos/hex/"+p.hex,6000).then(function(j){
@@ -571,8 +641,8 @@ function loadPhoto(p){
 }
 function mkMarker(p,mp){
   var m=LL().marker([p.lat,p.lon],{icon:icon(p),keyboard:true,title:p.cs||p.hex}).addTo(mp);
-  m.bindPopup(popupHtml(p),{maxWidth:260});
-  m.on("popupopen",function(){selHex=p.hex;var o=ac[p.hex];if(o){m.getPopup().setContent(popupHtml(o.p));loadPhoto(o.p)}});
+  m.bindPopup(popupHtml(p),{maxWidth:260,maxHeight:300,autoPanPadding:[12,12]});
+  m.on("popupopen",function(){selHex=p.hex;try{m.getPopup().options.maxHeight=Math.max(220,mp.getSize().y-70)}catch(e){}var o=ac[p.hex];if(o){m.getPopup().setContent(popupHtml(o.p));loadPhoto(o.p);loadRoute(o.p)}});
   return m;
 }
 function apply(res){
@@ -611,7 +681,7 @@ function render(){
   var order={land:0,to:1,fly:2,gnd:3};
   list=list.filter(function(x){return filt==="all"||x.k===filt}).sort(function(a,b){return order[a.k]-order[b.k]||a.p.alt-b.p.alt});
   $("apL").innerHTML=list.length?list.slice(0,60).map(function(x){var p=x.p;
-    return'<button type="button" class="apr2" data-h="'+esc(p.hex)+'" style="--c:'+COL[x.k]+'"><i></i><b dir="ltr">'+esc(p.cs||p.hex.toUpperCase())+'</b><span dir="auto">'+esc(TYPES[p.type]||p.type||"")+'</span><em dir="auto">'+esc(name(x.k))+'</em><u dir="ltr">'+(p.gnd?"":Math.round(p.alt)+" "+t.ft)+'</u></button>'}).join(""):'<p class="apn">'+esc(t.none)+'</p>';
+    return'<button type="button" class="apr2" data-h="'+esc(p.hex)+'" style="--c:'+acMain(p)+'"><i></i><b dir="ltr">'+esc(p.cs||p.hex.toUpperCase())+'</b><span dir="auto">'+esc(TYPES[p.type]||p.type||"")+'</span><em dir="auto">'+esc(name(x.k))+'</em><u dir="ltr">'+(p.gnd?"":Math.round(p.alt)+" "+t.ft)+'</u></button>'}).join(""):'<p class="apn">'+esc(t.none)+'</p>';
   $("apN").textContent=t.note;fsLabel();setBadge("✈ "+list.length+" "+t.nb+" · ↓"+n.land+" ↑"+n.to,false);var j=$("apJ");if(j)j.textContent=t.jump;
 }
 function poll(){
