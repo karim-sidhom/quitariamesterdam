@@ -2154,6 +2154,8 @@ function ts(s){if(!s)return null;s=String(s);if(/[zZ]$|[+-]\d\d:?\d\d$/.test(s))
 function rtStatus(){if(!rtBox)return;var r=R();
  if(RT.ok)rtBox.textContent=r.on+Object.keys(RT.veh).length+" · "+r.upd+" "+new Date(RT.t).toLocaleTimeString("fr-FR",{timeZone:"Europe/Amsterdam"});
  else rtBox.textContent=RT.err?r.off:r.load}
+/* OVapi écrit Latitude/Longitude avec une majuscule dans Actuals */
+function pLa(p){return p.Latitude!=null?p.Latitude:p.latitude}function pLo(p){return p.Longitude!=null?p.Longitude:p.longitude}
 function rtBuild(data){var now=Date.now(),J={};
  Object.keys(data).forEach(function(lk){var L=data[lk]||{},A=L.Actuals||{},N=L.Network||{};
   Object.keys(A).forEach(function(pk){var p=A[pk];if(!p||p.DataOwnerCode!=="GVB")return;
@@ -2168,9 +2170,9 @@ function rtBuild(data){var now=Date.now(),J={};
   if(!next&&!(prev&&prev.TripStopStatus==="ARRIVED"))return;
   if(!prev&&next&&!s.some(function(x){return x.TripStopStatus==="DRIVING"}))return; /* pas encore parti */
   var la,lo,f=1,del=0,at=false;
-  if(prev&&prev.TripStopStatus==="ARRIVED"){la=prev.latitude;lo=prev.longitude;at=true;del=(ts(prev.ExpectedArrivalTime)-ts(prev.TargetArrivalTime))/1000}
-  else{var tn=ts(next.ExpectedArrivalTime),B=[next.latitude,next.longitude],Ap=null,tp=null;
-   if(prev){Ap=[prev.latitude,prev.longitude];tp=ts(prev.ExpectedDepartureTime)}
+  if(prev&&prev.TripStopStatus==="ARRIVED"){la=pLa(prev);lo=pLo(prev);at=true;del=(ts(prev.ExpectedArrivalTime)-ts(prev.TargetArrivalTime))/1000}
+  else{var tn=ts(next.ExpectedArrivalTime),B=[pLa(next),pLo(next)],Ap=null,tp=null;
+   if(prev){Ap=[pLa(prev),pLo(prev)];tp=ts(prev.ExpectedDepartureTime)}
    else{/* arrêt précédent d'après le réseau de la ligne */Object.keys(j.net).some(function(pc){var P=j.net[pc]||{},c=P[next.UserStopOrderNumber],b=P[next.UserStopOrderNumber-1];
      if(c&&b&&String(c.TimingPointCode)===String(next.TimingPointCode)){Ap=[+b.Latitude,+b.Longitude];return true}return false})}
    if(!Ap||Ap[0]==null)Ap=B;if(!tp||!tn||tn<=tp)tp=tn-90000;
@@ -2268,13 +2270,13 @@ function busBuild(all){var out={};
    if(!next&&!(prev&&prev.TripStopStatus==="ARRIVED"))return;
    if(!prev&&next&&!s.some(function(x){return x.TripStopStatus==="DRIVING"}))return; /* pas encore parti */
    var v={k:jk,lk:lk,ln:String(j.line),dest:j.dest,at:false,del:0};
-   if(prev&&prev.TripStopStatus==="ARRIVED"){v.at=true;v.A=v.B=[+prev.latitude,+prev.longitude];v.stop=prev.TimingPointName;v.del=(ts(prev.ExpectedArrivalTime)-ts(prev.TargetArrivalTime))/1000;
-    if(next)v.B=[+next.latitude,+next.longitude]}
-   else{var tn=ts(next.ExpectedArrivalTime),B=[+next.latitude,+next.longitude],Ap=null,tp=null;
-    if(prev){Ap=[+prev.latitude,+prev.longitude];tp=ts(prev.ExpectedDepartureTime)}
+   if(prev&&prev.TripStopStatus==="ARRIVED"){v.at=true;v.A=v.B=[+pLa(prev),+pLo(prev)];v.stop=prev.TimingPointName;v.del=(ts(prev.ExpectedArrivalTime)-ts(prev.TargetArrivalTime))/1000;
+    if(next)v.B=[+pLa(next),+pLo(next)]}
+   else{var tn=ts(next.ExpectedArrivalTime),B=[+pLa(next),+pLo(next)],Ap=null,tp=null;
+    if(prev){Ap=[+pLa(prev),+pLo(prev)];tp=ts(prev.ExpectedDepartureTime)}
     else Object.keys(N).some(function(pc){var P=N[pc]||{},c=P[next.UserStopOrderNumber],b=P[next.UserStopOrderNumber-1];
       if(c&&b&&String(c.TimingPointCode)===String(next.TimingPointCode)){Ap=[+b.Latitude,+b.Longitude];return true}return false});
-    if(!Ap||isNaN(Ap[0]))Ap=B;if(!tp||!tn||tn<=tp)tp=tn-90000;
+    if(!Ap||isNaN(Ap[0]))Ap=B;if(!tp||!tn||tn<=tp){var dm=Math.hypot((B[0]-Ap[0])*111320,(B[1]-Ap[1])*111320*Math.cos(B[0]*Math.PI/180));tp=tn-Math.max(45000,dm/5*1000)}
     v.A=Ap;v.B=B;v.tp=tp;v.tn=tn;v.stop=next.TimingPointName;v.del=(tn-ts(next.TargetArrivalTime))/1000}
    if(!v.A||isNaN(v.A[0])||isNaN(v.B[0]))return;if(isNaN(v.del))v.del=0;out[jk]=v})});
  return out}
