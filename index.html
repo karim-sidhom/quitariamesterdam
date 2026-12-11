@@ -2982,5 +2982,113 @@ window.__wx7Test=function(d){DATA=d;render()};
 start();
 })();
 </script>
+<script>
+/* ===== Mosquées : horaires de prière (adhan) + iqama du jour, heure d'Amsterdam =====
+   Source : Mawaqit (même worker et même logique que l'app Salati). Si la mosquée n'est pas sur Mawaqit :
+   horaires calculés (approximatifs), sans iqama. S'affiche au toucher d'une mosquée sur la carte
+   et dans la liste « Services » de chaque station. */
+(function(){
+var MWW="https://mawaqit-proxy.lordsidhom78.workers.dev",MWZ={},TZ="Europe/Amsterdam",MQ="🕌";
+var TX={fr:{t:"🕒 Horaires de prière",btn:"🕒 Horaires & iqama",ld:"Chargement des horaires…",p:["Fajr","Dhuhr","Asr","Maghrib","Icha"],sh:"Lever du soleil",ad:"Adhan",iq:"Iqama",ju:"Joumou'a",nx:"Prochaine",src:"Source : Mawaqit",ap:"Horaires calculés (approximatifs) : cette mosquée n'est pas sur Mawaqit, iqama non disponible.",er:"Horaires indisponibles (réseau).",today:"Aujourd'hui à Amsterdam",in:"dans",h:"h",mn:"min"},
+ en:{t:"🕒 Prayer times",btn:"🕒 Prayer & iqama times",ld:"Loading prayer times…",p:["Fajr","Dhuhr","Asr","Maghrib","Isha"],sh:"Sunrise",ad:"Adhan",iq:"Iqama",ju:"Jumu'ah",nx:"Next",src:"Source: Mawaqit",ap:"Calculated times (approximate): this mosque is not on Mawaqit, iqama not available.",er:"Prayer times unavailable (network).",today:"Today in Amsterdam",in:"in",h:"h",mn:"min"},
+ ar:{t:"🕒 مواقيت الصلاة",btn:"🕒 مواقيت الصلاة والإقامة",ld:"جارٍ تحميل المواقيت…",p:["الفجر","الظهر","العصر","المغرب","العشاء"],sh:"الشروق",ad:"الأذان",iq:"الإقامة",ju:"الجمعة",nx:"القادمة",src:"المصدر: مواقيت (Mawaqit)",ap:"مواقيت محسوبة (تقريبية): هذا المسجد غير مسجّل في مواقيت، الإقامة غير متوفرة.",er:"المواقيت غير متاحة (الشبكة).",today:"اليوم في أمستردام",in:"بعد",h:"س",mn:"د"}};
+function L(){var g=(typeof LANG!=="undefined"&&LANG)||"fr";return TX[g]||TX.fr}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function d2r(x){return x*Math.PI/180}
+function hav(a,b,c,e){var R=6371000,dl=d2r(c-a),dn=d2r(e-b),x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(d2r(a))*Math.cos(d2r(c))*Math.sin(dn/2)*Math.sin(dn/2);return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+/* date et décalage horaire d'Amsterdam, quel que soit le fuseau du téléphone */
+function amParts(dt){try{var o={};new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(dt).forEach(function(p){o[p.type]=+p.value});return o}catch(e){return {year:dt.getFullYear(),month:dt.getMonth()+1,day:dt.getDate(),hour:dt.getHours(),minute:dt.getMinutes()}}}
+function amOff(dt){var p=amParts(dt),u=Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute);return Math.round((u-Math.floor(dt.getTime()/60000)*60000)/3600000)}
+function amNowMin(){var p=amParts(new Date());return (p.hour%24)*60+p.minute}
+function tmm(t){if(!t||typeof t!=="string"||t.indexOf(":")<0)return null;var p=t.split(":").map(Number);if(isNaN(p[0])||isNaN(p[1]))return null;return p[0]*60+p[1]}
+function fm(m){m=((Math.round(m)%1440)+1440)%1440;return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+function nm(x){return (((x+720)%1440)+1440)%1440-720}
+/* calcul local (Fajr 18°, Icha 17°, Asr standard) : [fajr, lever, dhuhr, asr, maghrib, icha] en minutes, null si impossible (nuits blanches d'été) */
+function calc(lat,lng,dt){var r2=function(x){return x*180/Math.PI},fa=function(a){return a-360*Math.floor(a/360)},fh=function(h){return h-24*Math.floor(h/24)};
+ var p=amParts(dt),tz=amOff(dt),y=p.year,m=p.month,d=p.day;if(m<=2){y--;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+ var D=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5-2451545.0;
+ var g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),Lm=fa(q+1.915*Math.sin(d2r(g))+0.020*Math.sin(d2r(2*g))),e=23.439-0.00000036*D;
+ var RA=r2(Math.atan2(Math.cos(d2r(e))*Math.sin(d2r(Lm)),Math.cos(d2r(Lm))))/15,dec=r2(Math.asin(Math.sin(d2r(e))*Math.sin(d2r(Lm)))),EqT=q/15-fh(RA),Dh=12+tz-lng/15-EqT;
+ var ha=function(al,s){var c=(Math.sin(d2r(al))-Math.sin(d2r(lat))*Math.sin(d2r(dec)))/(Math.cos(d2r(lat))*Math.cos(d2r(dec)));if(c>1||c<-1)return null;var h=r2(Math.acos(c))/15;return s<0?Dh-h:Dh+h};
+ var asrA=r2(Math.atan(1/(1+Math.tan(d2r(Math.abs(lat-dec))))));
+ return [ha(-18,-1),ha(-0.8333,-1),Dh+1/60,ha(asrA,1),ha(-0.8333,1),ha(-17,1)].map(function(h){return h==null||isNaN(h)?null:Math.round(fh(h)*60)%1440})}
+/* liste Mawaqit autour d'un point (cache du jour) */
+function getJ(u,ms){var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},ms):0;
+ return fetch(u,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()},function(e){clearTimeout(t);throw e})}
+function anyOf(ps){return new Promise(function(res,rej){var n=ps.length;ps.forEach(function(p){p.then(res,function(){if(--n===0)rej(0)})})})}
+function zone(lat,lng){var k=lat.toFixed(3)+","+lng.toFixed(3);if(MWZ[k])return MWZ[k];
+ var ck="amsMwq_"+k+"_"+new Date().toISOString().slice(0,10);
+ try{var raw=localStorage.getItem(ck);if(raw){var l0=JSON.parse(raw);if(Array.isArray(l0)&&l0.length)return MWZ[k]=Promise.resolve(l0)}}catch(e){}
+ var url="https://mawaqit.net/api/2.0/mosque/search?lat="+lat+"&lon="+lng+"&word=&locale=fr&limit=50";
+ var px=[function(u){return "https://api.allorigins.win/raw?url="+encodeURIComponent(u)},function(u){return "https://api.codetabs.com/v1/proxy/?quest="+encodeURIComponent(u)},function(u){return "https://corsproxy.io/?url="+encodeURIComponent(u)}];
+ return MWZ[k]=getJ(MWW+"/mosques?lat="+lat+"&lon="+lng,8000)
+  .catch(function(){return getJ(MWW+"/?url="+encodeURIComponent(url),12000)})
+  .catch(function(){return anyOf(px.map(function(b){return getJ(b(url),12000)}))})
+  .then(function(d){var l=Array.isArray(d)?d:((d&&d.mosques)||[]);if(l.length){try{localStorage.setItem(ck,JSON.stringify(l))}catch(e){}}else delete MWZ[k];return l})
+  .catch(function(e){delete MWZ[k];throw e})}
+/* mosquée Mawaqit correspondant à la mosquée touchée : la plus proche à moins de 500 m, ou jusqu'à 1,5 km si le nom concorde */
+function words(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").split(/[^a-z0-9؀-ۿ]+/).filter(function(w){return w.length>=4&&["moskee","mosque","mosquee","masjid","camii","stichting","islamitische","centrum","amsterdam"].indexOf(w)<0})}
+function pick(list,la,lo,name){var best=null,bs=Infinity,wn=words(name);
+ (list||[]).forEach(function(m){var a=parseFloat(m.latitude),b=parseFloat(m.longitude);if(isNaN(a)||isNaN(b))return;var d=hav(la,lo,a,b),wm=words((m.name||"")+" "+(m.label||""));
+  var same=wn.some(function(w){return wm.indexOf(w)>=0}),s=same?d/4:d;if((d<=500||(same&&d<=1500))&&s<bs){bs=s;best=m}});return best}
+/* horaires du jour : les times Mawaqit peuvent dater de quelques jours, on les recale sur le jour actuel par le calcul local */
+function today(m,la,lo){var t=m.times||[],rec=(t.length>=6?[t[0],t[2],t[3],t[4],t[5]]:t.slice(0,5)).map(tmm);if(rec.length<5)return null;
+ var now=new Date(),tc=calc(la,lo,now),tm=[tc[0],tc[2],tc[3],tc[4],tc[5]],old=null,bd=Infinity;
+ if(rec[2]!=null&&rec[3]!=null)for(var j=0;j<=120;j++){var c=calc(la,lo,new Date(now.getTime()-j*864e5));if(c[3]==null||c[4]==null)continue;var df=Math.abs(c[3]-rec[2])+Math.abs(c[4]-rec[3]);if(df<bd){bd=df;old=[c[0],c[2],c[3],c[4],c[5]]}if(df===0)break}
+ var iq=m.iqama||[],adhan=[],iqama=[];
+ for(var i=0;i<5;i++){var sh=(old&&old[i]!=null&&tm[i]!=null)?tm[i]-old[i]:0,ad=rec[i]!=null?rec[i]+sh:tm[i];
+  adhan.push(ad==null?null:fm(ad));var v=(iq[i]==null)?"":String(iq[i]).trim();
+  if(ad==null)iqama.push(null);else if(v==="")iqama.push(fm(ad));
+  else if(v.indexOf(":")>=0){var q=tmm(v);iqama.push(q==null?v:fm(q+sh))}
+  else{var off=parseInt(v.replace("+",""),10);iqama.push(isNaN(off)?fm(ad):fm(ad+off))}}
+ var q1=tmm(iqama[1]),q2=tmm(iqama[2]);if(q1!=null&&q2!=null&&q2-q1<20)iqama[1]=fm(q2-30);
+ var ju=[m.jumua,m.jumua2,m.jumua3].filter(function(x){return typeof x==="string"&&x.indexOf(":")>=0});if(!ju.length&&m.jumuaAsDuhr&&adhan[1])ju.push(adhan[1]);
+ return {adhan:adhan,iqama:iqama,sun:tc[1]!=null?fm(tc[1]):(t.length>=6?t[1]:null),jumua:ju,name:m.name||m.label||"",slug:m.slug||""}}
+function get(la,lo,name){return zone(la,lo).then(function(l){var m=pick(l,la,lo,name),r=m?today(m,la,lo):null;if(r)return r;
+  var c=calc(la,lo,new Date());return {approx:true,adhan:[c[0],c[2],c[3],c[4],c[5]].map(function(x){return x==null?null:fm(x)}),iqama:[],sun:c[1]!=null?fm(c[1]):null,jumua:[]}},
+ function(){var c=calc(la,lo,new Date());return {approx:true,offline:true,adhan:[c[0],c[2],c[3],c[4],c[5]].map(function(x){return x==null?null:fm(x)}),iqama:[],sun:c[1]!=null?fm(c[1]):null,jumua:[]}})}
+function html(r){var l=L(),now=amNowMin(),nx=-1,dk=(function(){try{return new Intl.DateTimeFormat("en-GB",{timeZone:TZ,weekday:"short"}).format(new Date())}catch(e){return ""}})();
+ for(var i=0;i<5;i++){var a=tmm(r.adhan[i]);if(a!=null&&a>now){nx=i;break}}
+ var rows=r.adhan.map(function(a,i){var on=i===nx,iq=r.approx?"":(r.iqama[i]||"—");
+  return '<tr'+(on?' class="on"':'')+'><td>'+l.p[i]+(on?' <small>· '+l.nx+'</small>':'')+'</td><td>'+(a||"—")+'</td>'+(r.approx?'':'<td><b>'+iq+'</b></td>')+'</tr>'+(i===0&&r.sun?'<tr class="sun"><td>☀️ '+l.sh+'</td><td>'+r.sun+'</td>'+(r.approx?'':'<td></td>')+'</tr>':'')}).join("");
+ var cd="";if(nx>=0){var dm=tmm(r.adhan[nx])-now;cd='<div class="mqn">'+l.p[nx]+" "+l.in+" "+'<bdi>'+(dm>=60?Math.floor(dm/60)+" "+l.h+" "+("0"+dm%60).slice(-2)+" "+l.mn:dm+" "+l.mn)+'</bdi>'+"</div>"}
+ return '<div class="mqh">'+l.t+'</div><div class="mqd">'+l.today+(r.name?" · "+esc(r.name):"")+'</div>'+cd
+  +'<table class="mqt"><thead><tr><th></th><th>'+l.ad+'</th>'+(r.approx?'':'<th>'+l.iq+'</th>')+'</tr></thead><tbody>'+rows+'</tbody></table>'
+  +(r.jumua&&r.jumua.length?'<div class="mqj">🕌 '+l.ju+(dk==="Fri"?" ⭐":"")+' : <b>'+r.jumua.join(" · ")+'</b></div>':'')
+  +(r.approx?'<div class="mqa">'+(r.offline?l.er+" ":"")+l.ap+'</div>':'<div class="mqs">'+(r.slug?'<a href="https://mawaqit.net/fr/'+encodeURIComponent(r.slug)+'" target="_blank" rel="noopener">'+l.src+' 🔗</a>':l.src)+'</div>')}
+/* style */
+var css=document.createElement("style");
+css.textContent=".mqpt{margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.15);min-width:210px}.mqh{font-weight:800;font-size:.95rem}.mqd{font-size:.75rem;opacity:.75;margin:2px 0 4px}"
++".mqn{display:inline-block;margin:2px 0 6px;padding:2px 10px;border-radius:99px;background:#0b6b52;color:#fff;font-size:.78rem;font-weight:800}"
++".mqt{width:100%;border-collapse:collapse;font-size:.85rem;direction:ltr}.mqt th{font-size:.72rem;opacity:.7;text-align:center;font-weight:700;padding:2px 4px}"
++".mqt td{padding:3px 4px;border-top:1px solid rgba(127,127,127,.18);text-align:center;font-variant-numeric:tabular-nums}.mqt td:first-child{text-align:start;font-weight:600}"
++".mqt tr.on td{background:rgba(212,175,55,.22);font-weight:800}.mqt tr.on small{font-size:.68rem;color:#0b6b52}.mqt tr.sun td{opacity:.6;font-size:.75rem}"
++".mqj{margin-top:6px;font-size:.82rem}.mqs,.mqa{margin-top:6px;font-size:.72rem;opacity:.8}.mqs a{font-weight:700}"
++"[dir=rtl] .mqt td:first-child,html[lang=ar] .mqt td:first-child{direction:rtl}"
++".svl .mqbtn{display:inline-block;margin:5px 0 0 6px;padding:5px 12px;border-radius:99px;border:1px solid #ffd700;background:transparent;color:#ffd700;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}"
++".svl .mqbox{flex-basis:100%;margin:6px 0 2px;padding:10px;border-radius:12px;background:rgba(0,0,0,.28)}.svl li.mqli{flex-wrap:wrap}"
++".svl .mqbox .mqpt{border-top:0;margin:0;padding:0}.svl .mqbox .mqt td{border-top-color:rgba(255,255,255,.12)}.svl .mqbox .mqt tr.on small{color:#ffd700}.svl .mqbox .mqs a{color:#7fd8ff}";
+document.head.appendChild(css);
+/* 1) carte : toute fenêtre (popup) de mosquée reçoit les horaires */
+function hook(){if(typeof MAP==="undefined"||!MAP||!MAP.on)return false;
+ MAP.on("popupopen",function(e){var p=e.popup,c=p.getContent();if(typeof c!=="string"||c.indexOf(MQ)<0||c.indexOf("mqpt")>=0)return;
+  var ll=p.getLatLng();if(!ll)return;var mm=c.match(/<b>\s*🕌\s*([^<]*)<\/b>/),name=mm?mm[1].replace(/&amp;/g,"&").trim():"",base=c,tok=p._mqTok=(p._mqTok||0)+1;
+  p.setContent(base+'<div class="mqpt"><div class="mqd">'+L().ld+'</div></div>');pan(p);
+  get(ll.lat,ll.lng,name).then(function(r){if(p._mqTok!==tok||!p.isOpen())return;p.setContent(base+'<div class="mqpt">'+html(r)+'</div>');pan(p)})});return true}
+function pan(p){try{p.options.autoPanPaddingTopLeft=[12,60];p.options.autoPanPaddingBottomRight=[12,20];if(p._adjustPan)p._adjustPan()}catch(e){}}
+if(!hook()){var tries=0,iv=setInterval(function(){if(hook()||++tries>40)clearInterval(iv)},500)}
+/* 2) liste « Services » d'une station : bouton horaires sous la mosquée la plus proche */
+function addBtn(root){(root||document).querySelectorAll('.svl li[data-svc="mosque"][data-g]').forEach(function(li){if(li.querySelector(".mqbtn"))return;var sx=li.querySelector(".sx");if(!sx)return;
+  var b=document.createElement("button");b.type="button";b.className="mqbtn";b.textContent=L().btn;
+  b.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();var bx=li.querySelector(".mqbox");if(bx){bx.remove();li.classList.remove("mqli");return}
+   li.classList.add("mqli");bx=document.createElement("div");bx.className="mqbox";bx.innerHTML='<div class="mqd">'+L().ld+'</div>';li.appendChild(bx);
+   var g=li.getAttribute("data-g").split(",").map(Number);get(g[0],g[1],li.getAttribute("data-n")||"").then(function(r){if(bx.isConnected)bx.innerHTML='<div class="mqpt">'+html(r)+'</div>'})});
+  sx.appendChild(b)})}
+var rq=0;try{new MutationObserver(function(){if(rq)return;rq=1;setTimeout(function(){rq=0;addBtn()},120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+addBtn();
+window.__mqTimes=get;window.__mqHtml=html;
+})();
+</script>
+
 </body>
 </html>
