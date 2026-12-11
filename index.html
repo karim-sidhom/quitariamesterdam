@@ -2137,7 +2137,8 @@ rtCss.textContent=".rtv{display:flex;align-items:center;justify-content:center;m
 document.head.appendChild(rtCss);
 var RTL=LF.layerGroup().addTo(MAP),RTM={},rtBox=null;
 var RTC={"50":"#00a651","51":"#f7941d","52":"#00aeef","53":"#ed1c24","54":"#ffd200"};
-var RTEP=["https://v0.ovapi.nl","http://v0.ovapi.nl"];
+/* relais Cloudflare d'abord (le téléphone ne peut pas lire OVapi directement), puis OVapi en direct */
+var RTEP=["https://ovapi.lordsidhom78.workers.dev","https://v0.ovapi.nl"];
 function rtGet(path,ms){var i=0;function go(){if(i>=RTEP.length)return Promise.reject(0);var u=RTEP[i++]+path,c=window.AbortController?new AbortController():null,tm=c?setTimeout(function(){c.abort()},ms||25000):0;
   return fetch(u,c?{cache:"no-store",signal:c.signal}:{cache:"no-store"}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).catch(function(){clearTimeout(tm);return go()})}return go()}
 function rtKeys(){var mem=null;try{mem=JSON.parse(localStorage.getItem("amsRtKeys")||"null")}catch(x){}
