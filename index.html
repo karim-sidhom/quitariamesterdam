@@ -3090,5 +3090,82 @@ window.__mqTimes=get;window.__mqHtml=html;
 })();
 </script>
 
+<script>
+/* ===== Restaurants : menu + infos (cuisine, halal, horaires, téléphone) au toucher =====
+   Lien du menu : tag OpenStreetMap website:menu / menu:url s'il existe, sinon recherche directe
+   « nom + Amsterdam menu » (même worker que « Site officiel »). Sur la carte et dans « Services ». */
+(function(){
+var EM="🍽️",EM0="🍽",DUCK="https://ducky.lordsidhom78.workers.dev/?q=";
+var TX={fr:{h:"📋 Menu",btn:"📋 Voir le menu",mn:"📋 Voir le menu",gm:"⭐ Avis & photos (Google Maps)",ld:"Recherche des infos du restaurant…",cu:"Cuisine",hal:"✅ Halal",halo:"✅ 100 % halal",hr:"🕒 Horaires",tel:"📞",web:"🌐 Site",veg:"🥗 Options végétariennes",nf:"Pas d'infos détaillées sur OpenStreetMap : le bouton cherche le menu en ligne.",lk:"Lien du menu trouvé sur OpenStreetMap",se:"Recherche du menu en ligne"},
+ en:{h:"📋 Menu",btn:"📋 See the menu",mn:"📋 See the menu",gm:"⭐ Reviews & photos (Google Maps)",ld:"Looking up restaurant info…",cu:"Cuisine",hal:"✅ Halal",halo:"✅ 100% halal",hr:"🕒 Opening hours",tel:"📞",web:"🌐 Website",veg:"🥗 Vegetarian options",nf:"No detailed info on OpenStreetMap: the button searches for the menu online.",lk:"Menu link found on OpenStreetMap",se:"Online menu search"},
+ ar:{h:"📋 قائمة الطعام",btn:"📋 عرض قائمة الطعام",mn:"📋 عرض قائمة الطعام",gm:"⭐ التقييمات والصور (خرائط Google)",ld:"جارٍ البحث عن معلومات المطعم…",cu:"المطبخ",hal:"✅ حلال",halo:"✅ حلال 100%",hr:"🕒 أوقات العمل",tel:"📞",web:"🌐 الموقع",veg:"🥗 خيارات نباتية",nf:"لا توجد معلومات مفصّلة على OpenStreetMap: الزر يبحث عن القائمة على الإنترنت.",lk:"رابط القائمة من OpenStreetMap",se:"بحث عن القائمة على الإنترنت"}};
+var CU={italian:["Italienne","Italian","إيطالي"],pizza:["Pizza","Pizza","بيتزا"],chinese:["Chinoise","Chinese","صيني"],japanese:["Japonaise","Japanese","ياباني"],sushi:["Sushi","Sushi","سوشي"],thai:["Thaïe","Thai","تايلاندي"],indian:["Indienne","Indian","هندي"],indonesian:["Indonésienne","Indonesian","إندونيسي"],turkish:["Turque","Turkish","تركي"],kebab:["Kebab","Kebab","كباب"],moroccan:["Marocaine","Moroccan","مغربي"],lebanese:["Libanaise","Lebanese","لبناني"],arab:["Arabe","Arab","عربي"],middle_eastern:["Orientale","Middle Eastern","شرق أوسطي"],syrian:["Syrienne","Syrian","سوري"],egyptian:["Égyptienne","Egyptian","مصري"],greek:["Grecque","Greek","يوناني"],french:["Française","French","فرنسي"],dutch:["Néerlandaise","Dutch","هولندي"],regional:["Régionale","Regional","محلي"],burger:["Burgers","Burgers","برغر"],american:["Américaine","American","أمريكي"],mexican:["Mexicaine","Mexican","مكسيكي"],spanish:["Espagnole","Spanish","إسباني"],tapas:["Tapas","Tapas","تاباس"],portuguese:["Portugaise","Portuguese","برتغالي"],steak_house:["Grill / steak","Steak house","مشويات"],seafood:["Fruits de mer","Seafood","مأكولات بحرية"],fish:["Poisson","Fish","سمك"],vegetarian:["Végétarienne","Vegetarian","نباتي"],vegan:["Vegan","Vegan","نباتي صرف"],asian:["Asiatique","Asian","آسيوي"],vietnamese:["Vietnamienne","Vietnamese","فيتنامي"],korean:["Coréenne","Korean","كوري"],ethiopian:["Éthiopienne","Ethiopian","إثيوبي"],surinamese:["Surinamaise","Surinamese","سورينامي"],argentinian:["Argentine","Argentinian","أرجنتيني"],international:["Internationale","International","عالمي"],breakfast:["Petit-déjeuner","Breakfast","فطور"],chicken:["Poulet","Chicken","دجاج"],sandwich:["Sandwichs","Sandwiches","سندويشات"],persian:["Persane","Persian","فارسي"],pakistani:["Pakistanaise","Pakistani","باكستاني"],afghan:["Afghane","Afghan","أفغاني"],tunisian:["Tunisienne","Tunisian","تونسي"]};
+function lg(){return (typeof LANG!=="undefined"&&LANG)||"fr"}
+function L(){return TX[lg()]||TX.fr}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function url(u){u=String(u||"").split(";")[0].trim();if(!u)return "";if(!/^https?:\/\//i.test(u))u="https://"+u;return u}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9؀-ۿ]+/g,"")}
+function dist(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+var OVP=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
+function ov(q,i){i=i||0;if(typeof svOv==="function"&&i===0)return svOv(q).catch(function(){return ov(q,2)});
+ return fetch(OVP[i],{method:"POST",body:"data="+encodeURIComponent(q)}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(i+1<OVP.length)return ov(q,i+1);throw e})}
+var MEM={},CK="amsMenu1";try{MEM=JSON.parse(localStorage.getItem(CK)||"{}")||{}}catch(e){MEM={}}
+/* tags OSM du restaurant touché (le plus proche à 60 m, priorité au même nom) — cache 7 jours */
+function tags(la,lo,name){var k=la.toFixed(5)+","+lo.toFixed(5),c=MEM[k];if(c&&Date.now()-c.t<7*864e5)return Promise.resolve(c.g);
+ var q='[out:json][timeout:20];(nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around:60,'+la+','+lo+'););out tags center;';
+ return ov(q).then(function(d){var nn=norm(name),best=null,bs=1e9;(d.elements||[]).forEach(function(e){var t=e.tags||{},a=e.lat!=null?e.lat:e.center&&e.center.lat,b=e.lon!=null?e.lon:e.center&&e.center.lon;if(a==null)return;
+   var dd=dist(la,lo,a,b),en=[t.name,t["name:en"],t["name:ar"]].map(norm).filter(Boolean),same=nn&&en.some(function(x){return x===nn||x.indexOf(nn)>=0||nn.indexOf(x)>=0}),s=same?dd:dd+500;if(s<bs){bs=s;best=t}});
+  var g=best||{};MEM[k]={t:Date.now(),g:g};try{var ks=Object.keys(MEM);if(ks.length>300)ks.slice(0,100).forEach(function(x){delete MEM[x]});localStorage.setItem(CK,JSON.stringify(MEM))}catch(e){}return g})}
+function cuisine(v){var i={fr:0,en:1,ar:2}[lg()]||0;return String(v||"").split(/[;,]/).map(function(s){s=s.trim().toLowerCase();if(!s)return "";return CU[s]?CU[s][i]:s.replace(/_/g," ").replace(/^./,function(c){return c.toUpperCase()})}).filter(Boolean).join(" · ")}
+function menuUrl(t,name){var m=url(t["website:menu"]||t["menu:url"]||t["contact:menu"]||(/^https?:|^www\./i.test(t.menu||"")?t.menu:""));
+ return m?{u:m,osm:1}:{u:DUCK+encodeURIComponent((name||t.name||"restaurant")+" Amsterdam menu"),osm:0}}
+function gmUrl(la,lo,name){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((name?name+" ":"")+"Amsterdam")+(name?"":"&query="+la+","+lo)}
+/* contenu du bloc menu ; t=null pendant le chargement */
+function html(la,lo,name,t){var l=L(),nm=name||(t&&t.name)||"",m=menuUrl(t||{},nm),h='<div class="rmh">'+l.h+'</div>';
+ h+='<a class="rmb" href="'+esc(m.u)+'" target="_blank" rel="noopener">'+l.mn+'</a>';
+ if(!t)return h+'<div class="rmi rmd">'+l.ld+'</div>';
+ var rows=[],hal=String(t["diet:halal"]||"").toLowerCase(),veg=String(t["diet:vegetarian"]||"").toLowerCase();
+ if(t.cuisine)rows.push('<b>'+l.cu+' :</b> '+esc(cuisine(t.cuisine)));
+ if(hal==="only")rows.push(l.halo);else if(hal==="yes"||/halal|حلال/i.test(nm))rows.push(l.hal);
+ if(veg==="yes"||veg==="only")rows.push(l.veg);
+ if(t.opening_hours)rows.push('<b>'+l.hr+' :</b> <span class="rmo">'+esc(t.opening_hours.replace(/;\s*/g,"; "))+'</span>');
+ var ph=t.phone||t["contact:phone"];if(ph){ph=String(ph).split(";")[0].trim();rows.push(l.tel+' <a dir="ltr" style="unicode-bidi:isolate" href="tel:'+esc(ph.replace(/[^\d+]/g,""))+'">'+esc(ph)+'</a>')}
+ var w=url(t.website||t["contact:website"]);if(w)rows.push('<a href="'+esc(w)+'" target="_blank" rel="noopener">'+l.web+'</a>');
+ h+=rows.length?'<div class="rmi">'+rows.map(function(r){return '<div>'+r+'</div>'}).join("")+'</div>':'';
+ h+='<div class="rmd">'+(m.osm?l.lk:(rows.length?l.se:l.nf))+'</div>';
+ h+='<a class="rmg" href="'+esc(gmUrl(la,lo,nm))+'" target="_blank" rel="noopener">'+l.gm+'</a>';return h}
+var css=document.createElement("style");
+css.textContent=".leaflet-popup-pane{z-index:850}.rmpt{margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.15);min-width:200px;max-width:260px}.rmh{font-weight:800;font-size:.95rem;margin-bottom:6px}"
++".rmb{display:block;text-align:center;padding:8px 12px;border-radius:99px;background:#ffd700;color:#0d1a3a!important;font-weight:800;text-decoration:none}"
++".rmi{margin-top:8px;font-size:.84rem;line-height:1.45}.rmi>div{margin:2px 0}.rmo{direction:ltr;unicode-bidi:isolate;font-size:.8rem}"
++".rmd{margin-top:6px;font-size:.72rem;opacity:.75}.rmg{display:block;margin-top:6px;font-size:.8rem;font-weight:700}"
++".svl .rmbtn{display:inline-block;margin:5px 0 0 6px;padding:5px 12px;border-radius:99px;border:1px solid #ffd700;background:transparent;color:#ffd700;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}"
++".svl li.rmli{flex-wrap:wrap}.svl .rmbox{flex-basis:100%;margin:6px 0 2px;padding:10px;border-radius:12px;background:rgba(0,0,0,.28)}.svl .rmbox .rmpt{border-top:0;margin:0;padding:0;max-width:none}"
++".svl .rmbox a:not(.rmb){color:#7fd8ff}.svl .rmbox .rmi,.svl .rmbox .rmi span{white-space:normal;overflow:visible;display:inline}.svl .rmbox .rmi>div{display:block}";
+document.head.appendChild(css);
+function isResto(c){return typeof c==="string"&&(c.indexOf(EM)>=0||c.indexOf(EM0)>=0)&&c.indexOf("rmpt")<0}
+function pan(p){try{p.options.autoPanPaddingTopLeft=[12,60];p.options.autoPanPaddingBottomRight=[12,20];if(p._adjustPan)p._adjustPan()}catch(e){}}
+/* 1) carte : fenêtre d'un restaurant */
+function hook(){if(typeof MAP==="undefined"||!MAP||!MAP.on)return false;
+ MAP.on("popupopen",function(e){var p=e.popup,c=p.getContent();if(!isResto(c))return;var ll=p.getLatLng();if(!ll)return;
+  var mm=c.match(/<b>\s*🍽️?\s*([^<]*)<\/b>/),name=mm?mm[1].replace(/&amp;/g,"&").replace(/&quot;/g,'"').trim():"";
+  if(typeof SVL!=="undefined"&&[SVL.fr,SVL.en,SVL.ar].some(function(d){return d&&d.restaurant===name}))name="";
+  var base=c,tok=p._rmTok=(p._rmTok||0)+1;p.setContent(base+'<div class="rmpt">'+html(ll.lat,ll.lng,name,null)+'</div>');pan(p);
+  tags(ll.lat,ll.lng,name).then(function(t){if(p._rmTok!==tok||!p.isOpen())return;p.setContent(base+'<div class="rmpt">'+html(ll.lat,ll.lng,name,t)+'</div>');pan(p)},
+   function(){if(p._rmTok!==tok||!p.isOpen())return;p.setContent(base+'<div class="rmpt">'+html(ll.lat,ll.lng,name,{})+'</div>');pan(p)})});return true}
+if(!hook()){var tries=0,iv=setInterval(function(){if(hook()||++tries>40)clearInterval(iv)},500)}
+/* 2) liste « Services » d'une station */
+function addBtn(){document.querySelectorAll('.svl li[data-svc="restaurant"][data-g]').forEach(function(li){if(li.querySelector(".rmbtn"))return;var sx=li.querySelector(".sx");if(!sx)return;
+  var b=document.createElement("button");b.type="button";b.className="rmbtn";b.textContent=L().btn;
+  b.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();var bx=li.querySelector(".rmbox");if(bx){bx.remove();li.classList.remove("rmli");return}
+   li.classList.add("rmli");bx=document.createElement("div");bx.className="rmbox";li.appendChild(bx);
+   var g=li.getAttribute("data-g").split(",").map(Number),n=li.getAttribute("data-n")||"";bx.innerHTML='<div class="rmpt">'+html(g[0],g[1],n,null)+'</div>';
+   tags(g[0],g[1],n).then(function(t){if(bx.isConnected)bx.innerHTML='<div class="rmpt">'+html(g[0],g[1],n,t)+'</div>'},function(){if(bx.isConnected)bx.innerHTML='<div class="rmpt">'+html(g[0],g[1],n,{})+'</div>'})});
+  sx.appendChild(b)})}
+var rq=0;try{new MutationObserver(function(){if(rq)return;rq=1;setTimeout(function(){rq=0;addBtn()},120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+addBtn();
+})();
+</script>
+
 </body>
 </html>
