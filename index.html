@@ -392,7 +392,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&o.classList
 
 <h1 data-i="title">Métro d'Amsterdam</h1>
 <div class="bars" aria-hidden="true"><i style="background:#187a36"></i><i style="background:#ff6600"></i><i style="background:#00adef"></i><i style="background:#d81118"></i><i style="background:#fff200"></i><i style="background:#1d5fa8"></i></div>
-<p class="sub" data-i="sub">Trouvez votre trajet sur les lignes de métro 50 à 54 et les trams d'Amsterdam (GVB).</p>
+<p class="sub" data-i="sub">Trouvez votre trajet sur les lignes de métro 50 à 54 et les trams et les bus d'Amsterdam (GVB).</p>
 <div class="clkw"><p class="clk" id="clk"></p><span id="wx"></span></div>
 <button type="button" id="apJ" class="apj"></button>
 <section id="p1">
@@ -909,7 +909,7 @@ var $=function(i){return document.getElementById(i)};
 /* ===== Trilingue : arabe / français / anglais ===== */
 var LANG=(function(){try{var l=localStorage.getItem("amsLang");if(l==="ar"||l==="fr"||l==="en")return l}catch(e){}return "fr"})();
 var I18N={
-fr:{title:"Métro d'Amsterdam",nextDep:"Prochains départs",inMin:"dans {0} min",nowS:"maintenant",arrAt:"arrivée {0}",allDeps:"Tous les départs ({0})",allArr:"Toutes les arrivées ({0})",noMore:"Plus de départ aujourd'hui à cette station.",tomorrowFirst:"Premier départ demain : {0}",sub:"Trouvez votre trajet sur les lignes de métro 50 à 54 et les trams d'Amsterdam (GVB).",dep:"Départ",arr:"Arrivée",phA:"Ex. Centraal Station",phB:"Ex. Station Zuid",swap:"Inverser départ et arrivée",go:"Rechercher",mapAria:"Carte des lignes",mapLoading:"Chargement des tracés…",lhT:"Lignes & horaires",days:"Jours",dirl:"Sens",stl:"Station",
+fr:{title:"Métro d'Amsterdam",nextDep:"Prochains départs",inMin:"dans {0} min",nowS:"maintenant",arrAt:"arrivée {0}",allDeps:"Tous les départs ({0})",allArr:"Toutes les arrivées ({0})",noMore:"Plus de départ aujourd'hui à cette station.",tomorrowFirst:"Premier départ demain : {0}",sub:"Trouvez votre trajet sur les lignes de métro 50 à 54 et les trams et les bus d'Amsterdam (GVB).",dep:"Départ",arr:"Arrivée",phA:"Ex. Centraal Station",phB:"Ex. Station Zuid",swap:"Inverser départ et arrivée",go:"Rechercher",mapAria:"Carte des lignes",mapLoading:"Chargement des tracés…",lhT:"Lignes & horaires",days:"Jours",dirl:"Sens",stl:"Station",
  hint:"Horaires : tous les départs des métros et trams GVB, d'après le flux GTFS officiel OVapi (journées de service normal ; travaux ponctuels et jours fériés peuvent différer). Heure d'Amsterdam. L'alarme sonne 1 minute avant le dernier train à la station choisie, seulement si la page reste ouverte.",ovb:"J'ai compris",
  ln50:"50",ln51:"51",ln52:"52",ln53:"53",ln54:"54",lnT:"Tram",g_mt:"Lundi – jeudi",g_fr:"Vendredi",g_sa:"Samedi",g_su:"Dimanche",g_ms:"Lundi – samedi",
  noRoute:"Aucun trajet trouvé entre ces deux stations.",pick2:"Choisissez deux stations dans la liste proposée.",same:"Le départ et l'arrivée sont identiques.",
@@ -927,7 +927,7 @@ fr:{title:"Métro d'Amsterdam",nextDep:"Prochains départs",inMin:"dans {0} min"
  
  
  },
-en:{title:"Amsterdam Metro",nextDep:"Next departures",inMin:"in {0} min",nowS:"now",arrAt:"arrives {0}",allDeps:"All departures ({0})",allArr:"All arrivals ({0})",noMore:"No more departures today from this station.",tomorrowFirst:"First departure tomorrow: {0}",sub:"Find your trip on metro lines 50 to 54 and the Amsterdam trams (GVB).",dep:"Departure",arr:"Arrival",phA:"e.g. Centraal Station",phB:"e.g. Station Zuid",swap:"Swap departure and arrival",go:"Search",mapAria:"Line map",mapLoading:"Loading lines…",lhT:"Lines & timetables",days:"Days",dirl:"Direction",stl:"Station",
+en:{title:"Amsterdam Metro",nextDep:"Next departures",inMin:"in {0} min",nowS:"now",arrAt:"arrives {0}",allDeps:"All departures ({0})",allArr:"All arrivals ({0})",noMore:"No more departures today from this station.",tomorrowFirst:"First departure tomorrow: {0}",sub:"Find your trip on metro lines 50 to 54 and the Amsterdam trams and buses (GVB).",dep:"Departure",arr:"Arrival",phA:"e.g. Centraal Station",phB:"e.g. Station Zuid",swap:"Swap departure and arrival",go:"Search",mapAria:"Line map",mapLoading:"Loading lines…",lhT:"Lines & timetables",days:"Days",dirl:"Direction",stl:"Station",
  hint:"Timetables: every metro and tram departure of GVB, from the official OVapi GTFS feed (normal service days; temporary works and public holidays may differ). Amsterdam time. The alarm rings 1 minute before the last train at the chosen station, only if the page stays open.",ovb:"Got it",
  ln50:"50",ln51:"51",ln52:"52",ln53:"53",ln54:"54",lnT:"Tram",g_mt:"Monday – Thursday",g_fr:"Friday",g_sa:"Saturday",g_su:"Sunday",g_ms:"Monday – Saturday",
  noRoute:"No route found between these two stations.",pick2:"Choose two stations from the list.",same:"Departure and arrival are the same.",
@@ -945,7 +945,7 @@ en:{title:"Amsterdam Metro",nextDep:"Next departures",inMin:"in {0} min",nowS:"n
  
  
  },
-ar:{title:"مترو أمستردام",nextDep:"الرحلات القادمة",inMin:"خلال {0} د",nowS:"الآن",arrAt:"الوصول {0}",allDeps:"كل الرحلات ({0})",allArr:"كل الوصولات ({0})",noMore:"لا رحلات أخرى اليوم من هذه المحطة.",tomorrowFirst:"أول رحلة غداً: {0}",sub:"ابحث عن رحلتك على خطوط المترو من 50 إلى 54 وترامات أمستردام (GVB).",dep:"المغادرة",arr:"الوصول",phA:"مثال: محطة أمستردام المركزية",phB:"مثال: محطة زاود",swap:"تبديل المغادرة والوصول",go:"بحث",mapAria:"خريطة الخطوط",mapLoading:"جارٍ تحميل مسارات الخطوط…",lhT:"الخطوط والمواعيد",days:"الأيام",dirl:"الاتجاه",stl:"المحطة",
+ar:{title:"مترو أمستردام",nextDep:"الرحلات القادمة",inMin:"خلال {0} د",nowS:"الآن",arrAt:"الوصول {0}",allDeps:"كل الرحلات ({0})",allArr:"كل الوصولات ({0})",noMore:"لا رحلات أخرى اليوم من هذه المحطة.",tomorrowFirst:"أول رحلة غداً: {0}",sub:"ابحث عن رحلتك على خطوط المترو من 50 إلى 54 وترامات وحافلات أمستردام (GVB).",dep:"المغادرة",arr:"الوصول",phA:"مثال: محطة أمستردام المركزية",phB:"مثال: محطة زاود",swap:"تبديل المغادرة والوصول",go:"بحث",mapAria:"خريطة الخطوط",mapLoading:"جارٍ تحميل مسارات الخطوط…",lhT:"الخطوط والمواعيد",days:"الأيام",dirl:"الاتجاه",stl:"المحطة",
  hint:"المواعيد: كل رحلات مترو وترام GVB من ملف GTFS الرسمي (OVapi) لأيام الخدمة العادية؛ قد تختلف أيام الأشغال والعطل الرسمية. بتوقيت أمستردام. يرنّ المنبّه قبل دقيقة من آخر قطار في المحطة المختارة، فقط إذا بقيت الصفحة مفتوحة.",ovb:"فهمت",
  ln50:"50",ln51:"51",ln52:"52",ln53:"53",ln54:"54",lnT:"الترام",g_mt:"الاثنين – الخميس",g_fr:"الجمعة",g_sa:"السبت",g_su:"الأحد",g_ms:"الاثنين – السبت",
  noRoute:"لا توجد رحلة بين هاتين المحطتين.",pick2:"اختر محطتين من القائمة المقترحة.",same:"محطة المغادرة ومحطة الوصول متطابقتان.",
@@ -2138,14 +2138,18 @@ document.head.appendChild(rtCss);
 var RTL=LF.layerGroup().addTo(MAP),RTM={},rtBox=null;
 var RTC={"50":"#00a651","51":"#f7941d","52":"#00aeef","53":"#ed1c24","54":"#ffd200"};
 var RTEP=["https://v0.ovapi.nl","http://v0.ovapi.nl"];
-function rtGet(path){var i=0;function go(){if(i>=RTEP.length)return Promise.reject(0);var u=RTEP[i++]+path;
-  return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(go)}return go()}
+function rtGet(path,ms){var i=0;function go(){if(i>=RTEP.length)return Promise.reject(0);var u=RTEP[i++]+path,c=window.AbortController?new AbortController():null,tm=c?setTimeout(function(){c.abort()},ms||25000):0;
+  return fetch(u,c?{cache:"no-store",signal:c.signal}:{cache:"no-store"}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).catch(function(){clearTimeout(tm);return go()})}return go()}
 function rtKeys(){var mem=null;try{mem=JSON.parse(localStorage.getItem("amsRtKeys")||"null")}catch(x){}
  if(mem&&Date.now()-mem.t<864e5&&mem.k.length)return Promise.resolve(mem.k);
  return rtGet("/line/").then(function(j){var k=Object.keys(j).filter(function(x){var l=j[x];return l&&l.DataOwnerCode==="GVB"&&(l.TransportType==="TRAM"||l.TransportType==="METRO")});
   if(k.length)try{localStorage.setItem("amsRtKeys",JSON.stringify({t:Date.now(),k:k}))}catch(x){}return k})
  .catch(function(){var k=[];["1","2","3","4","5","7","12","13","14","17","19","24","25","26","27","50","51","52","53","54"].forEach(function(n){k.push("GVB_"+n+"_1","GVB_"+n+"_2")});return k})}
-function ts(s){var d=Date.parse(s);return isNaN(d)?null:d}
+var AMSF=null;function amsOff(u){try{AMSF=AMSF||new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Amsterdam",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});var o={};AMSF.formatToParts(new Date(u)).forEach(function(x){o[x.type]=x.value});return Date.UTC(+o.year,o.month-1,+o.day,+o.hour%24,+o.minute,+o.second)-u}catch(x){return -new Date(u).getTimezoneOffset()*60000}}
+/* heures OVapi = heure locale d'Amsterdam (sans fuseau) : on les convertit correctement quel que soit le fuseau du téléphone */
+function ts(s){if(!s)return null;s=String(s);if(/[zZ]$|[+-]\d\d:?\d\d$/.test(s)){var d=Date.parse(s);return isNaN(d)?null:d}
+ var m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::(\d\d))?/.exec(s);if(!m){d=Date.parse(s);return isNaN(d)?null:d}
+ var u=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0));return u-amsOff(u-amsOff(u))}
 function rtStatus(){if(!rtBox)return;var r=R();
  if(RT.ok)rtBox.textContent=r.on+Object.keys(RT.veh).length+" · "+r.upd+" "+new Date(RT.t).toLocaleTimeString("fr-FR",{timeZone:"Europe/Amsterdam"});
  else rtBox.textContent=RT.err?r.off:r.load}
@@ -2192,6 +2196,161 @@ function rtPoll(){if(rtBusy)return;rtBusy=true;
 /* entre deux réponses, on fait avancer les véhicules entre leurs arrêts */
 setInterval(function(){if(RT.ok&&Date.now()-RT.t<120000)rtDraw()},5000);
 setTimeout(function(){var g=document.getElementById("wcst");if(g&&g.parentNode){rtBox=document.createElement("div");rtBox.className="gst";rtBox.id="rtst";g.parentNode.insertBefore(rtBox,g)}rtStatus();rtPoll();setInterval(rtPoll,30000)},0);
+/* ===== Bus GVB : vrais bus en direct (à l'échelle des trams), trajets des lignes et prochains passages aux arrêts (OVapi) ===== */
+var BX={fr:{btn:"Bus",st:"🚌 Bus GVB en direct",load:"connexion…",off:"indisponible",keys:"chargement de la liste des lignes de bus…",nokeys:"liste des lignes de bus impossible à charger (OVapi ne répond pas) — nouvel essai dans 30 s",neterr:"OVapi ne répond pas — nouvel essai dans 30 s",zero:"aucun bus en service en ce moment",hid:"masqués (bouton 🚌 Bus sur la carte)",bus:"Bus",pick:"🚌 Voir une ligne de bus…",clr:"✕ Effacer la ligne",show:"🗺️ Voir le trajet de la ligne",stops:"{0} arrêts",nextP:"Prochains passages",noP:"Aucun passage prévu pour le moment.",loadP:"Chargement des passages…",errP:"Passages indisponibles pour l'instant.",inm:"dans {0} min",now:"maintenant",loadL:"Chargement de la ligne…",errL:"Ligne indisponible pour l'instant.",src:"Position en direct GVB (OVapi)"},
+ en:{btn:"Buses",st:"🚌 Live GVB buses",load:"connecting…",off:"unavailable",keys:"loading bus line list…",nokeys:"bus line list could not be loaded (OVapi not responding) — retrying in 30 s",neterr:"OVapi not responding — retrying in 30 s",zero:"no buses running right now",hid:"hidden (🚌 Buses button on the map)",bus:"Bus",pick:"🚌 Show a bus line…",clr:"✕ Clear line",show:"🗺️ Show the line's route",stops:"{0} stops",nextP:"Next departures",noP:"No departures scheduled right now.",loadP:"Loading departures…",errP:"Departures unavailable for now.",inm:"in {0} min",now:"now",loadL:"Loading line…",errL:"Line unavailable for now.",src:"Live GVB position (OVapi)"},
+ ar:{btn:"حافلات",st:"🚌 حافلات GVB مباشرة",load:"جارٍ الاتصال…",off:"غير متاح",keys:"جارٍ تحميل قائمة خطوط الحافلات…",nokeys:"تعذّر تحميل قائمة الخطوط (OVapi لا يستجيب) — إعادة المحاولة بعد 30 ث",neterr:"OVapi لا يستجيب — إعادة المحاولة بعد 30 ث",zero:"لا حافلات في الخدمة حالياً",hid:"مخفية (زر 🚌 على الخريطة)",bus:"حافلة",pick:"🚌 عرض خط حافلة…",clr:"✕ مسح الخط",show:"🗺️ عرض مسار الخط",stops:"{0} محطة",nextP:"الرحلات القادمة",noP:"لا رحلات مبرمجة حالياً.",loadP:"جارٍ تحميل الرحلات…",errP:"الرحلات غير متاحة حالياً.",inm:"خلال {0} د",now:"الآن",loadL:"جارٍ تحميل الخط…",errL:"الخط غير متاح حالياً.",src:"موقع مباشر من GVB (OVapi)"}};
+function BT(){return BX[lg()]||BX.fr}
+function bt(k,a){return String(BT()[k]).replace("{0}",a)}
+var BCOL="#7b2cbf";
+/* Échelle : le tram de la carte fait 96 unités = 64 px pour ~30 m (tram 15G GVB), soit ~3,2 unités par mètre.
+   Un bus standard GVB fait 12 m -> 38 unités -> 25 px de long, même hauteur que le tram. */
+var BUS_H=16,BUS_VB=38,BUS_W=Math.round(BUS_H*BUS_VB/24);
+var busCss=document.createElement("style");
+busCss.textContent=".busic{background:none;border:0}.busv{position:relative;width:"+BUS_W+"px;height:"+BUS_H+"px}.busv svg{display:block;overflow:visible}.busv.w svg{transform:scaleX(-1)}"
++".busv .wh{transform-box:fill-box;transform-origin:center;animation:bwh .6s linear infinite}.busv.at .wh{animation:none}@keyframes bwh{to{transform:rotate(360deg)}}"
++".busv.late svg{filter:drop-shadow(0 0 3px #ff9f1a) drop-shadow(0 2px 3px rgba(0,0,0,.5))!important}"
++".leaflet-tooltip.bus-label{background:"+BCOL+";color:#fff;border:1px solid #fff;font-weight:700;font-size:11px;padding:1px 4px;box-shadow:0 1px 4px rgba(0,0,0,.5)}.leaflet-tooltip.bus-label:before{display:none}"
++"body.hideBus #map .busic,body.hideBus #map .leaflet-tooltip.bus-label{display:none!important}"
++".bstop{font:13px/1.4 system-ui,sans-serif;min-width:220px}.bstop h4{margin:0 0 6px;font:700 14px system-ui,sans-serif}.bstop ul{list-style:none;margin:0;padding:0}.bstop li{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-top:1px solid rgba(0,0,0,.08)}"
++".bstop .bl{display:inline-block;min-width:30px;text-align:center;padding:0 4px;border-radius:5px;color:#fff;font-weight:800;font-size:12px}.bstop .bd{flex:1}.bstop small{opacity:.7}"
++".bbtn{display:block;margin-top:6px;padding:6px 10px;border:0;border-radius:7px;background:"+BCOL+";color:#fff;font:600 12.5px system-ui,sans-serif;cursor:pointer;width:100%}"
++"#busst{text-align:start}#busst small{display:inline;text-align:start}"
++"#busst select{width:auto;max-width:100%;padding:6px 8px;margin:6px 6px 0 0;border-radius:8px;font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--fg)}"
++"#busst button{width:auto;padding:6px 10px;margin:6px 0 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:.85rem;cursor:pointer}";
+document.head.appendChild(busCss);
+/* bus GVB vu de côté (blanc, bande bleue), avant à droite ; on le retourne quand il roule vers l'ouest */
+var busSeq=0;
+function busSvg(){var u="bs"+(busSeq++);
+ var wheel=function(x){return '<g class="wh"><circle cx="'+x+'" cy="20.3" r="2.2" fill="#1b2340" stroke="#d0d0d0" stroke-width=".45"/><path d="M'+(x-1.5)+' 20.3H'+(x+1.5)+'M'+x+' 18.8V21.8" stroke="#d0d0d0" stroke-width=".5"/><circle cx="'+x+'" cy="20.3" r=".6" fill="#d0d0d0"/></g>'};
+ return '<svg width="'+BUS_W+'" height="'+BUS_H+'" viewBox="0 0 '+BUS_VB+' 24" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)) drop-shadow(0 0 4px '+BCOL+'aa)">'
+ +'<defs><linearGradient id="'+u+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef2f7"/><stop offset="1" stop-color="#c9d2dd"/></linearGradient>'
+ +'<linearGradient id="'+u+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7efff"/><stop offset="1" stop-color="#3f6f9c"/></linearGradient></defs>'
+ +'<ellipse cx="19" cy="23" rx="18" ry="1" fill="#000" opacity=".25"/>'
+ +'<rect x="9" y="6.6" width="15" height="2" rx=".6" fill="#b9c3cf" stroke="#fff" stroke-width=".3"/>'
+ +'<path d="M1 19.2V9.6C1 8.6 1.7 8 2.7 8H33.6C35 8 36 8.8 36.4 10.2L37.2 14.6V19.2Z" fill="url(#'+u+'b)" stroke="#fff" stroke-width=".5"/>'
+ +'<rect x="1" y="16.4" width="36.2" height="2.8" fill="#1f4fa8"/><rect x="1" y="15.8" width="36.2" height=".6" fill="'+BCOL+'"/>'
+ +'<path d="M33.4 9.3H34.9C35.6 9.3 36 9.9 36.2 10.6L36.9 14.6H33.4Z" fill="url(#'+u+'g)" stroke="#0d1a6e" stroke-width=".3"/>'
+ +'<rect x="33.6" y="8.5" width="2.6" height=".9" fill="#ff9f1a"/>'
+ +'<rect x="2.4" y="9.6" width="5.2" height="4.4" rx=".4" fill="url(#'+u+'g)" stroke="#0d1a6e" stroke-width=".25"/>'
+ +'<rect x="8.4" y="9.6" width="5.2" height="4.4" rx=".4" fill="url(#'+u+'g)" stroke="#0d1a6e" stroke-width=".25"/>'
+ +'<rect x="14.6" y="9.6" width="3.2" height="9.2" rx=".3" fill="url(#'+u+'g)" stroke="#0d1a6e" stroke-width=".3"/>'
+ +'<rect x="18.6" y="9.6" width="5.2" height="4.4" rx=".4" fill="url(#'+u+'g)" stroke="#0d1a6e" stroke-width=".25"/>'
+ +'<rect x="24.6" y="9.6" width="4" height="4.4" rx=".4" fill="url(#'+u+'g)" stroke="#0d1a6e" stroke-width=".25"/>'
+ +'<rect x="29.4" y="9.6" width="3.4" height="9.2" rx=".3" fill="url(#'+u+'g)" stroke="#0d1a6e" stroke-width=".3"/>'
+ +'<rect x="36.4" y="16.6" width=".9" height="1" fill="#fff6d8" stroke="#c98f00" stroke-width=".2"/><rect x="1" y="16.8" width=".7" height="1" fill="#e0262b"/>'
+ +wheel(7.4)+wheel(26.4)+'</svg>'}
+var BUS={on:true,ok:false,err:0,veh:{},t:0,keys:null,meta:{},net:{},sel:"",why:"keys",nl:0};
+try{BUS.on=localStorage.getItem("amsBus")!=="0"}catch(x){}
+document.body.classList.toggle("hideBus",!BUS.on);
+var BUL=LF.layerGroup().addTo(MAP),BUM={},BRL=LF.layerGroup().addTo(MAP),busBox=null,busBusy=false;
+function busNum(n){var m=/^\d+/.exec(n||"");return m?+m[0]:9999}
+function busKeys(force){var mem=null;try{mem=JSON.parse(localStorage.getItem("amsBusKeys")||"null")}catch(x){}
+ if(mem&&Date.now()-mem.t<864e5&&mem.k&&mem.k.length){mem.k.forEach(function(x){BUS.meta[x[0]]={n:x[1],d:x[2]}});return Promise.resolve(mem.k.map(function(x){return x[0]}))}
+ return rtGet("/line/").then(function(j){var k=Object.keys(j).filter(function(x){var l=j[x];return l&&l.DataOwnerCode==="GVB"&&l.TransportType==="BUS"});
+  var rows=k.map(function(x){var l=j[x];return[x,String(l.LinePublicNumber||""),String(l.DestinationName50||l.LineName||"")]});
+  rows.sort(function(a,b){return busNum(a[1])-busNum(b[1])||a[1].localeCompare(b[1])||a[0].localeCompare(b[0])});
+  rows.forEach(function(x){BUS.meta[x[0]]={n:x[1],d:x[2]}});
+  if(rows.length)try{localStorage.setItem("amsBusKeys",JSON.stringify({t:Date.now(),k:rows}))}catch(x){}
+  return rows.map(function(x){return x[0]})})}
+/* chaque bus : arrêt précédent A -> arrêt suivant B, avec les heures, pour le faire rouler en continu entre deux mises à jour */
+function busBuild(all){var out={};
+ Object.keys(all).forEach(function(lk){var L=all[lk]||{},A=L.Actuals||{},N=L.Network||{},J={};if(L.Network)BUS.net[lk]=N;
+  Object.keys(A).forEach(function(pk){var p=A[pk];if(!p||p.DataOwnerCode!=="GVB"||p.TransportType!=="BUS")return;
+   var jk=[p.DataOwnerCode,p.LocalServiceLevelCode,p.LinePlanningNumber,p.JourneyNumber,p.FortifyOrderNumber].join("_");
+   (J[jk]=J[jk]||{s:[],line:p.LinePublicNumber,dest:p.DestinationName50}).s.push(p)});
+  Object.keys(J).forEach(function(jk){var j=J[jk],s=j.s.sort(function(a,b){return a.UserStopOrderNumber-b.UserStopOrderNumber});
+   if(s.some(function(x){return x.TripStopStatus==="CANCEL"&&x.JourneyStopType==="LAST"}))return;
+   var prev=null,next=null;
+   for(var i=0;i<s.length;i++){var st=s[i].TripStopStatus;if(st==="PASSED"||st==="ARRIVED")prev=s[i];else if((st==="DRIVING"||st==="PLANNED")&&!next&&(!prev||s[i].UserStopOrderNumber>prev.UserStopOrderNumber))next=s[i]}
+   if(prev&&prev.TripStopStatus==="ARRIVED"&&prev.JourneyStopType==="LAST")return;
+   if(!next&&!(prev&&prev.TripStopStatus==="ARRIVED"))return;
+   if(!prev&&next&&!s.some(function(x){return x.TripStopStatus==="DRIVING"}))return; /* pas encore parti */
+   var v={k:jk,lk:lk,ln:String(j.line),dest:j.dest,at:false,del:0};
+   if(prev&&prev.TripStopStatus==="ARRIVED"){v.at=true;v.A=v.B=[+prev.latitude,+prev.longitude];v.stop=prev.TimingPointName;v.del=(ts(prev.ExpectedArrivalTime)-ts(prev.TargetArrivalTime))/1000;
+    if(next)v.B=[+next.latitude,+next.longitude]}
+   else{var tn=ts(next.ExpectedArrivalTime),B=[+next.latitude,+next.longitude],Ap=null,tp=null;
+    if(prev){Ap=[+prev.latitude,+prev.longitude];tp=ts(prev.ExpectedDepartureTime)}
+    else Object.keys(N).some(function(pc){var P=N[pc]||{},c=P[next.UserStopOrderNumber],b=P[next.UserStopOrderNumber-1];
+      if(c&&b&&String(c.TimingPointCode)===String(next.TimingPointCode)){Ap=[+b.Latitude,+b.Longitude];return true}return false});
+    if(!Ap||isNaN(Ap[0]))Ap=B;if(!tp||!tn||tn<=tp)tp=tn-90000;
+    v.A=Ap;v.B=B;v.tp=tp;v.tn=tn;v.stop=next.TimingPointName;v.del=(tn-ts(next.TargetArrivalTime))/1000}
+   if(!v.A||isNaN(v.A[0])||isNaN(v.B[0]))return;if(isNaN(v.del))v.del=0;out[jk]=v})});
+ return out}
+function busPos(v){if(v.at||!v.tn)return v.A;var f=Math.max(0,Math.min(1,(Date.now()-v.tp)/(v.tn-v.tp)));return[v.A[0]+(v.B[0]-v.A[0])*f,v.A[1]+(v.B[1]-v.A[1])*f]}
+function busPoll(){if(busBusy||!BUS.on||document.hidden)return;busBusy=true;
+ (BUS.keys&&BUS.keys.length?Promise.resolve(BUS.keys):(BUS.why="keys",busCount(),busKeys(true).then(function(k){if(!k||!k.length)throw "keys";BUS.keys=k;busBoxDraw();return k})))
+ .then(function(k){var ch=[];for(var i=0;i<k.length;i+=15)ch.push(k.slice(i,i+15));
+   return Promise.all(ch.map(function(c){return rtGet("/line/"+c.join(",")).catch(function(){return {}})}))})
+ .then(function(parts){var all={};parts.forEach(function(p){Object.assign(all,p)});BUS.nl=Object.keys(all).length;if(!BUS.nl)throw "net";
+   var v=busBuild(all);Object.keys(v).forEach(function(id){var o=BUS.veh[id];v[id].w=o?o.w:false});BUS.veh=v;BUS.ok=true;BUS.err=0;BUS.why=Object.keys(v).length?"":"zero";BUS.t=Date.now();busDraw()})
+ .catch(function(x){BUS.err++;BUS.why=x==="keys"?"nokeys":"neterr";if(BUS.err>=2){BUS.ok=false;BUS.veh={};busDraw()}
+   try{console.warn("[bus] échec :",BUS.why)}catch(y){}})
+ .then(function(){busBusy=false;busCount();if(window.__busLab)window.__busLab()})}
+function busPop(k){var v=BUS.veh[k]||{},r=R(),b=BT();
+ return '<div dir="'+(lg()==="ar"?"rtl":"ltr")+'"><b>🚌 '+e(b.bus)+" "+e(v.ln)+"</b> → "+e(v.dest||"")+"<br>"+e(rtDelay(v.del||0))+"<br>"+e(v.at?r.at:r.next)+" : "+e(v.stop||"")
+ +(v.lk?'<button type="button" class="bbtn" onclick="window.__busRoute(\''+e(v.lk)+'\')">'+e(b.show)+'</button>':'')+'<br><small>'+e(b.src)+'</small></div>'}
+function busIcon(v){return LF.divIcon({className:"busic",html:'<div class="busv'+(v.w?" w":"")+(v.at?" at":"")+(v.del>=180?" late":"")+'">'+busSvg()+'</div>',iconSize:[BUS_W,BUS_H],iconAnchor:[BUS_W/2,BUS_H-1]})}
+/* toutes les secondes : le bus avance sur son tronçon et se tourne dans son sens de marche */
+function busDraw(){var seen={};
+ Object.keys(BUS.veh).forEach(function(k){var v=BUS.veh[k],p=busPos(v),m=BUM[k];seen[k]=1;
+  var dx=v.B[1]-v.A[1];if(Math.abs(dx)>1e-5)v.w=dx<0;
+  var key=(v.w?"w":"e")+(v.at?"a":"")+(v.del>=180?"l":"");
+  if(m){m.setLatLng(p);if(m._k!==key){m._k=key;m.setIcon(busIcon(v))}if(m.isPopupOpen())m.setPopupContent(busPop(k))}
+  else{m=BUM[k]=LF.marker(p,{icon:busIcon(v),zIndexOffset:1250,keyboard:false}).bindTooltip(String(v.ln),{permanent:true,direction:"top",offset:[0,-BUS_H],className:"bus-label"})
+   .bindPopup(function(){return busPop(k)}).addTo(BUL);m._k=key}});
+ Object.keys(BUM).forEach(function(k){if(!seen[k]){BUL.removeLayer(BUM[k]);delete BUM[k]}})}
+setInterval(function(){if(BUS.on&&BUS.ok&&!document.hidden&&Date.now()-BUS.t<120000)busDraw()},1000);
+/* prochains passages à un arrêt (bus, trams et métros confondus) */
+function passHtml(name,j){var b=BT(),out=[],now=Date.now();
+ Object.keys(j||{}).forEach(function(c){var P=(j[c]||{}).Passes||{};Object.keys(P).forEach(function(pk){var p=P[pk];if(!p||p.TripStopStatus==="PASSED"||p.TripStopStatus==="CANCEL")return;
+  var te=ts(p.ExpectedDepartureTime||p.ExpectedArrivalTime),tt=ts(p.TargetDepartureTime||p.TargetArrivalTime);if(!te||te<now-60000)return;
+  out.push({t:te,s:String(p.ExpectedDepartureTime||p.ExpectedArrivalTime||"").slice(11,16),ln:String(p.LinePublicNumber||""),ty:p.TransportType,d:p.DestinationName50||"",del:tt?(te-tt)/1000:0})})});
+ out.sort(function(a,b){return a.t-b.t});var seen={};out=out.filter(function(x){var k=x.ln+"|"+x.s+"|"+x.d;if(seen[k])return false;seen[k]=1;return true}).slice(0,8);
+ var h='<div class="bstop" dir="'+(lg()==="ar"?"rtl":"ltr")+'"><h4>🚏 '+e(name)+'</h4><b>'+e(b.nextP)+'</b>';
+ if(!out.length)return h+'<p>'+e(b.noP)+'</p></div>';
+ return h+'<ul>'+out.map(function(x){var mn=Math.round((x.t-now)/60000),col=x.ty==="BUS"?BCOL:x.ty==="METRO"?(RTC[x.ln]||"#555"):x.ty==="TRAM"?"#1f6fe0":"#0d1a6e",ic=x.ty==="BUS"?"🚌":x.ty==="METRO"?"M":x.ty==="TRAM"?"🚋":"⛴";
+  return '<li><b dir="ltr">'+e(x.s)+'</b><span class="bl" style="background:'+col+(x.ty==="METRO"&&x.ln==="54"?";color:#000":"")+'">'+ic+e(x.ln)+'</span><span class="bd">'+e(x.d)+'<br><small>'+e(mn<1?b.now:bt("inm",mn))+(Math.abs(x.del)>=60?" · "+e(rtDelay(x.del)):"")+'</small></span></li>'}).join("")+'</ul><small>'+e(b.src)+'</small></div>'}
+function stopPop(m,code,name){m.setPopupContent('<div class="bstop"><h4>🚏 '+e(name)+'</h4>'+e(BT().loadP)+'</div>');
+ rtGet("/tpc/"+encodeURIComponent(code)).then(function(j){m.setPopupContent(passHtml(name,j))},function(){m.setPopupContent('<div class="bstop"><h4>🚏 '+e(name)+'</h4>'+e(BT().errP)+'</div>')})}
+/* trajet d'une ligne : le motif le plus long de son réseau, avec tous ses arrêts */
+function busRouteDraw(lk){var N=BUS.net[lk]||{},best=null,bn=0;
+ Object.keys(N).forEach(function(pc){var n=Object.keys(N[pc]||{}).length;if(n>bn){bn=n;best=N[pc]}});
+ BRL.clearLayers();if(!best)return false;
+ var st=Object.keys(best).map(Number).sort(function(a,b){return a-b}).map(function(o){return best[o]}).filter(function(s){return s&&s.Latitude!=null&&!isNaN(+s.Latitude)});
+ if(st.length<2)return false;var ll=st.map(function(s){return[+s.Latitude,+s.Longitude]});
+ LF.polyline(ll,{color:"#fff",weight:8,opacity:.85,interactive:false}).addTo(BRL);
+ LF.polyline(ll,{color:BCOL,weight:4.5,opacity:.95,interactive:false}).addTo(BRL);
+ st.forEach(function(s,i){var end=i===0||i===st.length-1,m=LF.circleMarker([+s.Latitude,+s.Longitude],{radius:end?7:5,color:BCOL,weight:3,fillColor:"#fff",fillOpacity:1}).addTo(BRL);
+  m.bindTooltip(String(s.TimingPointName||""),{direction:"top",offset:[0,-6]});m.bindPopup("",{maxWidth:300});
+  m.on("popupopen",function(){stopPop(m,s.TimingPointCode,String(s.TimingPointName||""))})});
+ BUS.selN=st.length;try{MAP.fitBounds(LF.latLngBounds(ll),{padding:[24,24]})}catch(x){}return true}
+window.__busRoute=function(lk){if(!lk){BRL.clearLayers();BUS.sel="";busBoxDraw();return}
+ BUS.sel=lk;MAP.closePopup();busBoxDraw();
+ if(BUS.net[lk]&&busRouteDraw(lk)){busBoxDraw();return}
+ var s=document.getElementById("businfo");if(s)s.textContent=BT().loadL;
+ rtGet("/line/"+encodeURIComponent(lk)).then(function(j){var L=j&&j[lk];if(!L||!L.Network)throw 0;BUS.net[lk]=L.Network;if(BUS.sel===lk&&!busRouteDraw(lk))throw 0;busBoxDraw()})
+ .catch(function(){var s=document.getElementById("businfo");if(s)s.textContent=BT().errL})};
+/* bouton 🚌 Bus de la carte (avec Trains / Avions / Bateaux) */
+window.__bus={on:function(){return BUS.on},n:function(){return BUS.ok?Object.keys(BUS.veh).length:(BUS.why==="nokeys"||BUS.why==="neterr")?"!":null},label:function(){return BT().btn},
+ toggle:function(){BUS.on=!BUS.on;try{localStorage.setItem("amsBus",BUS.on?"1":"0")}catch(x){}document.body.classList.toggle("hideBus",!BUS.on);
+  if(BUS.on){busPoll()}else{BUS.veh={};BUS.ok=false;busDraw()}busCount()}};
+function busCount(){var c=document.getElementById("buscnt");if(!c)return;var b=BT();
+ var n=Object.keys(BUS.veh).length;
+ c.textContent=!BUS.on?" : "+b.hid:(BUS.why==="keys"&&!BUS.ok)?" : "+b.keys:(BUS.why==="nokeys"||BUS.why==="neterr")?" : "+b[BUS.why]:BUS.ok?(" : "+(n?n:b.zero)+" · "+R().upd+" "+new Date(BUS.t).toLocaleTimeString("fr-FR",{timeZone:"Europe/Amsterdam"})):(" : "+b.load)}
+function busBoxDraw(){if(!busBox)return;var b=BT(),ks=BUS.keys||[];
+ var o='<option value="">'+e(b.pick)+'</option>'+ks.map(function(k){var m=BUS.meta[k]||{};return '<option value="'+e(k)+'"'+(k===BUS.sel?" selected":"")+'>'+e(b.bus+" "+(m.n||k)+(m.d?" → "+m.d:""))+'</option>'}).join("");
+ busBox.innerHTML='<span>'+e(b.st)+'<span id="buscnt"></span></span><br>'
+  +(ks.length?'<select id="bussel" aria-label="'+e(b.pick)+'">'+o+'</select>':'')
+  +(BUS.sel?'<button type="button" id="busclr">'+e(b.clr)+'</button>':'')+' <small id="businfo">'+(BUS.sel&&BRL.getLayers().length?e(bt("stops",BUS.selN||0)):"")+'</small>';
+ var sl=busBox.querySelector("#bussel");if(sl)sl.onchange=function(){window.__busRoute(this.value)};
+ var cl=busBox.querySelector("#busclr");if(cl)cl.onclick=function(){window.__busRoute("")};
+ busCount()}
+setTimeout(function(){var g=document.getElementById("rtst")||document.getElementById("wcst");if(g&&g.parentNode){busBox=document.createElement("div");busBox.className="gst";busBox.id="busst";g.parentNode.insertBefore(busBox,g.nextSibling)}
+ busBoxDraw();
+ busPoll();setInterval(busPoll,30000);
+ var last=lg();setInterval(function(){if(lg()!==last){last=lg();busBoxDraw()}},1000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)busPoll()})},50);
 
 /* ===== Lecture des caméras par IA : repère trams / trains et confirme leur passage ===== */
 var AIK={"Place du Dam":"tram","Beursplein":"tram","Gare Centrale (Amsterdam Centraal)":"mix","Les Cinq Ponts – caméra 1":"mix",
@@ -2617,7 +2776,7 @@ function setLab(){if(!ctl)return;var t=tr(),B=ctl.querySelectorAll("button");
   var q=function(sel){return document.querySelectorAll(sel).length};
   var nTr=document.body.classList.contains("rtOn")?q("#map .rtv"):q("#map .train-icon-all");
   var nPl=q("#map .apic .apr"),nBo=!bad&&cnt?cnt:null;
-  var st=[[VIS.tr,"🚆 "+t.tr,nTr],[VIS.pl,"✈️ "+t.pl,nPl],[on,"🚢 "+t.btn,nBo]];
+  var BU=window.__bus,st=[[VIS.tr,"🚆 "+t.tr,nTr],[VIS.pl,"✈️ "+t.pl,nPl],[on,"🚢 "+t.btn,nBo]];if(BU&&B[3])st.push([BU.on(),"🚌 "+BU.label(),BU.on()?BU.n():null]);
   st.forEach(function(x,i){B[i].className="lyb "+(x[0]?"lyon":"lyoff");B[i].setAttribute("aria-pressed",x[0]?"true":"false");
     B[i].innerHTML=esc(x[1])+(x[2]!=null?'<span class="lyn">'+x[2]+'</span>':'')});
   B[2].title=on?(bad?t.err:(cnt?t.n.replace("{n}",cnt):t.load)):""}
@@ -2637,9 +2796,10 @@ function start(){
   +"body.hidePlanes #map .apic{display:none!important}";document.head.appendChild(css);
   LAY=LF.layerGroup();if(on)LAY.addTo(MAP);
   var C=LF.Control.extend({options:{position:"topright"},onAdd:function(){ctl=LF.DomUtil.create("div","lyg leaflet-control");lab=ctl;LF.DomEvent.disableClickPropagation(ctl);
-    ctl.innerHTML='<button type="button"></button><button type="button"></button><button type="button"></button>';var B=ctl.querySelectorAll("button");
+    ctl.innerHTML='<button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button>';var B=ctl.querySelectorAll("button");
     B[0].addEventListener("click",function(){VIS.tr=!VIS.tr;try{localStorage.setItem("amsTrains",VIS.tr?"1":"0")}catch(e){}applyVis();setLab()});
     B[1].addEventListener("click",function(){VIS.pl=!VIS.pl;try{localStorage.setItem("amsPlanes",VIS.pl?"1":"0")}catch(e){}applyVis();setLab()});
+    B[3].addEventListener("click",function(){if(window.__bus){window.__bus.toggle();setLab()}});
     B[2].addEventListener("click",function(){on=!on;try{localStorage.setItem("amsShips",on?"1":"0")}catch(e){}if(on){LAY.addTo(MAP);poll()}else MAP.removeLayer(LAY);setLab()});
     applyVis();setLab();return ctl}});
   new C().addTo(MAP);
